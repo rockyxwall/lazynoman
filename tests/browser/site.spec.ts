@@ -57,6 +57,62 @@ test("theme choice persists across navigation", async ({ page, isMobile }) => {
   );
 });
 
+test("accent presets apply in light mode and persist across navigation", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
+
+  // Switch to light mode if currently dark
+  const currentTheme = await page.locator("html").getAttribute("data-theme");
+  if (currentTheme !== "light") {
+    await page.getByRole("button", { name: /switch to light/i }).click();
+  }
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+  // Open settings popover
+  await page.locator("[data-settings-trigger]").click();
+
+  const seenAccents = new Set<string>();
+  for (const preset of [
+    "asuka",
+    "ayanami",
+    "miku",
+    "inanis",
+    "amelia",
+    "fubuki",
+  ]) {
+    await page.locator(`[data-accent-choice="${preset}"]`).click();
+    await expect(page.locator("html")).toHaveAttribute("data-accent", preset);
+    const computed = await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent")
+        .trim(),
+    );
+    seenAccents.add(computed);
+  }
+  expect(seenAccents.size).toBe(6);
+
+  // Select miku and verify persistence across navigation
+  await page.locator('[data-accent-choice="miku"]').click();
+  const mikuAccent = await page.evaluate(() =>
+    getComputedStyle(document.documentElement)
+      .getPropertyValue("--accent")
+      .trim(),
+  );
+  await page.goto("/posts/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "miku");
+  expect(
+    await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent")
+        .trim(),
+    ),
+  ).toBe(mikuAccent);
+});
+
 test("first taxonomy image is prioritized and later images remain lazy", async ({
   page,
 }) => {
