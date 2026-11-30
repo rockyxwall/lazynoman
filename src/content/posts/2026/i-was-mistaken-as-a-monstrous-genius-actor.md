@@ -14,6 +14,7 @@ tags:
   - Misunderstanding
   - Showbiz
   - Dense MC
+novel: i-was-mistaken-as-a-monstrous-genius-actor
 draft: false
 ---
 
@@ -23,7 +24,11 @@ Quitting your day job to become an actor is stressful enough, but Kang Woojin ha
 
 <!--more-->
 
-## Original Description
+## What to Expect
+
+MC gets a cheat. No romance up to chapter 93 because mc is dense. Misunderstanding trope.
+
+### Original Description
 
 I, Kang Woojin, was quitting my design work and became a jobless person. The next day, my friend took me to auditions and I was forced to perform.
 
@@ -33,21 +38,78 @@ I got stabbed. Became a serial killer. Became an Exorcist.
 
 As I become an actor, the misunderstandings keeps growing day by day.
 
-## What is in this novel?
+## Should You Read This Novel?
 
-MC gets a cheat. No romance up to chapter 93 because mc is dence. Misunderstanding trope.
+Try it out if you enjoy:
 
-## My Review
+- 
+- 
+- **Similar Authors:** 
+- **Similar Books:** 
 
-Chapter 9, After reading the same fighting power-ups, this was something new and very exciting.
+## Some Thoughts & Status
 
-Chapter 55, The thrill faded after some chapters, and now it's just a misunderstanding trope. There is not much conflict or jealousy, and the chapters are too long.
+| My Reading Status | Details |
+|---|---|
+| **Start Date** | |
+| **End Date** | |
+| **Status** | Dropped (Chapter 93) |
+| **Total Words** | |
+| **Chapter Length** | |
+| **Word Range** | |
+| **My Rating** | |
 
-Chapter 65, In my opinion, the MC does not use his powers correctly. I am dropping it.
+## Thoughts While Reading
 
-Chapter 93, The initial excitement is gone also the MC does not use his cheat properly still now in my opinion.
+<div id="chapter-thoughts" class="chapter-thoughts">
 
-## FAQ
+<details>
+<summary>Chapter 9: Context (Spoiler)</summary>
+
+</details>
+
+<p>After reading the same fighting power-ups, this was something new and very exciting.</p>
+
+<details>
+<summary>Chapter 55: Context (Spoiler)</summary>
+
+</details>
+
+<p>The thrill faded after some chapters, and now it's just a misunderstanding trope. There is not much conflict or jealousy, and the chapters are too long.</p>
+
+<details>
+<summary>Chapter 65: Context (Spoiler)</summary>
+
+</details>
+
+<p>In my opinion, the MC does not use his powers correctly. I am dropping it.</p>
+
+<details>
+<summary>Chapter 93: Context (Spoiler)</summary>
+
+</details>
+
+<p>The initial excitement is gone also the MC does not use his cheat properly still now in my opinion.</p>
+
+</div>
+
+## The Analysis
+
+### Story Arcs
+
+| # | Arc & Chapters | Setting / Realm | Core Plot & Milestones |
+| :---: | --- | --- | --- |
+| | | | |
+
+### Key Aspects
+
+* 
+
+### Power Systems
+
+* 
+
+## Frequently Asked Questions
 
 ### What is the MC's cheat exactly?
 When he gets a script, a void space opens in his head and he literally lives as that character — feels the pain, the emotions, everything. He's not acting. He's actually going through it. That's why everyone around him thinks he's a once-in-a-lifetime genius.

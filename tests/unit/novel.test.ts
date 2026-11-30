@@ -19,6 +19,19 @@ describe("Novel Data Loader", () => {
     expect(novel?.tags?.length).toBeGreaterThan(10);
   });
 
+  it("loads i-was-mistaken-as-a-monstrous-genius-actor novel data correctly", () => {
+    const novel = getNovelData("i-was-mistaken-as-a-monstrous-genius-actor");
+    expect(novel).not.toBeNull();
+    expect(novel?.title).toBe("I Was Mistaken as a Monstrous Genius Actor");
+    expect(novel?.author).toBe("장탄 (Jangtan)");
+    expect(novel?.type).toBe("Web Novel (KR)");
+    expect(novel?.year).toBe(2022);
+    expect(novel?.statusInCoo).toBe("481 Chapters (Completed)");
+    expect(novel?.rating?.score).toBe(4.1);
+    expect(novel?.genres).toContain("Comedy");
+    expect(novel?.tags?.length).toBeGreaterThan(20);
+  });
+
   it("returns null for nonexistent novel slug", () => {
     const novel = getNovelData("non-existent-slug-xyz");
     expect(novel).toBeNull();

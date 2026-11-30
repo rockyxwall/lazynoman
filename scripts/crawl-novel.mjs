@@ -153,13 +153,13 @@ export function parseNovelUpdatesHtml(html, url = "") {
     /<div[^>]*id=["']showepub["'][^>]*>([\s\S]*?)<\/div>/i,
   ).join(", ");
 
-  const rawAssoc = extractText(
+  const assocBlock = html.match(
     /<div[^>]*id=["']editassociated["'][^>]*>([\s\S]*?)<\/div>/i,
   );
-  const associatedNames = rawAssoc
-    ? rawAssoc
+  const associatedNames = assocBlock
+    ? assocBlock[1]
         .split(/\s*<br\s*\/?>\s*|\s*;\s*|\r?\n/)
-        .map((s) => s.trim())
+        .map((s) => s.replace(/<[^>]+>/g, "").trim())
         .filter(Boolean)
     : [];
 
@@ -299,6 +299,14 @@ export async function fetchHtmlWithPlaywright(url, headful = false) {
       }
       await page.waitForTimeout(6000);
       pageTitle = await page.title();
+      if (
+        pageTitle.includes("Just a moment...") ||
+        pageTitle.includes("Cloudflare")
+      ) {
+        throw new Error(
+          "Cloudflare challenge did not clear. Re-run with --headful to solve manually or pass --html <file>.",
+        );
+      }
     }
 
     const html = await page.content();
