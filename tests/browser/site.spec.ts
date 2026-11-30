@@ -154,6 +154,18 @@ test("listing cards use the compact mobile layout", async ({ page }) => {
   ).toBeGreaterThan(112);
 });
 
+test("post cards share consistent heading typography on home and listing pages", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const homeCardHeading = page.locator(".post-grid .card h3").first();
+  await expect(homeCardHeading).toHaveCSS("font-size", "20px");
+
+  await page.goto("/posts/");
+  const listingCardHeading = page.locator(".post-grid .card h2").first();
+  await expect(listingCardHeading).toHaveCSS("font-size", "20px");
+});
+
 test("article exposes navigation and interactions", async ({
   page,
   isMobile,
@@ -298,14 +310,6 @@ test("settings customization flyout opens, updates options, and dismisses", asyn
   const asukaBtn = page.locator('[data-accent-choice="asuka"]');
   await asukaBtn.click();
   await expect(page.locator("html")).toHaveAttribute("data-accent", "asuka");
-
-  // Density choice updates html attribute
-  const compactBtn = page.locator('[data-density-choice="compact"]');
-  await compactBtn.click();
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-card-density",
-    "compact",
-  );
 
   if (isMobile) {
     const closeBtn = page.locator("[data-settings-close]");

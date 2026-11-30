@@ -1,5 +1,5 @@
 ---
-import { SlidersHorizontal, Check, Sparkles, LayoutGrid, X } from "@lucide/astro";
+import { SlidersHorizontal, Check, Sparkles, X } from "@lucide/astro";
 
 interface Props {
   class?: string;
@@ -88,7 +88,7 @@ const palettes = [
     </div>
 
     <!-- Background Tint Toggle -->
-    <div class="pt-2 mb-3 border-t border-[var(--border)]">
+    <div class="pt-2 border-t border-[var(--border)]">
       <label class="flex items-center justify-between text-xs cursor-pointer text-[var(--text)] min-h-[36px]">
         <span class="font-medium">Accent Tint Background</span>
         <input
@@ -100,30 +100,6 @@ const palettes = [
       <p class="text-[0.72rem] text-[var(--muted)] mt-0.5">
         Infuse subtle accent glow into surfaces.
       </p>
-    </div>
-
-    <!-- Card Display Density -->
-    <div class="pt-2 border-t border-[var(--border)]">
-      <div class="flex items-center gap-1.5 text-xs font-semibold text-[var(--text)] mb-2">
-        <LayoutGrid class="w-3.5 h-3.5 text-[var(--muted)]" />
-        <span>Review Card Layout</span>
-      </div>
-      <div class="grid grid-cols-2 gap-2 sm:gap-1.5">
-        <button
-          type="button"
-          class="density-btn min-h-[40px] sm:min-h-0 text-xs py-1.5 sm:py-1 px-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] text-[var(--text)] font-medium text-center transition-colors"
-          data-density-choice="magazine"
-        >
-          Magazine
-        </button>
-        <button
-          type="button"
-          class="density-btn min-h-[40px] sm:min-h-0 text-xs py-1.5 sm:py-1 px-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] text-[var(--text)] font-medium text-center transition-colors"
-          data-density-choice="compact"
-        >
-          Compact
-        </button>
-      </div>
     </div>
   </div>
 </div>
@@ -139,7 +115,6 @@ const palettes = [
     const closeBtn = root.querySelector('[data-settings-close]') as HTMLButtonElement | null;
     const bgToggle = root.querySelector('[data-accent-bg-toggle]') as HTMLInputElement | null;
     const paletteButtons = root.querySelectorAll('[data-accent-choice]');
-    const densityButtons = root.querySelectorAll('[data-density-choice]');
 
     if (!trigger || !menu) return;
 
@@ -162,7 +137,6 @@ const palettes = [
     // Sync current values from documentElement or localStorage
     const currentAccent = document.documentElement.getAttribute('data-accent') || 'asuka';
     const currentBg = document.documentElement.getAttribute('data-accent-bg') === 'true';
-    const currentDensity = document.documentElement.getAttribute('data-card-density') || 'magazine';
 
     function updatePaletteUI(activeId: string) {
       paletteButtons.forEach((btn) => {
@@ -180,20 +154,7 @@ const palettes = [
       });
     }
 
-    function updateDensityUI(activeDensity: string) {
-      densityButtons.forEach((btn) => {
-        const d = btn.getAttribute('data-density-choice');
-        const isActive = d === activeDensity;
-        if (isActive) {
-          btn.classList.add('border-[var(--accent)]', 'text-[var(--accent)]', 'bg-[var(--surface-2)]');
-        } else {
-          btn.classList.remove('border-[var(--accent)]', 'text-[var(--accent)]', 'bg-[var(--surface-2)]');
-        }
-      });
-    }
-
     updatePaletteUI(currentAccent);
-    updateDensityUI(currentDensity);
     if (bgToggle) bgToggle.checked = currentBg;
 
     paletteButtons.forEach((btn) => {
@@ -218,19 +179,6 @@ const palettes = [
         } catch {}
       });
     }
-
-    densityButtons.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const d = btn.getAttribute('data-density-choice');
-        if (!d) return;
-        document.documentElement.setAttribute('data-card-density', d);
-        try {
-          localStorage.setItem('preference-card-density', d);
-        } catch {}
-        updateDensityUI(d);
-      });
-    });
   }
 
   initSettingsFlyout();

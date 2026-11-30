@@ -7,7 +7,7 @@ const { post, heading = "h2", priority = false } = Astro.props;
 const Heading = heading;
 const image = post.data.image ? `/${post.data.image.replace(/^\//, "")}` : "/images/bannerbackground.webp";
 ---
-<article class="card group transition-all duration-150 hover:border-[#e63946]/50">
+<article class="card group transition-all duration-150">
   <a href={post.data.url} class="overflow-hidden block">
     <img
       src={image}
