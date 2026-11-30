@@ -384,3 +384,32 @@ test("TOC scrollspy sets aria-current='location' across TOC containers", async (
     );
   }
 });
+
+test("settings mobile close button restores focus to trigger", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "Mobile close button is hidden on >= 640px viewports");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Menu" }).click();
+
+  const trigger = page.locator("[data-settings-trigger]");
+  const popover = page.locator("[data-settings-menu]");
+  const closeBtn = page.locator("[data-settings-close]");
+
+  await trigger.click();
+  await expect(popover).toBeVisible();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+  await closeBtn.click();
+  await expect(popover).toBeHidden();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(trigger).toBeFocused();
+
+  // Also verify native Escape dismissal restores focus
+  await trigger.click();
+  await expect(popover).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(popover).toBeHidden();
+  await expect(trigger).toBeFocused();
+});

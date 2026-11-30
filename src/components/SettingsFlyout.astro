@@ -136,15 +136,27 @@ const palettes = [
 
     const trigger = root.querySelector('[data-settings-trigger]') as HTMLButtonElement | null;
     const menu = root.querySelector('[data-settings-menu]') as HTMLElement | null;
+    const closeBtn = root.querySelector('[data-settings-close]') as HTMLButtonElement | null;
     const bgToggle = root.querySelector('[data-accent-bg-toggle]') as HTMLInputElement | null;
     const paletteButtons = root.querySelectorAll('[data-accent-choice]');
     const densityButtons = root.querySelectorAll('[data-density-choice]');
 
     if (!trigger || !menu) return;
 
+    let restoreFocusOnClose = false;
+    closeBtn?.addEventListener('click', () => {
+      restoreFocusOnClose = true;
+    });
+
     menu.addEventListener('toggle', (e) => {
       const open = (e as ToggleEvent).newState === 'open';
       trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        restoreFocusOnClose = false;
+      } else if (restoreFocusOnClose) {
+        restoreFocusOnClose = false;
+        trigger.focus();
+      }
     });
 
     // Sync current values from documentElement or localStorage
