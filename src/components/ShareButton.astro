@@ -11,7 +11,8 @@ interface Props {
 const { title, url, class: className = "" } = Astro.props;
 const shareText = encodeURIComponent(title);
 const shareUrl = encodeURIComponent(url);
-const flyoutId = `share-flyout-${createHash("sha1").update(url).digest("hex").slice(0, 8)}`;
+const urlHash = createHash("sha1").update(url).digest("hex").slice(0, 8);
+const flyoutId = `share-flyout-${urlHash}-${crypto.randomUUID().slice(0, 4)}`;
 ---
 
 <div class:list={["share-menu-container", className]}>
@@ -97,6 +98,8 @@ const flyoutId = `share-flyout-${createHash("sha1").update(url).digest("hex").sl
 
         if (!btn || !flyout) return;
 
+        let copyTimer: ReturnType<typeof setTimeout> | undefined;
+
         flyout.addEventListener("toggle", (e) => {
           const open = (e as ToggleEvent).newState === "open";
           btn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -118,7 +121,11 @@ const flyoutId = `share-flyout-${createHash("sha1").update(url).digest("hex").sl
           }
 
           // Fallback: toggle native popover flyout
-          flyout.togglePopover();
+          if (flyout.matches(":popover-open")) {
+            flyout.hidePopover();
+          } else {
+            flyout.showPopover({ source: btn });
+          }
         });
 
         // Copy link inside flyout
@@ -126,8 +133,9 @@ const flyoutId = `share-flyout-${createHash("sha1").update(url).digest("hex").sl
           const url = btn.dataset.url || window.location.href;
           try {
             await navigator.clipboard.writeText(url);
+            clearTimeout(copyTimer);
             if (copyLabel) copyLabel.textContent = "Copied!";
-            setTimeout(() => {
+            copyTimer = setTimeout(() => {
               if (copyLabel) copyLabel.textContent = "Copy link";
               if (flyout.matches(":popover-open")) flyout.hidePopover();
             }, 1500);
@@ -197,6 +205,15 @@ const flyoutId = `share-flyout-${createHash("sha1").update(url).digest("hex").sl
       margin: 0.375rem 0 0 0;
       position-area: block-end span-inline-start;
       position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  @supports not (position-area: block-end) {
+    .share-flyout {
+      position: fixed;
+      inset: auto 0.75rem 1rem 0.75rem;
+      width: auto;
+      margin: 0;
     }
   }
 
