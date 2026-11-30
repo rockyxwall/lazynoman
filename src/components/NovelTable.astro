@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import { ExternalLink, BookOpen, Star } from "@lucide/astro";
 
 interface NovelRow {
@@ -20,7 +21,7 @@ interface Props {
 
 const { caption, novels } = Astro.props;
 const captionId = caption
-  ? `novel-table-${Math.random().toString(36).slice(2, 8)}`
+  ? `novel-table-${createHash("sha1").update(caption).digest("hex").slice(0, 8)}`
   : undefined;
 ---
 

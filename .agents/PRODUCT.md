@@ -59,4 +59,3 @@ Direct, candid, hype-free critique grounded in exhaustive personal reading exper
 ## Accessibility & Inclusion
 
 WCAG 2.2 AA conformance with semantic HTML, keyboard accessibility, strong color contrast in both dark and light themes, and `prefers-reduced-motion` compliance.
-

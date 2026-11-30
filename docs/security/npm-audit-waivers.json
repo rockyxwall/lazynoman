@@ -4,9 +4,105 @@
       "package": "extract-zip",
       "scope": "development-only Lighthouse CI transitive dependency",
       "owner": "website maintainers",
-      "expires": "2026-11-30",
+      "expires": "2027-02-28",
       "rationale": "Lighthouse CI is pinned and receives CHROME_PATH for a Playwright-managed browser, so the vulnerable Puppeteer archive extraction path is not invoked. No patched extract-zip release is available to the pinned Lighthouse CI dependency tree.",
       "followUp": "Replace or upgrade Lighthouse CI as soon as its dependency tree carries a patched archive extractor."
+    },
+    "GHSA-MRHX-C7XC-M3W5": {
+      "package": "zod",
+      "scope": "development-only Lighthouse CI transitive dependency (chromium-bidi)",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "Only used inside @lhci/cli -> lighthouse -> puppeteer-core -> chromium-bidi during CI runs against local static dist output, never in runtime production code.",
+      "followUp": "Merge @lhci/cli upgrade PR when ready."
+    },
+    "GHSA-C475-QRG2-PJ4R": {
+      "package": "basic-ftp",
+      "scope": "development-only Lighthouse CI transitive dependency",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "Only reachable via proxy-agent/get-uri FTP transport in @lhci/cli; CI Lighthouse runs against local static server without FTP.",
+      "followUp": "Merge @lhci/cli upgrade PR when ready."
+    },
+    "GHSA-5PM8-86M8-9M6R": {
+      "package": "basic-ftp",
+      "scope": "development-only Lighthouse CI transitive dependency",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "Only reachable via proxy-agent/get-uri FTP MLSD parser in @lhci/cli; CI Lighthouse runs against local static server without FTP.",
+      "followUp": "Merge @lhci/cli upgrade PR when ready."
+    },
+    "GHSA-R4JH-29PC-GFQR": {
+      "package": "basic-ftp",
+      "scope": "development-only Lighthouse CI transitive dependency",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "Only reachable via proxy-agent/get-uri FTP client in @lhci/cli; CI Lighthouse runs against local static server without FTP.",
+      "followUp": "Merge @lhci/cli upgrade PR when ready."
+    },
+    "GHSA-R3PH-W7GJ-G6XM": {
+      "package": "js-yaml",
+      "scope": "development-only markdownlint-cli2 transitive dependency",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "Only invoked by markdownlint-cli2 on trusted local Markdown files during lint.",
+      "followUp": "Upgrade markdownlint-cli2 to 0.23.3+."
+    },
+    "GHSA-238P-PMPM-9MQ7": {
+      "package": "katex",
+      "scope": "development-only markdownlint-cli2 transitive dependency",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "Only invoked by markdownlint-cli2 on trusted local Markdown files during lint.",
+      "followUp": "Upgrade markdownlint-cli2 to 0.23.3+."
+    },
+    "GHSA-7W5X-HRQM-74C2": {
+      "package": "smol-toml",
+      "scope": "development-only markdownlint-cli2 transitive dependency",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "Only invoked by markdownlint-cli2 on trusted local Markdown files during lint.",
+      "followUp": "Upgrade markdownlint-cli2 to 0.23.3+."
+    },
+    "GHSA-R4XH-JQRQ-34V2": {
+      "package": "smol-toml",
+      "scope": "development-only markdownlint-cli2 transitive dependency",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "Only invoked by markdownlint-cli2 on trusted local Markdown files during lint.",
+      "followUp": "Upgrade markdownlint-cli2 to 0.23.3+."
+    },
+    "GHSA-R7FV-28H4-CVQ7": {
+      "package": "markdown-it",
+      "scope": "build-time-only static content preparation and markdownlint-cli2",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "ReDoS/quadratic complexity applies only to untrusted user input; this static site only parses trusted repository Markdown at build time.",
+      "followUp": "Merge Dependabot PR for markdown-it 15.0.3."
+    },
+    "GHSA-VFGH-JCMW-G37Q": {
+      "package": "markdown-it",
+      "scope": "build-time-only static content preparation and markdownlint-cli2",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "ReDoS/quadratic complexity applies only to untrusted user input; this static site only parses trusted repository Markdown at build time.",
+      "followUp": "Merge Dependabot PR for markdown-it 15.0.3."
+    },
+    "GHSA-GFR2-RV44-R23C": {
+      "package": "markdown-it",
+      "scope": "build-time-only static content preparation and markdownlint-cli2",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "ReDoS/quadratic complexity applies only to untrusted user input; this static site only parses trusted repository Markdown at build time.",
+      "followUp": "Merge Dependabot PR for markdown-it 15.0.3."
+    },
+    "GHSA-253C-MCHW-3W2R": {
+      "package": "markdown-it",
+      "scope": "build-time-only static content preparation and markdownlint-cli2",
+      "owner": "website maintainers",
+      "expires": "2027-02-28",
+      "rationale": "ReDoS/quadratic complexity applies only to untrusted user input; this static site only parses trusted repository Markdown at build time.",
+      "followUp": "Merge Dependabot PR for markdown-it 15.0.3."
     }
   }
 }

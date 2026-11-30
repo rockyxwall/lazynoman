@@ -56,4 +56,3 @@ export function getNovelData(slug: string): NovelData | null {
     return null;
   }
 }
-

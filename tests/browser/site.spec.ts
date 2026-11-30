@@ -170,7 +170,9 @@ test("article exposes navigation and interactions", async ({
   await expect(toc).toBeVisible();
   if (isMobile) await toc.locator("summary").click();
   await expect(toc.locator("[data-toc]")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Share this article" }),
+  ).toBeVisible();
   const image = page.locator(".article-image");
   await expect(image).toBeVisible();
   await expect(page.locator("#waline")).toBeAttached();
