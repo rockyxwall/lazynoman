@@ -11,8 +11,11 @@ interface Props {
 const { title, url, class: className = "" } = Astro.props;
 const shareText = encodeURIComponent(title);
 const shareUrl = encodeURIComponent(url);
+const locals = Astro.locals as Record<string, number>;
+const instanceIndex = (locals.__shareButtonCount =
+  (locals.__shareButtonCount ?? 0) + 1);
 const urlHash = createHash("sha1").update(url).digest("hex").slice(0, 8);
-const flyoutId = `share-flyout-${urlHash}-${crypto.randomUUID().slice(0, 4)}`;
+const flyoutId = `share-flyout-${urlHash}-${instanceIndex}`;
 ---
 
 <div class:list={["share-menu-container", className]}>
