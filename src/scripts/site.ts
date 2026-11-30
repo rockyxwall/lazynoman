@@ -113,12 +113,34 @@ const tocLinks = [
   ...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a"),
 ];
 if (tocLinks.length) {
+  const linkTargetId = (link: HTMLAnchorElement) => {
+    const raw = link.hash.slice(1);
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
+  };
+  const syncTocLinks = (activeIds: Set<string>) => {
+    tocLinks.forEach((link) => {
+      if (activeIds.has(linkTargetId(link))) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
   if (CSS.supports("scroll-target-group: auto")) {
     const syncAriaCurrent = () => {
-      const currentLink = document.querySelector("[data-toc] a:target-current");
-      tocLinks.forEach((link) => {
-        link.toggleAttribute("aria-current", link === currentLink);
-      });
+      const activeIds = new Set(
+        [
+          ...document.querySelectorAll<HTMLAnchorElement>(
+            "[data-toc] a:target-current",
+          ),
+        ].map(linkTargetId),
+      );
+      syncTocLinks(activeIds);
     };
     syncAriaCurrent();
     document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
@@ -127,20 +149,13 @@ if (tocLinks.length) {
       (entries) => {
         for (const entry of entries)
           if (entry.isIntersecting) {
-            tocLinks.forEach((link) =>
-              link.toggleAttribute(
-                "aria-current",
-                link.hash === `#${entry.target.id}`,
-              ),
-            );
+            syncTocLinks(new Set([entry.target.id]));
           }
       },
       { rootMargin: "-15% 0px -70%" },
     );
     tocLinks.forEach((link) => {
-      const target = document.getElementById(
-        decodeURIComponent(link.hash.slice(1)),
-      );
+      const target = document.getElementById(linkTargetId(link));
       if (target) observer.observe(target);
     });
   }

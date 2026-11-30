@@ -350,3 +350,37 @@ test("share button opens fallback popover when Web Share API is unavailable", as
   await expect(flyout).toBeHidden();
   await expect(shareBtn).toHaveAttribute("aria-expanded", "false");
 });
+
+test("TOC scrollspy sets aria-current='location' across TOC containers", async ({
+  page,
+}) => {
+  await page.goto(
+    "/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/",
+  );
+  const firstTocLink = page.locator("[data-toc] a").first();
+  const href = await firstTocLink.getAttribute("href");
+  expect(href).toBeTruthy();
+  const targetId = decodeURIComponent(href!.slice(1));
+
+  await page.evaluate((id) => {
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: "instant", block: "start" });
+    document.dispatchEvent(new Event("scrollend"));
+  }, targetId);
+
+  await expect
+    .poll(() => page.locator('[data-toc] a[aria-current="location"]').count())
+    .toBeGreaterThan(0);
+
+  await expect(page.locator('[data-toc] a[aria-current=""]')).toHaveCount(0);
+
+  const matchingLinks = page.locator(`[data-toc] a[href="${href}"]`);
+  const count = await matchingLinks.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    await expect(matchingLinks.nth(i)).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
+  }
+});
