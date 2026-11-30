@@ -19,19 +19,28 @@ interface Props {
 }
 
 const { caption, novels } = Astro.props;
+const captionId = caption
+  ? `novel-table-${Math.random().toString(36).slice(2, 8)}`
+  : undefined;
 ---
 
-<div class="novel-table-wrapper my-6">
+<div
+  class="novel-table-wrapper my-6"
+  tabindex="0"
+  role="region"
+  aria-labelledby={captionId}
+  aria-label={captionId ? undefined : "Novel rankings"}
+>
   <table class="novel-table">
-    {caption && <caption class="sr-only">{caption}</caption>}
+    {caption && <caption id={captionId} class="sr-only">{caption}</caption>}
     <thead>
       <tr>
-        <th class="w-16">Tier</th>
-        <th>Title</th>
-        <th>Tropes / Subgenre</th>
-        <th class="w-24">Status</th>
-        <th class="w-20">Score</th>
-        <th class="w-28 text-right">Links</th>
+        <th scope="col" class="w-16">Tier</th>
+        <th scope="col">Title</th>
+        <th scope="col">Tropes / Subgenre</th>
+        <th scope="col" class="w-24">Status</th>
+        <th scope="col" class="w-20">Score</th>
+        <th scope="col" class="w-28 text-right">Links</th>
       </tr>
     </thead>
     <tbody>

@@ -35,7 +35,7 @@ export function publicationTime(post: Post): number {
 }
 
 export function sortPosts(posts: Post[]): Post[] {
-  return [...posts].sort(
+  return posts.toSorted(
     (left, right) =>
       publicationTime(right) - publicationTime(left) ||
       (left.data.url < right.data.url

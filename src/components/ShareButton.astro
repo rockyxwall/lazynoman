@@ -10,17 +10,18 @@ interface Props {
 const { title, url, class: className = "" } = Astro.props;
 const shareText = encodeURIComponent(title);
 const shareUrl = encodeURIComponent(url);
+const flyoutId = `share-flyout-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class:list={["share-menu-container", className]}>
   <button
     type="button"
     class="share-btn"
+    style={`anchor-name: --${flyoutId};`}
     data-share-btn
     data-title={title}
     data-url={url}
     aria-label="Share this article"
-    aria-haspopup="true"
     aria-expanded="false"
   >
     <Share2
@@ -31,9 +32,14 @@ const shareUrl = encodeURIComponent(url);
   </button>
 
   <!-- Flyout dropdown fallback for browsers without Web Share API -->
-  <div class="share-flyout" data-share-flyout role="menu" hidden>
+  <div
+    id={flyoutId}
+    popover="auto"
+    class="share-flyout"
+    style={`position-anchor: --${flyoutId};`}
+    data-share-flyout
+  >
     <a
-      role="menuitem"
       class="share-flyout-item"
       href={`https://x.com/intent/tweet?text=${shareText}&url=${shareUrl}`}
       target="_blank"
@@ -42,7 +48,6 @@ const shareUrl = encodeURIComponent(url);
       <span>X (Twitter)</span>
     </a>
     <a
-      role="menuitem"
       class="share-flyout-item"
       href={`https://bsky.app/intent/compose?text=${shareText}%20${shareUrl}`}
       target="_blank"
@@ -51,7 +56,6 @@ const shareUrl = encodeURIComponent(url);
       <span>Bluesky</span>
     </a>
     <a
-      role="menuitem"
       class="share-flyout-item"
       href={`https://www.reddit.com/submit?url=${shareUrl}&title=${shareText}`}
       target="_blank"
@@ -61,7 +65,6 @@ const shareUrl = encodeURIComponent(url);
     </a>
     <button
       type="button"
-      role="menuitem"
       class="share-flyout-item copy-item"
       data-copy-btn
     >
@@ -76,77 +79,62 @@ const shareUrl = encodeURIComponent(url);
 
 <script>
   function setupShareButtons() {
-    document.querySelectorAll(".share-menu-container").forEach((container) => {
-      const btn =
-        container.querySelector<HTMLButtonElement>("[data-share-btn]");
-      const flyout = container.querySelector<HTMLElement>(
-        "[data-share-flyout]",
-      );
-      const copyBtn =
-        container.querySelector<HTMLButtonElement>("[data-copy-btn]");
-      const copyLabel = container.querySelector<HTMLElement>(".copy-label");
+    document
+      .querySelectorAll<HTMLElement>(".share-menu-container")
+      .forEach((container) => {
+        if (container.dataset.bound === "true") return;
+        container.dataset.bound = "true";
 
-      if (!btn || !flyout) return;
+        const btn =
+          container.querySelector<HTMLButtonElement>("[data-share-btn]");
+        const flyout = container.querySelector<HTMLElement>(
+          "[data-share-flyout]",
+        );
+        const copyBtn =
+          container.querySelector<HTMLButtonElement>("[data-copy-btn]");
+        const copyLabel = container.querySelector<HTMLElement>(".copy-label");
 
-      btn.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        const title = btn.dataset.title || document.title;
-        const url = btn.dataset.url || window.location.href;
+        if (!btn || !flyout) return;
 
-        // Try native Web Share API first (supported on all mobile & modern desktop browsers)
-        if (typeof navigator !== "undefined" && navigator.share) {
-          try {
-            await navigator.share({ title, url });
-            return;
-          } catch (err: any) {
-            // User cancelled or dismissed share sheet
-            if (err.name === "AbortError") return;
+        flyout.addEventListener("toggle", (e) => {
+          const open = (e as ToggleEvent).newState === "open";
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+
+        btn.addEventListener("click", async () => {
+          const title = btn.dataset.title || document.title;
+          const url = btn.dataset.url || window.location.href;
+
+          // Try native Web Share API first (supported on all mobile & modern desktop browsers)
+          if (typeof navigator !== "undefined" && navigator.share) {
+            try {
+              await navigator.share({ title, url });
+              return;
+            } catch (err: any) {
+              // User cancelled or dismissed share sheet
+              if (err.name === "AbortError") return;
+            }
           }
-        }
 
-        // Fallback: toggle dropdown flyout
-        const isHidden = flyout.hasAttribute("hidden");
-        // Close other open flyouts
-        document.querySelectorAll("[data-share-flyout]").forEach((f) => {
-          f.setAttribute("hidden", "");
-        });
-        document.querySelectorAll("[data-share-btn]").forEach((b) => {
-          b.setAttribute("aria-expanded", "false");
+          // Fallback: toggle native popover flyout
+          flyout.togglePopover();
         });
 
-        if (isHidden) {
-          flyout.removeAttribute("hidden");
-          btn.setAttribute("aria-expanded", "true");
-        }
+        // Copy link inside flyout
+        copyBtn?.addEventListener("click", async () => {
+          const url = btn.dataset.url || window.location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            if (copyLabel) copyLabel.textContent = "Copied!";
+            setTimeout(() => {
+              if (copyLabel) copyLabel.textContent = "Copy link";
+              if (flyout.matches(":popover-open")) flyout.hidePopover();
+            }, 1500);
+          } catch {
+            if (copyLabel) copyLabel.textContent = "Failed to copy";
+          }
+        });
       });
-
-      // Copy link inside flyout
-      copyBtn?.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        const url = btn.dataset.url || window.location.href;
-        try {
-          await navigator.clipboard.writeText(url);
-          if (copyLabel) copyLabel.textContent = "Copied!";
-          setTimeout(() => {
-            if (copyLabel) copyLabel.textContent = "Copy link";
-            flyout.setAttribute("hidden", "");
-            btn.setAttribute("aria-expanded", "false");
-          }, 1500);
-        } catch {
-          if (copyLabel) copyLabel.textContent = "Failed to copy";
-        }
-      });
-    });
-
-    // Close on click outside
-    document.addEventListener("click", () => {
-      document.querySelectorAll("[data-share-flyout]").forEach((f) => {
-        f.setAttribute("hidden", "");
-      });
-      document.querySelectorAll("[data-share-btn]").forEach((b) => {
-        b.setAttribute("aria-expanded", "false");
-      });
-    });
   }
 
   // Setup on page load and client transitions
@@ -188,23 +176,27 @@ const shareUrl = encodeURIComponent(url);
 
   /* Flyout Dropdown Menu */
   .share-flyout {
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    z-index: 50;
     min-width: 145px;
     padding: 0.35rem;
     border-radius: var(--radius-sm);
     background: var(--surface-elv);
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-flyout);
-    display: flex;
     flex-direction: column;
     gap: 0.2rem;
   }
 
-  .share-flyout[hidden] {
-    display: none;
+  .share-flyout:popover-open {
+    display: flex;
+  }
+
+  @supports (position-area: block-end) {
+    .share-flyout {
+      inset: auto;
+      margin: 0.375rem 0 0 0;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
   }
 
   .share-flyout-item {

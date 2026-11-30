@@ -121,6 +121,7 @@ const structuredData = JSON.stringify({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="dark" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {robots && <meta name="robots" content={robots} />}
@@ -170,6 +171,8 @@ const structuredData = JSON.stringify({
           el.classList.add("js");
           var theme = localStorage.getItem("theme");
           el.dataset.theme = theme ?? "dark";
+          var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (colorSchemeMeta) colorSchemeMeta.setAttribute("content", el.dataset.theme);
 
           var accent = localStorage.getItem("preference-accent-color");
           if (accent) el.setAttribute("data-accent", accent);

@@ -3,6 +3,9 @@ root.classList.add("js");
 
 function syncThemeControl() {
   const light = root.dataset.theme === "light";
+  document
+    .querySelector('meta[name="color-scheme"]')
+    ?.setAttribute("content", light ? "light" : "dark");
   const toggle = document.querySelector<HTMLButtonElement>(
     "[data-theme-toggle]",
   );
@@ -42,7 +45,6 @@ menuButton?.addEventListener("click", () => {
   menuButton.setAttribute("aria-expanded", String(open));
   menu?.toggleAttribute("data-open", open);
 });
-
 
 const progress = document.querySelector<HTMLElement>("[data-reading-progress]");
 if (progress) {
@@ -110,27 +112,38 @@ document
 const tocLinks = [
   ...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a"),
 ];
-if (tocLinks.length && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          tocLinks.forEach((link) =>
-            link.toggleAttribute(
-              "aria-current",
-              link.hash === `#${entry.target.id}`,
-            ),
-          );
-        }
-    },
-    { rootMargin: "-15% 0px -70%" },
-  );
-  tocLinks.forEach((link) => {
-    const target = document.getElementById(
-      decodeURIComponent(link.hash.slice(1)),
+if (tocLinks.length) {
+  if (CSS.supports("scroll-target-group: auto")) {
+    const syncAriaCurrent = () => {
+      const currentLink = document.querySelector("[data-toc] a:target-current");
+      tocLinks.forEach((link) => {
+        link.toggleAttribute("aria-current", link === currentLink);
+      });
+    };
+    syncAriaCurrent();
+    document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
+  } else if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            tocLinks.forEach((link) =>
+              link.toggleAttribute(
+                "aria-current",
+                link.hash === `#${entry.target.id}`,
+              ),
+            );
+          }
+      },
+      { rootMargin: "-15% 0px -70%" },
     );
-    if (target) observer.observe(target);
-  });
+    tocLinks.forEach((link) => {
+      const target = document.getElementById(
+        decodeURIComponent(link.hash.slice(1)),
+      );
+      if (target) observer.observe(target);
+    });
+  }
 }
 
 function loadAds() {

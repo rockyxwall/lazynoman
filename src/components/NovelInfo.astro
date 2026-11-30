@@ -75,9 +75,9 @@ const displayChips = Array.from(new Set(allChips));
     class="meta flex items-center justify-between gap-3 text-sm text-[var(--muted)] mb-4 flex-wrap"
   >
     <div class="flex items-center gap-2">
-      <time datetime={post.data.date}>{displayDate(post)}</time> · {
-        readingMinutes(post)
-      } min read
+      <time datetime={post.data.date}>{displayDate(post)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes(post)} min read</span>
     </div>
     <div class="flex items-center gap-2">
       {
@@ -105,6 +105,7 @@ const displayChips = Array.from(new Set(allChips));
             src={image}
             alt={`${post.data.title} cover`}
             loading="eager"
+            fetchpriority="high"
             width="400"
             height="533"
           />

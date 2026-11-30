@@ -45,8 +45,16 @@ test("theme choice persists across navigation", async ({ page, isMobile }) => {
   await page.getByRole("button", { name: /switch to/i }).click();
   const expected = before === "light" ? "dark" : "light";
   await expect(page.locator("html")).toHaveAttribute("data-theme", expected);
+  await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
+    "content",
+    expected,
+  );
   await page.goto("/posts/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", expected);
+  await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
+    "content",
+    expected,
+  );
 });
 
 test("first taxonomy image is prioritized and later images remain lazy", async ({
@@ -216,10 +224,12 @@ test("settings customization flyout opens, updates options, and dismisses", asyn
 
   const trigger = page.locator("[data-settings-trigger]");
   await expect(trigger).toBeVisible();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await trigger.click();
 
   const menu = page.locator("[data-settings-menu]");
   await expect(menu).toBeVisible();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
 
   // Bounding box must be inside visible viewport
   const box = await menu.boundingBox();
@@ -234,16 +244,51 @@ test("settings customization flyout opens, updates options, and dismisses", asyn
   // Density choice updates html attribute
   const compactBtn = page.locator('[data-density-choice="compact"]');
   await compactBtn.click();
-  await expect(page.locator("html")).toHaveAttribute("data-card-density", "compact");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-card-density",
+    "compact",
+  );
 
   if (isMobile) {
     const closeBtn = page.locator("[data-settings-close]");
     await expect(closeBtn).toBeVisible();
     await closeBtn.click();
     await expect(menu).toBeHidden();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
   } else {
     // Outside click dismisses on desktop
     await page.locator("main").click({ position: { x: 50, y: 50 } });
     await expect(menu).toBeHidden();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+    // Re-open and verify Escape light-dismiss
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
   }
+});
+
+test("share button opens fallback popover when Web Share API is unavailable", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", {
+      value: undefined,
+      configurable: true,
+    });
+  });
+  await page.goto(
+    "/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/",
+  );
+  const shareBtn = page.locator("[data-share-btn]").first();
+  const flyout = page.locator("[data-share-flyout]").first();
+  await expect(shareBtn).toHaveAttribute("aria-expanded", "false");
+  await shareBtn.click();
+  await expect(flyout).toBeVisible();
+  await expect(shareBtn).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(flyout).toBeHidden();
+  await expect(shareBtn).toHaveAttribute("aria-expanded", "false");
 });

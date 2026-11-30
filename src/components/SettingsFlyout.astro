@@ -21,8 +21,8 @@ const palettes = [
   <button
     type="button"
     class="icon-button settings-trigger inline-flex items-center gap-1.5"
+    popovertarget="settings-popover"
     data-settings-trigger
-    aria-haspopup="true"
     aria-expanded="false"
     aria-label="Customize interface"
     title="Customize site theme & accents"
@@ -31,19 +31,12 @@ const palettes = [
     <span class="text-xs font-bold sm:hidden">Customization</span>
   </button>
 
-  <!-- Mobile Backdrop Overlay -->
+  <!-- Popover Menu (Desktop) / Bottom Sheet (Mobile) -->
   <div
-    class="settings-backdrop fixed inset-0 bg-black/60 z-[90] hidden sm:hidden backdrop-blur-xs transition-opacity"
-    data-settings-backdrop
-    aria-hidden="true"
-  ></div>
-
-  <!-- Flyout Menu (Desktop) / Bottom Sheet (Mobile) -->
-  <div
-    class="settings-popover hidden fixed sm:absolute inset-x-3 bottom-4 sm:bottom-auto sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 w-auto sm:w-72 max-h-[85vh] sm:max-h-[calc(100vh-5rem)] overflow-y-auto p-4 sm:p-3 rounded-2xl sm:rounded-xl border border-[var(--border)] bg-[var(--surface-elv)] shadow-2xl z-[100] backdrop-blur-xl overscroll-contain"
+    id="settings-popover"
+    popover="auto"
+    class="settings-popover w-auto sm:w-72 max-h-[85vh] sm:max-h-[calc(100vh-5rem)] overflow-y-auto p-4 sm:p-3 rounded-2xl sm:rounded-xl border border-[var(--border)] bg-[var(--surface-elv)] shadow-2xl backdrop-blur-xl overscroll-contain"
     data-settings-menu
-    role="dialog"
-    aria-modal="true"
     aria-label="Interface Customization"
   >
     <div class="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border)]">
@@ -59,6 +52,8 @@ const palettes = [
       <!-- Mobile Close Button -->
       <button
         type="button"
+        popovertarget="settings-popover"
+        popovertargetaction="hide"
         class="close-button p-1 rounded-lg text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] sm:hidden transition-colors"
         data-settings-close
         aria-label="Close settings"
@@ -136,87 +131,20 @@ const palettes = [
 <script>
   function initSettingsFlyout() {
     const root = document.querySelector('[data-settings-root]') as HTMLElement | null;
-    if (!root) return;
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
 
     const trigger = root.querySelector('[data-settings-trigger]') as HTMLButtonElement | null;
     const menu = root.querySelector('[data-settings-menu]') as HTMLElement | null;
-    const backdrop = root.querySelector('[data-settings-backdrop]') as HTMLElement | null;
-    const closeBtn = root.querySelector('[data-settings-close]') as HTMLButtonElement | null;
     const bgToggle = root.querySelector('[data-accent-bg-toggle]') as HTMLInputElement | null;
     const paletteButtons = root.querySelectorAll('[data-accent-choice]');
     const densityButtons = root.querySelectorAll('[data-density-choice]');
 
-    if (!trigger || !menu || !backdrop) return;
+    if (!trigger || !menu) return;
 
-    // Portal modal to document.body on mobile viewports (< 640px)
-    // to break out of sticky site-header's backdrop-filter containing block
-    function syncPortal() {
-      const isMobile = window.innerWidth < 640;
-      if (isMobile) {
-        if (menu && menu.parentElement !== document.body) {
-          document.body.appendChild(backdrop!);
-          document.body.appendChild(menu);
-        }
-      } else {
-        if (menu && menu.parentElement !== root) {
-          root?.appendChild(backdrop!);
-          root?.appendChild(menu);
-        }
-      }
-    }
-
-    syncPortal();
-    window.addEventListener('resize', syncPortal, { passive: true });
-
-    function openMenu() {
-      syncPortal();
-      menu?.classList.remove('hidden');
-      backdrop?.classList.remove('hidden');
-      trigger?.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeMenu() {
-      menu?.classList.add('hidden');
-      backdrop?.classList.add('hidden');
-      trigger?.setAttribute('aria-expanded', 'false');
-    }
-
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = !menu.classList.contains('hidden');
-      if (isOpen) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    closeBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeMenu();
-    });
-
-    backdrop.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeMenu();
-    });
-
-    // Don't bubble clicks from inside the menu out to document
-    menu.addEventListener('click', (e) => {
-      e.stopPropagation();
-    });
-
-    document.addEventListener('click', (e) => {
-      const target = e.target as Node;
-      if (!root.contains(target) && !menu.contains(target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeMenu();
-      }
+    menu.addEventListener('toggle', (e) => {
+      const open = (e as ToggleEvent).newState === 'open';
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
     // Sync current values from documentElement or localStorage
@@ -296,3 +224,41 @@ const palettes = [
   initSettingsFlyout();
   document.addEventListener('astro:page-load', initSettingsFlyout);
 </script>
+
+<style>
+  .settings-popover::backdrop {
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (width < 640px) {
+    .settings-popover {
+      inset: auto 0.75rem 1rem 0.75rem;
+      margin: 0;
+    }
+  }
+
+  @media (width >= 640px) {
+    .settings-popover::backdrop {
+      background: transparent;
+      backdrop-filter: none;
+    }
+
+    @supports (position-area: block-end) {
+      .settings-popover {
+        inset: auto;
+        margin: 0.5rem 0 0 0;
+        position-area: block-end span-inline-start;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      }
+    }
+
+    @supports not (position-area: block-end) {
+      .settings-popover {
+        position: fixed;
+        inset: 4.5rem 1rem auto auto;
+        margin: 0;
+      }
+    }
+  }
+</style>
