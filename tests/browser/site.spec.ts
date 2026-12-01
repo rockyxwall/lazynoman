@@ -468,6 +468,75 @@ test("TOC scrollspy sets aria-current='location' across TOC containers", async (
   }
 });
 
+test("TOC landmarks have distinct labels and track upward & bottom scroll", async ({
+  page,
+}) => {
+  await page.goto(
+    "/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/",
+  );
+
+  const navs = page.locator("nav[data-toc]");
+  await expect(navs).toHaveCount(2);
+  await expect(navs.nth(0)).toHaveAttribute("aria-label", "On this page");
+  await expect(navs.nth(1)).toHaveAttribute("aria-label", "Table of contents");
+
+  const tocHrefs = await page
+    .locator(".article-toc [data-toc] a")
+    .evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href") ?? "").filter(Boolean),
+    );
+  expect(tocHrefs.length).toBeGreaterThanOrEqual(3);
+
+  const firstHref = tocHrefs[0];
+  const midHref = tocHrefs[Math.floor(tocHrefs.length / 2)];
+  const lastHref = tocHrefs.at(-1)!;
+
+  // Scroll down to middle heading
+  await page.evaluate(
+    (id) => {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: "instant", block: "start" });
+      document.dispatchEvent(new Event("scrollend"));
+    },
+    decodeURIComponent(midHref.slice(1)),
+  );
+  await expect(
+    page.locator(`[data-toc] a[href="${midHref}"]`).first(),
+  ).toHaveAttribute("aria-current", "location");
+
+  // Scroll back up to first heading (regression check for upward scroll)
+  await page.evaluate(
+    (id) => {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: "instant", block: "start" });
+      document.dispatchEvent(new Event("scrollend"));
+    },
+    decodeURIComponent(firstHref.slice(1)),
+  );
+  await expect(
+    page.locator(`[data-toc] a[href="${firstHref}"]`).first(),
+  ).toHaveAttribute("aria-current", "location");
+
+  // In fallback browsers without scroll-target-group, bottom scroll activates last heading
+  const supportsScrollTargetGroup = await page.evaluate(() =>
+    CSS.supports("scroll-target-group: auto"),
+  );
+  if (!supportsScrollTargetGroup) {
+    await page.evaluate(() => {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: "instant",
+      });
+      document.dispatchEvent(new Event("scrollend"));
+    });
+    await expect(
+      page.locator(`[data-toc] a[href="${lastHref}"]`).first(),
+    ).toHaveAttribute("aria-current", "location");
+  }
+});
+
 test("settings mobile close button restores focus to trigger", async ({
   page,
   isMobile,

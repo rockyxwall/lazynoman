@@ -139,14 +139,14 @@ const novel = novelSlug ? getNovelData(novelSlug) : null;
         />
         <article class="article-shell container">
           {toc.length > 0 && (
-            <aside class="article-toc" aria-label="On this page">
+            <aside class="article-toc">
               <div class="toc-sidebar-header">
                 <List class="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
                   On this page
                 </span>
               </div>
-              <nav data-toc>
+              <nav data-toc aria-label="On this page">
                 <ol>
                   {toc.map((heading) => (
                     <li class:list={{ nested: heading.depth === 3 }}>
@@ -211,7 +211,6 @@ const novel = novelSlug ? getNovelData(novelSlug) : null;
             {toc.length > 0 && (
               <aside
                 class="article-toc-inline"
-                aria-label="Table of contents"
                 data-responsive-toc
               >
                 <details class="toc-inline-details">
@@ -225,7 +224,7 @@ const novel = novelSlug ? getNovelData(novelSlug) : null;
                     </span>
                     <ChevronDown class="w-4 h-4 text-[var(--muted)] toc-chevron transition-transform duration-200" />
                   </summary>
-                  <nav data-toc>
+                  <nav data-toc aria-label="Table of contents">
                     <ol class="toc-inline-list">
                       {toc.map((heading) => (
                         <li class:list={{ nested: heading.depth === 3 }}>

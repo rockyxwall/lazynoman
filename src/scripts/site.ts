@@ -144,20 +144,48 @@ if (tocLinks.length) {
     };
     syncAriaCurrent();
     document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
-  } else if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) {
-            syncTocLinks(new Set([entry.target.id]));
+    addEventListener("hashchange", syncAriaCurrent, { passive: true });
+  } else {
+    const targets = [...new Set(tocLinks.map(linkTargetId))]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    let lastActiveId: string | undefined;
+    const syncFromScroll = () => {
+      if (!targets.length) return;
+      const atBottom =
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      let activeId: string | undefined;
+      if (atBottom) {
+        activeId = targets.at(-1)?.id;
+      } else {
+        const threshold = innerHeight * 0.25;
+        activeId = targets[0].id;
+        for (const target of targets) {
+          if (target.getBoundingClientRect().top <= threshold) {
+            activeId = target.id;
           }
-      },
-      { rootMargin: "-15% 0px -70%" },
-    );
-    tocLinks.forEach((link) => {
-      const target = document.getElementById(linkTargetId(link));
-      if (target) observer.observe(target);
-    });
+        }
+      }
+      if (activeId === lastActiveId) return;
+      lastActiveId = activeId;
+      syncTocLinks(activeId ? new Set([activeId]) : new Set());
+    };
+
+    syncFromScroll();
+    document.addEventListener("scrollend", syncFromScroll, { passive: true });
+    addEventListener("hashchange", syncFromScroll, { passive: true });
+    if (!("onscrollend" in window)) {
+      let scrollEndTimer: ReturnType<typeof setTimeout> | undefined;
+      addEventListener(
+        "scroll",
+        () => {
+          clearTimeout(scrollEndTimer);
+          scrollEndTimer = setTimeout(syncFromScroll, 100);
+        },
+        { passive: true },
+      );
+    }
   }
 }
 
