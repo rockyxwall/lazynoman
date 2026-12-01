@@ -113,6 +113,40 @@ test("accent presets apply in light mode and persist across navigation", async (
   ).toBe(mikuAccent);
 });
 
+test("primary-button and skip-link pass color-contrast across all accent presets in dark and light themes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const theme of ["dark", "light"] as const) {
+    for (const preset of [
+      "asuka",
+      "ayanami",
+      "miku",
+      "inanis",
+      "amelia",
+      "fubuki",
+    ]) {
+      await page.evaluate(
+        ({ t, p }) => {
+          document.documentElement.dataset.theme = t;
+          document.documentElement.setAttribute("data-accent", p);
+        },
+        { t: theme, p: preset },
+      );
+      const results = await new AxeBuilder({ page })
+        .include(".primary-button")
+        .include(".skip-link")
+        .withRules(["color-contrast"])
+        .analyze();
+      expect(
+        results.violations,
+        `[${theme}/${preset}] ` +
+          results.violations.map((v) => `${v.id}: ${v.help}`).join("\n"),
+      ).toEqual([]);
+    }
+  }
+});
+
 test("first taxonomy image is prioritized and later images remain lazy", async ({
   page,
 }) => {
