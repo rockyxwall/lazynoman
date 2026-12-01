@@ -103,7 +103,6 @@ const flyoutId = `share-flyout-${urlHash}-${instanceIndex}`;
 
         let copyTimer: ReturnType<typeof setTimeout> | undefined;
         let dismissedByTriggerPointer = false;
-        let pointerResetController: AbortController | undefined;
 
         flyout.addEventListener("toggle", (e) => {
           const open = (e as ToggleEvent).newState === "open";
@@ -111,25 +110,11 @@ const flyoutId = `share-flyout-${urlHash}-${instanceIndex}`;
         });
 
         btn.addEventListener("pointerdown", () => {
-          pointerResetController?.abort();
           dismissedByTriggerPointer = flyout.matches(":popover-open");
-          if (dismissedByTriggerPointer) {
-            pointerResetController = new AbortController();
-            const reset = () => {
-              pointerResetController?.abort();
-              queueMicrotask(() => {
-                dismissedByTriggerPointer = false;
-              });
-            };
-            window.addEventListener("pointerup", reset, {
-              once: true,
-              signal: pointerResetController.signal,
-            });
-            window.addEventListener("pointercancel", reset, {
-              once: true,
-              signal: pointerResetController.signal,
-            });
-          }
+        });
+
+        btn.addEventListener("keydown", () => {
+          dismissedByTriggerPointer = false;
         });
 
         btn.addEventListener("click", async () => {
