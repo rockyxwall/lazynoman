@@ -350,6 +350,23 @@ test("share button opens fallback popover when Web Share API is unavailable", as
   await shareBtn.click();
   await expect(flyout).toBeVisible();
   await expect(shareBtn).toHaveAttribute("aria-expanded", "true");
+
+  // Second click on trigger should close rather than light-dismiss and reopen
+  await shareBtn.click();
+  await expect(flyout).toBeHidden();
+  await expect(shareBtn).toHaveAttribute("aria-expanded", "false");
+
+  // Re-open via click, then toggle closed via keyboard Enter
+  await shareBtn.click();
+  await expect(flyout).toBeVisible();
+  await shareBtn.focus();
+  await page.keyboard.press("Enter");
+  await expect(flyout).toBeHidden();
+  await expect(shareBtn).toHaveAttribute("aria-expanded", "false");
+
+  // Re-open and verify Escape light-dismiss
+  await shareBtn.click();
+  await expect(flyout).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(flyout).toBeHidden();
   await expect(shareBtn).toHaveAttribute("aria-expanded", "false");
