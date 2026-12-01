@@ -372,6 +372,68 @@ test("share button opens fallback popover when Web Share API is unavailable", as
   await expect(shareBtn).toHaveAttribute("aria-expanded", "false");
 });
 
+test("share flyout resets copy state on close and cancels stale auto-hide timer", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", {
+      value: undefined,
+      configurable: true,
+    });
+    (window as any).__failClipboardCopy = false;
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async () => {
+          if ((window as any).__failClipboardCopy) {
+            throw new Error("Clipboard denied");
+          }
+        },
+      },
+      configurable: true,
+    });
+  });
+
+  await page.goto(
+    "/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/",
+  );
+  const shareBtn = page.locator("[data-share-btn]").first();
+  const flyout = page.locator("[data-share-flyout]").first();
+  const copyBtn = flyout.locator("[data-copy-btn]");
+  const copyLabel = flyout.locator(".copy-label");
+
+  await shareBtn.click();
+  await expect(flyout).toBeVisible();
+  await copyBtn.click();
+  await expect(copyLabel).toHaveText("Copied!");
+
+  // Light-dismiss and reopen before 1500ms timer would have fired
+  await page.keyboard.press("Escape");
+  await expect(flyout).toBeHidden();
+
+  await shareBtn.click();
+  await expect(flyout).toBeVisible();
+  await expect(copyLabel).toHaveText("Copy link");
+
+  // Fast-forward past 1500ms: reopened flyout must stay open
+  await page.clock.fastForward(1600);
+  await expect(flyout).toBeVisible();
+  await expect(copyLabel).toHaveText("Copy link");
+
+  // Clipboard rejection should also reset on close/reopen
+  await page.evaluate(() => {
+    (window as any).__failClipboardCopy = true;
+  });
+  await copyBtn.click();
+  await expect(copyLabel).toHaveText("Failed to copy");
+
+  await page.keyboard.press("Escape");
+  await expect(flyout).toBeHidden();
+  await shareBtn.click();
+  await expect(flyout).toBeVisible();
+  await expect(copyLabel).toHaveText("Copy link");
+});
+
 test("TOC scrollspy sets aria-current='location' across TOC containers", async ({
   page,
 }) => {

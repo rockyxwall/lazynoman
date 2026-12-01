@@ -101,12 +101,20 @@ const flyoutId = `share-flyout-${urlHash}-${instanceIndex}`;
 
         if (!btn || !flyout) return;
 
+        const initialCopyLabel = copyLabel?.textContent ?? "Copy link";
         let copyTimer: ReturnType<typeof setTimeout> | undefined;
         let dismissedByTriggerPointer = false;
+
+        function resetCopyState() {
+          clearTimeout(copyTimer);
+          copyTimer = undefined;
+          if (copyLabel) copyLabel.textContent = initialCopyLabel;
+        }
 
         flyout.addEventListener("toggle", (e) => {
           const open = (e as ToggleEvent).newState === "open";
           btn.setAttribute("aria-expanded", open ? "true" : "false");
+          if (!open) resetCopyState();
         });
 
         btn.addEventListener("pointerdown", () => {
@@ -150,13 +158,17 @@ const flyoutId = `share-flyout-${urlHash}-${instanceIndex}`;
           const url = btn.dataset.url || window.location.href;
           try {
             await navigator.clipboard.writeText(url);
+            if (!flyout.matches(":popover-open")) return;
             clearTimeout(copyTimer);
             if (copyLabel) copyLabel.textContent = "Copied!";
             copyTimer = setTimeout(() => {
-              if (copyLabel) copyLabel.textContent = "Copy link";
+              resetCopyState();
               if (flyout.matches(":popover-open")) flyout.hidePopover();
             }, 1500);
           } catch {
+            if (!flyout.matches(":popover-open")) return;
+            clearTimeout(copyTimer);
+            copyTimer = undefined;
             if (copyLabel) copyLabel.textContent = "Failed to copy";
           }
         });
