@@ -434,6 +434,74 @@ test("share flyout resets copy state on close and cancels stale auto-hide timer"
   await expect(copyLabel).toHaveText("Copy link");
 });
 
+test("article code copy button excludes own label and cancels stale timer", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    (window as any).__copiedText = null;
+    (window as any).__failClipboardCopy = false;
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          if ((window as any).__failClipboardCopy) {
+            throw new Error("Clipboard denied");
+          }
+          (window as any).__copiedText = text;
+        },
+      },
+      configurable: true,
+    });
+  });
+
+  await page.route(
+    "**/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/",
+    async (route) => {
+      const response = await route.fetch();
+      const html = await response.text();
+      await route.fulfill({
+        response,
+        body: html.replace(
+          '<div class="article-body">',
+          '<div class="article-body"><pre id="plain-pre">plain pre block</pre>',
+        ),
+      });
+    },
+  );
+
+  await page.goto(
+    "/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/",
+  );
+  const copyBtn = page.locator("#plain-pre .code-copy");
+  await expect(copyBtn).toHaveText("Copy");
+
+  await copyBtn.click();
+  await expect(copyBtn).toHaveText("Copied");
+  expect(await page.evaluate(() => (window as any).__copiedText)).toBe(
+    "plain pre block",
+  );
+
+  // Second click at 1000ms must cancel the first 1600ms reset timer
+  await page.clock.fastForward(1000);
+  await copyBtn.click();
+  await expect(copyBtn).toHaveText("Copied");
+
+  await page.clock.fastForward(700);
+  await expect(copyBtn).toHaveText("Copied");
+
+  await page.clock.fastForward(1000);
+  await expect(copyBtn).toHaveText("Copy");
+
+  // Clipboard rejection shows "Copy failed" then resets
+  await page.evaluate(() => {
+    (window as any).__failClipboardCopy = true;
+  });
+  await copyBtn.click();
+  await expect(copyBtn).toHaveText("Copy failed");
+  await page.clock.fastForward(1600);
+  await expect(copyBtn).toHaveText("Copy");
+});
+
 test("TOC scrollspy sets aria-current='location' across TOC containers", async ({
   page,
 }) => {

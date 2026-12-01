@@ -60,20 +60,22 @@ if (progress) {
 }
 
 document.querySelectorAll<HTMLElement>(".article-body pre").forEach((pre) => {
+  const codeText =
+    pre.querySelector("code")?.textContent ?? pre.textContent ?? "";
   const button = document.createElement("button");
   button.type = "button";
   button.className = "code-copy";
   button.textContent = "Copy";
+  let resetTimer: ReturnType<typeof setTimeout> | undefined;
   button.addEventListener("click", async () => {
+    clearTimeout(resetTimer);
     try {
-      await navigator.clipboard.writeText(
-        pre.querySelector("code")?.textContent ?? pre.textContent ?? "",
-      );
+      await navigator.clipboard.writeText(codeText);
       button.textContent = "Copied";
     } catch {
       button.textContent = "Copy failed";
     }
-    setTimeout(() => {
+    resetTimer = setTimeout(() => {
       button.textContent = "Copy";
     }, 1600);
   });
