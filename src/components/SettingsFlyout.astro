@@ -69,13 +69,14 @@ const palettes = [
         <span>Accent Palette</span>
       </div>
       <div class="grid grid-cols-2 gap-2 sm:gap-1.5" role="radiogroup" aria-label="Accent Palette">
-        {palettes.map((p) => (
+        {palettes.map((p, index) => (
           <button
             type="button"
             class="palette-btn min-h-[44px] sm:min-h-0 flex items-center justify-between p-2 sm:p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors text-left text-xs"
             data-accent-choice={p.id}
             role="radio"
             aria-checked="false"
+            tabindex={index === 0 ? "0" : "-1"}
           >
             <div class="flex items-center gap-2 sm:gap-1.5">
               <span class="w-3.5 h-3.5 sm:w-3 sm:h-3 rounded-full flex-shrink-0" style={`background-color: ${p.color};`} />
@@ -114,7 +115,10 @@ const palettes = [
     const menu = root.querySelector('[data-settings-menu]') as HTMLElement | null;
     const closeBtn = root.querySelector('[data-settings-close]') as HTMLButtonElement | null;
     const bgToggle = root.querySelector('[data-accent-bg-toggle]') as HTMLInputElement | null;
-    const paletteButtons = root.querySelectorAll('[data-accent-choice]');
+    const paletteButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-accent-choice]'),
+    );
+    const radiogroup = root.querySelector<HTMLElement>('[role="radiogroup"]');
 
     if (!trigger || !menu) return;
 
@@ -139,11 +143,14 @@ const palettes = [
     const currentBg = document.documentElement.getAttribute('data-accent-bg') === 'true';
 
     function updatePaletteUI(activeId: string) {
+      let hasMatch = false;
       paletteButtons.forEach((btn) => {
         const id = btn.getAttribute('data-accent-choice');
         const check = btn.querySelector('.palette-check');
         const isActive = id === activeId;
+        if (isActive) hasMatch = true;
         btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+        btn.setAttribute('tabindex', isActive ? '0' : '-1');
         if (isActive) {
           btn.classList.add('border-[var(--accent)]', 'bg-[var(--surface-2)]');
           check?.classList.remove('opacity-0');
@@ -152,6 +159,17 @@ const palettes = [
           check?.classList.add('opacity-0');
         }
       });
+      if (!hasMatch && paletteButtons.length > 0) {
+        paletteButtons[0].setAttribute('tabindex', '0');
+      }
+    }
+
+    function applyAccent(id: string) {
+      document.documentElement.setAttribute('data-accent', id);
+      try {
+        localStorage.setItem('preference-accent-color', id);
+      } catch {}
+      updatePaletteUI(id);
     }
 
     updatePaletteUI(currentAccent);
@@ -162,12 +180,42 @@ const palettes = [
         e.stopPropagation();
         const id = btn.getAttribute('data-accent-choice');
         if (!id) return;
-        document.documentElement.setAttribute('data-accent', id);
-        try {
-          localStorage.setItem('preference-accent-color', id);
-        } catch {}
-        updatePaletteUI(id);
+        applyAccent(id);
       });
+    });
+
+    radiogroup?.addEventListener('keydown', (e) => {
+      if (!paletteButtons.length) return;
+      const current = document.activeElement as HTMLButtonElement | null;
+      const currentIndex = current ? paletteButtons.indexOf(current) : -1;
+      if (currentIndex === -1) return;
+
+      let nextIndex = -1;
+      switch (e.key) {
+        case 'ArrowRight':
+        case 'ArrowDown':
+          nextIndex = (currentIndex + 1) % paletteButtons.length;
+          break;
+        case 'ArrowLeft':
+        case 'ArrowUp':
+          nextIndex = (currentIndex - 1 + paletteButtons.length) % paletteButtons.length;
+          break;
+        case 'Home':
+          nextIndex = 0;
+          break;
+        case 'End':
+          nextIndex = paletteButtons.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      e.preventDefault();
+      const target = paletteButtons[nextIndex];
+      const id = target?.getAttribute('data-accent-choice');
+      if (!target || !id) return;
+      applyAccent(id);
+      target.focus();
     });
 
     if (bgToggle) {

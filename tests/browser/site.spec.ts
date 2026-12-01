@@ -639,3 +639,53 @@ test("settings mobile close button restores focus to trigger", async ({
   await expect(popover).toBeHidden();
   await expect(trigger).toBeFocused();
 });
+
+test("settings palette radiogroup supports roving tabindex and arrow-key navigation", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
+
+  await page.locator("[data-settings-trigger]").click();
+  const popover = page.locator("[data-settings-menu]");
+  await expect(popover).toBeVisible();
+
+  const radios = popover.locator('[role="radiogroup"] [role="radio"]');
+  await expect(radios).toHaveCount(6);
+  await expect(radios.nth(0)).toHaveAttribute("tabindex", "0");
+  await expect(radios.nth(1)).toHaveAttribute("tabindex", "-1");
+
+  await radios.nth(0).focus();
+  await expect(radios.nth(0)).toBeFocused();
+
+  // ArrowRight moves focus and selects next preset
+  await page.keyboard.press("ArrowRight");
+  await expect(radios.nth(1)).toBeFocused();
+  await expect(radios.nth(1)).toHaveAttribute("aria-checked", "true");
+  await expect(radios.nth(1)).toHaveAttribute("tabindex", "0");
+  await expect(radios.nth(0)).toHaveAttribute("tabindex", "-1");
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "ayanami");
+
+  // End jumps to last preset, ArrowRight wraps to first
+  await page.keyboard.press("End");
+  await expect(radios.nth(5)).toBeFocused();
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "fubuki");
+
+  await page.keyboard.press("ArrowRight");
+  await expect(radios.nth(0)).toBeFocused();
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "asuka");
+
+  // ArrowLeft wraps to last, Home jumps to first
+  await page.keyboard.press("ArrowLeft");
+  await expect(radios.nth(5)).toBeFocused();
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "fubuki");
+
+  await page.keyboard.press("Home");
+  await expect(radios.nth(0)).toBeFocused();
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "asuka");
+
+  // Single Tab exits radiogroup directly to Accent Tint Background checkbox
+  await page.keyboard.press("Tab");
+  await expect(popover.locator("[data-accent-bg-toggle]")).toBeFocused();
+});
