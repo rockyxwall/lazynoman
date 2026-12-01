@@ -493,10 +493,13 @@ test("TOC landmarks have distinct labels and track upward & bottom scroll", asyn
 
   // Scroll down to middle heading
   await page.evaluate(
-    (id) => {
+    async (id) => {
       document
         .getElementById(id)
         ?.scrollIntoView({ behavior: "instant", block: "start" });
+      await new Promise((r) =>
+        requestAnimationFrame(() => requestAnimationFrame(r)),
+      );
       document.dispatchEvent(new Event("scrollend"));
     },
     decodeURIComponent(midHref.slice(1)),
@@ -507,10 +510,13 @@ test("TOC landmarks have distinct labels and track upward & bottom scroll", asyn
 
   // Scroll back up to first heading (regression check for upward scroll)
   await page.evaluate(
-    (id) => {
+    async (id) => {
       document
         .getElementById(id)
         ?.scrollIntoView({ behavior: "instant", block: "start" });
+      await new Promise((r) =>
+        requestAnimationFrame(() => requestAnimationFrame(r)),
+      );
       document.dispatchEvent(new Event("scrollend"));
     },
     decodeURIComponent(firstHref.slice(1)),
