@@ -24,7 +24,9 @@ describe("Sveltia CMS config contract", () => {
       name: "github",
       repo: "rockyxwall/lazynoman",
       branch: "main",
+      auth_methods: ["token"],
     });
+    expect(config.backend.base_url).toBeUndefined();
     expect(config.site_url).toBe(site.url);
     expect(config.show_preview_links).toBe(true);
     expect(config.publish_mode).toBe("preview");

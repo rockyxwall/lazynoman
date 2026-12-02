@@ -2,9 +2,8 @@ backend:
   name: github
   repo: rockyxwall/lazynoman
   branch: main
-  # After deploying https://github.com/sveltia/sveltia-cms-auth to Cloudflare Workers,
-  # uncomment base_url below and set it to your Worker URL:
-  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  auth_methods:
+    - token
 
 site_url: https://lazynoman.com
 show_preview_links: true
