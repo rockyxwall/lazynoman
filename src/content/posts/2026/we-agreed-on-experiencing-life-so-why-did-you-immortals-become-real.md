@@ -3,7 +3,7 @@ title: We Agreed On Experiencing Life So Why Did You Immortals Become Real
 date: 2026-06-01
 url: /we-agreed-on-experiencing-life-so-why-did-you-immortals-become-real/
 image: >-
-  images/2026/we-agreed-on-experiencing-life-so-why-did-you-immortals-become-real.jpg
+  /images/2026/we-agreed-on-experiencing-life-so-why-did-you-immortals-become-real.jpg
 description: >-
   Review of We Agreed On Experiencing Life So Why Did You Immortals Become Real
   web novel. Analysis of past life simulations, harem comedy, and pacing.

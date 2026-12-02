@@ -2,7 +2,7 @@
 title: "Your Talent is Mine"
 date: 2026-08-30
 url: /your-talent-is-mine/
-image: images/2026/your-talent-is-mine.webp
+image: /images/2026/your-talent-is-mine.webp
 description: "Honest review of Your Talent is Mine (I Can Copy Talents) web novel. Explore Ye Tian's talent-copying cheat, rapid power creep, romance issues, and chapter reading log."
 categories:
   - Novel

@@ -1,0 +1,290 @@
+backend:
+  name: github
+  repo: rockyxwall/lazynoman
+  branch: main
+  # After deploying https://github.com/sveltia/sveltia-cms-auth to Cloudflare Workers,
+  # uncomment base_url below and set it to your Worker URL:
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+
+site_url: https://lazynoman.com
+show_preview_links: true
+publish_mode: preview
+
+media_folder: /public/images/2026
+public_folder: /images/2026
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 5242880
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+output:
+  omit_empty_optional_fields: true
+  json:
+    indent_style: space
+    indent_size: 2
+
+collections:
+  - name: posts
+    label: Posts & Reviews
+    label_singular: Post
+    folder: src/content/posts
+    path: "{{year}}/{{slug}}"
+    format: yaml-frontmatter
+    create: true
+    slug:
+      editable: true
+      pattern:
+        - "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        - "Start with a letter or number; use only letters, numbers, hyphens, and underscores."
+    preview_path: /{{slug}}/
+    permalink_field: url
+    sortable_fields:
+      fields: ["date", "title"]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: date
+        label: Publish Date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - name: description
+        label: Description
+        widget: text
+        required: false
+      - name: image
+        label: Cover Image
+        widget: image
+        required: false
+      - name: categories
+        label: Categories
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - Animation
+          - Anime
+          - Game
+          - List
+          - Manga
+          - Manhwa
+          - Misc
+          - Novel
+          - Recommendations
+          - Top Picks
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+      - name: novel
+        label: Linked Novel Data
+        widget: relation
+        collection: novels
+        value_field: "{{slug}}"
+        search_fields: ["title", "author"]
+        display_fields: ["{{title}}"]
+        required: false
+        hint: "If creating a brand-new novel, publish its Novel PR first so it appears here."
+      - name: featuredOrder
+        label: Featured Homepage Slot
+        widget: select
+        unique: true
+        required: false
+        options:
+          - label: "1 (Lead)"
+            value: 1
+          - label: "2"
+            value: 2
+          - label: "3"
+            value: 3
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        required: false
+      - name: body
+        label: Body
+        widget: richtext
+
+  - name: novels
+    label: Novel Metadata
+    label_singular: Novel
+    folder: src/data/novels
+    format: json
+    extension: json
+    identifier_field: title
+    create: true
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: associatedNames
+        label: Associated Names
+        widget: list
+        required: false
+      - name: author
+        label: Author
+        widget: string
+        required: false
+      - name: type
+        label: Type
+        widget: string
+        required: false
+        hint: "e.g. Web Novel (CN), Web Novel (KR)"
+      - name: language
+        label: Language
+        widget: string
+        required: false
+      - name: year
+        label: Release Year
+        widget: number
+        value_type: int/string
+        required: false
+      - name: statusInCoo
+        label: Original Status
+        widget: string
+        required: false
+        hint: "e.g. 856 Chapters (Completed)"
+      - name: licensed
+        label: Licensed
+        widget: boolean
+        required: false
+      - name: translation
+        label: Translation Status
+        widget: string
+        required: false
+      - name: wordCount
+        label: Word / Chapter Count
+        widget: string
+        required: false
+        hint: "e.g. ~1.62M words (853 Chapters)"
+      - name: publishers
+        label: Publishers
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - name: original
+            label: Original Publisher
+            widget: string
+            required: false
+          - name: english
+            label: English Publisher
+            widget: string
+            required: false
+      - name: rating
+        label: External Rating
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - name: score
+            label: Score
+            widget: number
+            value_type: float
+            step: 0.1
+            min: 0
+            max: 10
+            required: false
+          - name: max
+            label: Max Score
+            widget: number
+            value_type: float
+            step: 0.1
+            min: 1
+            max: 10
+            required: false
+          - name: votes
+            label: Votes
+            widget: number
+            value_type: int
+            min: 0
+            required: false
+          - name: source
+            label: Rating Source
+            widget: string
+            required: false
+      - name: sourceUrl
+        label: Source URL
+        widget: string
+        required: false
+      - name: genres
+        label: Genres
+        widget: list
+        required: false
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+      - name: description
+        label: Synopsis
+        widget: text
+        required: false
+
+singletons:
+  - name: recommendations
+    label: Recommendations Page
+    file: src/content/recommendations.md
+    format: yaml-frontmatter
+    preview_path: /recommendations/
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+        required: false
+      - name: body
+        label: Body
+        widget: richtext
+  - name: privacy
+    label: Privacy Policy
+    file: src/content/privacy.md
+    format: yaml-frontmatter
+    preview_path: /privacy/
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+        required: false
+      - name: body
+        label: Body
+        widget: richtext
+  - name: terms-conditions
+    label: Terms & Conditions
+    file: src/content/terms-conditions.md
+    format: yaml-frontmatter
+    preview_path: /terms-conditions/
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+        required: false
+      - name: body
+        label: Body
+        widget: richtext

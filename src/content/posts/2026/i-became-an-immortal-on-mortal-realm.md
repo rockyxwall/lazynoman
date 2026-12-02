@@ -2,7 +2,7 @@
 title: I Became An Immortal On Mortal Realm
 date: 2026-05-31
 url: /i-became-an-immortal-on-mortal-realm/
-image: images/2026/i-became-an-immortal-on-mortal-realm.jpg
+image: /images/2026/i-became-an-immortal-on-mortal-realm.jpg
 description: >-
   Honest review of I Became an Immortal on Mortal Realm novel: plot summary,
   overpowered protagonist breakdown, progression style, and final rating.

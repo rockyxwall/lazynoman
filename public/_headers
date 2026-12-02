@@ -33,6 +33,11 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Sveltia CMS admin — always revalidate and exclude from search indexing
+/admin/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+
 # JSON/XML feeds
 /index.json
   Cache-Control: public, max-age=3600

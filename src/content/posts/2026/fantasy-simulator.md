@@ -2,7 +2,7 @@
 title: "Fantasy Simulator"
 date: 2026-06-08
 url: /fantasy-simulator/
-image: images/2026/fantasy-simulator.webp
+image: /images/2026/fantasy-simulator.webp
 description: "Review of Fantasy Simulator web novel. Analysis of Chen Heng's multiversal simulation system, kingdom building, personality and rating."
 categories:
   - Novel
