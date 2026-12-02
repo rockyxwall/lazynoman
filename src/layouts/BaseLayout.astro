@@ -184,9 +184,6 @@ const structuredData = JSON.stringify({
 
           var accent = localStorage.getItem("preference-accent-color");
           if (accent) el.setAttribute("data-accent", accent);
-
-          var accentBg = localStorage.getItem("preference-accent-bg");
-          if (accentBg) el.setAttribute("data-accent-bg", accentBg);
         } catch (e) {}
       })();
     </script>

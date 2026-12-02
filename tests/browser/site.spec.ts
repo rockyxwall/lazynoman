@@ -845,10 +845,6 @@ test("settings palette radiogroup supports roving tabindex and arrow-key navigat
   await page.keyboard.press("Home");
   await expect(radios.nth(0)).toBeFocused();
   await expect(page.locator("html")).toHaveAttribute("data-accent", "asuka");
-
-  // Single Tab exits radiogroup directly to Accent Tint Background checkbox
-  await page.keyboard.press("Tab");
-  await expect(popover.locator("[data-accent-bg-toggle]")).toBeFocused();
 });
 
 test("header nav links and utility controls share consistent affordance, alignment, and gap on desktop", async ({

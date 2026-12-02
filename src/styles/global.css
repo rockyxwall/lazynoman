@@ -156,19 +156,6 @@
   --accent-strong: oklch(0.22 0 0);
 }
 
-/* Optional Background Tint Preference */
-:root[data-accent-bg="true"] {
-  --bg: color-mix(in srgb, var(--accent) 4%, #121316);
-  --surface: color-mix(in srgb, var(--accent) 6%, #1b1b1f);
-  --surface-2: color-mix(in srgb, var(--accent) 8%, #24252a);
-}
-
-:root[data-theme="light"][data-accent-bg="true"] {
-  --bg: color-mix(in srgb, var(--accent) 3%, #fcfbfe);
-  --surface: color-mix(in srgb, var(--accent) 5%, #f3f2f7);
-  --surface-2: color-mix(in srgb, var(--accent) 7%, #e8e7ed);
-}
-
 * {
   box-sizing: border-box;
 }
