@@ -1021,12 +1021,14 @@ test("recommendations page renders curated shelves and valid tag links", async (
   await expect(
     page.getByRole("heading", { level: 1, name: "Recommendations" }),
   ).toBeVisible();
-  await expect(page.locator("#top-picks .post-card").first()).toBeVisible();
+  await expect(page.locator("#top-picks .card").first()).toBeVisible();
   const jumpLinks = page.locator('nav[aria-label="Jump to shelf"] a');
   expect(await jumpLinks.count()).toBeGreaterThanOrEqual(2);
 
   // Verify no dead category links remain on /recommendations/
   await expect(
-    page.locator('a[href="/categories/manga/"], a[href="/categories/anime/"], a[href="/categories/game/"]'),
+    page.locator(
+      'a[href="/categories/manga/"], a[href="/categories/anime/"], a[href="/categories/game/"]',
+    ),
   ).toHaveCount(0);
 });
