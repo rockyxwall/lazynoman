@@ -113,7 +113,7 @@ test("accent presets apply in light mode and persist across navigation", async (
   ).toBe(mikuAccent);
 });
 
-test("primary-button and skip-link pass color-contrast across all accent presets in dark and light themes", async ({
+test("primary-button, secondary-button, icon-button, and skip-link pass color-contrast across all accent presets in dark and light themes", async ({
   page,
 }) => {
   await page.goto("/");
@@ -135,6 +135,8 @@ test("primary-button and skip-link pass color-contrast across all accent presets
       );
       const results = await new AxeBuilder({ page })
         .include(".primary-button")
+        .include(".secondary-button")
+        .include(".icon-button")
         .include(".skip-link")
         .withRules(["color-contrast"])
         .analyze();
@@ -722,4 +724,170 @@ test("settings palette radiogroup supports roving tabindex and arrow-key navigat
   // Single Tab exits radiogroup directly to Accent Tint Background checkbox
   await page.keyboard.press("Tab");
   await expect(popover.locator("[data-accent-bg-toggle]")).toBeFocused();
+});
+
+test("header nav links and utility controls share consistent affordance, alignment, and gap on desktop", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "desktop header row only");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  // Search is a standard nav link in .nav-links, not a boxed control in .nav-controls
+  const headerBox = await page.locator(".site-header").boundingBox();
+  const logoImgBox = await page.locator(".nav-logo img").boundingBox();
+  expect(headerBox).not.toBeNull();
+  expect(logoImgBox).not.toBeNull();
+  expect(headerBox!.height).toBeLessThanOrEqual(72);
+  expect(logoImgBox!.height).toBeCloseTo(36, 0);
+
+  await expect(page.locator(".nav-controls a[href='/search/']")).toHaveCount(0);
+  const postsLink = page.locator(".nav-links > a[href='/posts/']");
+  const searchLink = page.locator(".nav-links > a[href='/search/']");
+  await expect(searchLink).toHaveText("Search");
+
+  const searchStyles = await searchLink.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return {
+      borderTopWidth: Number.parseFloat(s.borderTopWidth),
+      backgroundColor: s.backgroundColor,
+    };
+  });
+  expect(searchStyles.borderTopWidth).toBe(0);
+  expect(searchStyles.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+
+  const [postsBox, searchBox] = await Promise.all([
+    postsLink.boundingBox(),
+    searchLink.boundingBox(),
+  ]);
+  expect(postsBox).not.toBeNull();
+  expect(searchBox).not.toBeNull();
+  const centerY = (b: NonNullable<typeof postsBox>) => b.y + b.height / 2;
+  expect(
+    Math.abs(centerY(postsBox!) - centerY(searchBox!)),
+  ).toBeLessThanOrEqual(1);
+
+  const settings = page.locator("[data-settings-trigger]");
+  const theme = page.locator("[data-theme-toggle]");
+
+  const [settingsBox, themeBox] = await Promise.all([
+    settings.boundingBox(),
+    theme.boundingBox(),
+  ]);
+
+  expect(settingsBox).not.toBeNull();
+  expect(themeBox).not.toBeNull();
+
+  // Height parity (within 1px) and minimum 38px desktop control target
+  expect(settingsBox!.height).toBeGreaterThanOrEqual(38);
+  expect(Math.abs(settingsBox!.height - themeBox!.height)).toBeLessThanOrEqual(
+    1,
+  );
+
+  // Vertical center alignment (within 1px)
+  expect(
+    Math.abs(centerY(settingsBox!) - centerY(themeBox!)),
+  ).toBeLessThanOrEqual(1);
+
+  // Uniform 8px horizontal gap between utility controls
+  const gap = themeBox!.x - (settingsBox!.x + settingsBox!.width);
+  expect(gap).toBeGreaterThanOrEqual(7);
+  expect(gap).toBeLessThanOrEqual(9);
+});
+
+test("nav links expose aria-current='page' on matching routes", async ({
+  page,
+}) => {
+  await page.goto("/posts/");
+  await expect(page.locator(".nav-links > a[href='/posts/']")).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(
+    page.locator(".nav-links > a[href='/search/']"),
+  ).not.toHaveAttribute("aria-current", "page");
+
+  await page.goto("/search/");
+  await expect(page.locator(".nav-links > a[href='/search/']")).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(
+    page.locator(".nav-links > a[href='/posts/']"),
+  ).not.toHaveAttribute("aria-current", "page");
+});
+
+test("hero primary and secondary CTAs avoid duplicate search and frame featured content", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  if (!isMobile) {
+    await page.setViewportSize({ width: 1280, height: 800 });
+  }
+
+  await expect(page.locator(".hero a[href='/search/']")).toHaveCount(0);
+
+  const primary = page.locator(".hero .primary-button");
+  const secondary = page.locator(".hero .secondary-button");
+  await expect(secondary).toHaveAttribute("href", "/recommendations/");
+  await expect(secondary).toHaveText("Recommendations");
+
+  const [primaryBox, secondaryBox] = await Promise.all([
+    primary.boundingBox(),
+    secondary.boundingBox(),
+  ]);
+
+  expect(primaryBox).not.toBeNull();
+  expect(secondaryBox).not.toBeNull();
+
+  expect(primaryBox!.height).toBeGreaterThanOrEqual(42);
+  expect(
+    Math.abs(primaryBox!.height - secondaryBox!.height),
+  ).toBeLessThanOrEqual(1);
+
+  // When on the same row, centers must align
+  if (Math.abs(primaryBox!.y - secondaryBox!.y) < 10) {
+    const primaryCenter = primaryBox!.y + primaryBox!.height / 2;
+    const secondaryCenter = secondaryBox!.y + secondaryBox!.height / 2;
+    expect(Math.abs(primaryCenter - secondaryCenter)).toBeLessThanOrEqual(1);
+  }
+
+  if (!isMobile) {
+    const featuredHeading = await page
+      .getByRole("heading", { name: "Featured Deep Dives" })
+      .boundingBox();
+    expect(featuredHeading).not.toBeNull();
+    expect(featuredHeading!.y).toBeLessThan(760);
+  }
+});
+
+test("tablet viewport (768px) keeps mobile drawer controls aligned without overflow", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "desktop/tablet resize check");
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/");
+
+  const menuBtn = page.getByRole("button", { name: "Menu" });
+  await expect(menuBtn).toBeVisible();
+  await menuBtn.click();
+
+  const label = page.locator(".settings-trigger-label");
+  await expect(label).toBeVisible();
+  await expect(label).toHaveText("Customization");
+
+  const borderTopWidth = await page
+    .locator(".nav-controls")
+    .evaluate((el) => Number.parseFloat(getComputedStyle(el).borderTopWidth));
+  expect(borderTopWidth).toBeGreaterThanOrEqual(1);
+
+  const hasOverflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth,
+  );
+  expect(hasOverflow).toBe(false);
 });

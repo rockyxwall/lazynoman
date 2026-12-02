@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { site } from "../lib/content";
-import { Sun, Moon, Menu as MenuIcon, Search as SearchIcon } from "@lucide/astro";
+import { Sun, Moon, Menu as MenuIcon } from "@lucide/astro";
 import SettingsFlyout from "../components/SettingsFlyout.astro";
 
 interface Props {
@@ -33,6 +33,14 @@ const {
 } = Astro.props;
 
 const pageTitle = title === site.title ? title : `${title} | ${site.name}`;
+const currentPath = (canonical || Astro.url.pathname).replace(/\/+$/, "") || "/";
+const isCurrent = (href: string) => {
+  const target = href.replace(/\/+$/, "") || "/";
+  return (
+    currentPath === target ||
+    (target !== "/" && currentPath.startsWith(`${target}/`))
+  );
+};
 const canonicalUrl = new URL(canonical, site.url).toString();
 const imageUrl = new URL(
   image.startsWith("/") ? image : `/${image}`,
@@ -204,25 +212,17 @@ const structuredData = JSON.stringify({
           aria-expanded="false"
           aria-controls="primary-links"
         >
-          <MenuIcon class="w-4 h-4 mr-1 inline-block" />
+          <MenuIcon class="w-4 h-4" aria-hidden="true" />
           <span>Menu</span>
         </button>
 
         <div class="nav-links" id="primary-links" data-menu>
-          <a href="/posts/">Posts</a>
-          <a href="/categories/">Topics</a>
-          <a href="/tags/">Tags</a>
-          <a
-            href="/search/"
-            class="icon-button inline-flex items-center gap-1.5"
-            aria-label="Search"
-            title="Search reviews"
-          >
-            <SearchIcon class="w-4 h-4" />
-            <span>Search</span>
-          </a>
+          <a href="/posts/" aria-current={isCurrent("/posts/") ? "page" : undefined}>Posts</a>
+          <a href="/categories/" aria-current={isCurrent("/categories/") ? "page" : undefined}>Topics</a>
+          <a href="/tags/" aria-current={isCurrent("/tags/") ? "page" : undefined}>Tags</a>
+          <a href="/search/" aria-current={isCurrent("/search/") ? "page" : undefined}>Search</a>
 
-          <div class="nav-controls flex items-center gap-2 pt-2 border-t border-[var(--border)] sm:border-t-0 sm:pt-0 sm:ml-auto">
+          <div class="nav-controls">
             <!-- UI Customization Flyout -->
             <SettingsFlyout />
 
@@ -233,8 +233,8 @@ const structuredData = JSON.stringify({
               data-theme-toggle
               aria-label="Switch to light theme"
             >
-              <Sun class="w-4 h-4 hidden [html[data-theme='light']_&]:block" />
-              <Moon class="w-4 h-4 block [html[data-theme='light']_&]:hidden" />
+              <Sun class="w-4 h-4 hidden [html[data-theme='light']_&]:block" aria-hidden="true" />
+              <Moon class="w-4 h-4 block [html[data-theme='light']_&]:hidden" aria-hidden="true" />
               <span class="sr-only" data-theme-icon aria-hidden="true">☀</span>
               <span class="sr-only">Change color theme</span>
             </button>

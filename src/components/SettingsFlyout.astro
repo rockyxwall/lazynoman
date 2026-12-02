@@ -20,15 +20,15 @@ const palettes = [
 <div class={`settings-flyout-root relative ${className}`} data-settings-root>
   <button
     type="button"
-    class="icon-button settings-trigger inline-flex items-center gap-1.5"
+    class="icon-button settings-trigger"
     popovertarget="settings-popover"
     data-settings-trigger
     aria-expanded="false"
     aria-label="Customize interface"
     title="Customize site theme & accents"
   >
-    <SlidersHorizontal class="w-4 h-4" />
-    <span class="text-xs font-bold sm:hidden">Customization</span>
+    <SlidersHorizontal class="w-4 h-4" aria-hidden="true" />
+    <span class="settings-trigger-label text-xs font-bold">Customization</span>
   </button>
 
   <!-- Popover Menu (Desktop) / Bottom Sheet (Mobile) -->

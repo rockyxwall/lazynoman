@@ -12,7 +12,7 @@ import {
   summary,
   taxonomySlug,
 } from "../lib/content";
-import { ArrowRight, BookOpen, Layers, Tag as TagIcon, Rss, Sparkles } from "@lucide/astro";
+import { ArrowRight, BookOpen, Layers, Tag as TagIcon, Rss } from "@lucide/astro";
 
 const allPosts = await getAllPosts();
 const posts = await getPublishedPosts();
@@ -31,12 +31,8 @@ const topics = [...taxonomy(posts, "categories").entries()]
 
 <BaseLayout preloadImage={featuredImage} feed="/index.xml">
   <!-- Wotaku Magazine Hero -->
-  <section class="hero container pt-8 pb-10">
+  <section class="hero container">
     <div class="max-w-3xl">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--accent)] mb-4">
-        <Sparkles class="w-3.5 h-3.5" />
-        <span>Independent Webfiction Review Hub</span>
-      </div>
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text)] leading-[1.08] mb-4">
         Honest reviews, recommendations, and tier lists.
       </h1>
@@ -46,17 +42,17 @@ const topics = [...taxonomy(posts, "categories").entries()]
       <div class="flex flex-wrap items-center gap-3">
         <a href="/posts/" class="primary-button">
           <span>Browse Reviews</span>
-          <ArrowRight class="w-4 h-4" />
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
         </a>
-        <a href="/search/" class="icon-button px-4 py-2 text-sm font-bold flex items-center gap-1.5">
-          <span>Search Index</span>
+        <a href="/recommendations/" class="secondary-button">
+          <span>Recommendations</span>
         </a>
       </div>
     </div>
   </section>
 
   <!-- Lead Featured Review Banner -->
-  <section class="container my-8">
+  <section class="container mt-4 mb-8">
     <div class="mb-6 pb-2 border-b border-[var(--border)]">
       <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-0 mb-0">Featured Deep Dives</h2>
     </div>
