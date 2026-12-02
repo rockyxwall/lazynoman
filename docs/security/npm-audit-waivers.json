@@ -1,36 +1,3 @@
 {
-  "advisories": {
-    "GHSA-MRHX-C7XC-M3W5": {
-      "package": "zod",
-      "scope": "development-only Lighthouse CI transitive dependency (chromium-bidi)",
-      "owner": "website maintainers",
-      "expires": "2027-02-28",
-      "rationale": "Only used inside @lhci/cli -> lighthouse -> puppeteer-core -> chromium-bidi during CI runs against local static dist output, never in runtime production code.",
-      "followUp": "Merge @lhci/cli upgrade PR when ready."
-    },
-    "GHSA-C475-QRG2-PJ4R": {
-      "package": "basic-ftp",
-      "scope": "development-only Lighthouse CI transitive dependency",
-      "owner": "website maintainers",
-      "expires": "2027-02-28",
-      "rationale": "Only reachable via proxy-agent/get-uri FTP transport in @lhci/cli; CI Lighthouse runs against local static server without FTP.",
-      "followUp": "Merge @lhci/cli upgrade PR when ready."
-    },
-    "GHSA-5PM8-86M8-9M6R": {
-      "package": "basic-ftp",
-      "scope": "development-only Lighthouse CI transitive dependency",
-      "owner": "website maintainers",
-      "expires": "2027-02-28",
-      "rationale": "Only reachable via proxy-agent/get-uri FTP MLSD parser in @lhci/cli; CI Lighthouse runs against local static server without FTP.",
-      "followUp": "Merge @lhci/cli upgrade PR when ready."
-    },
-    "GHSA-R4JH-29PC-GFQR": {
-      "package": "basic-ftp",
-      "scope": "development-only Lighthouse CI transitive dependency",
-      "owner": "website maintainers",
-      "expires": "2027-02-28",
-      "rationale": "Only reachable via proxy-agent/get-uri FTP client in @lhci/cli; CI Lighthouse runs against local static server without FTP.",
-      "followUp": "Merge @lhci/cli upgrade PR when ready."
-    }
-  }
+  "advisories": {}
 }
