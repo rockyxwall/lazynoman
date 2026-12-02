@@ -1,0 +1,238 @@
+---
+import { render } from "astro:content";
+import { ArrowRight } from "@lucide/astro";
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import {
+  getAllPosts,
+  getPages,
+  getPublishedPosts,
+  homepagePosts,
+  pageRoute,
+  taxonomy,
+  type Post,
+} from "../lib/content";
+
+const allPosts = await getAllPosts();
+const posts = await getPublishedPosts();
+const pages = await getPages();
+const recPage = pages.find((page) => pageRoute(page) === "/recommendations/");
+const rendered = recPage ? await render(recPage) : null;
+const IntroContent = rendered?.Content;
+
+const title = recPage?.data.title ?? "Recommendations";
+const description =
+  recPage?.data.description ??
+  "Curated reading lists, top-tier webnovels, and progression fantasy picks organized by subgenre.";
+
+const startHereCategories = new Set(["Recommendations", "Top Picks", "List"]);
+const startHereTags = new Set(["Ranking", "List"]);
+
+const curatedStartHere: Post[] = [];
+const seenUrls = new Set<string>();
+
+function addStartHere(candidates: Post[]) {
+  for (const post of candidates) {
+    if (seenUrls.has(post.data.url)) continue;
+    seenUrls.add(post.data.url);
+    curatedStartHere.push(post);
+  }
+}
+
+addStartHere(
+  posts.filter(
+    (post) =>
+      post.data.categories.some((c) => startHereCategories.has(c)) ||
+      post.data.tags.some((t) => startHereTags.has(t)),
+  ),
+);
+addStartHere(homepagePosts(allPosts));
+
+const leadPick = curatedStartHere[0];
+const secondaryPicks = curatedStartHere.slice(1, 4);
+const leadImage = leadPick?.data.image
+  ? `/${leadPick.data.image.replace(/^\//, "")}`
+  : undefined;
+
+const priorityTagOrder = [
+  "system",
+  "cultivation",
+  "overpowered-mc",
+  "comedy",
+  "simulation",
+  "transmigration",
+  "cheat",
+  "misunderstanding",
+];
+const excludedShelfTags = new Set(["list", "ranking"]);
+
+const tagGroups = [...taxonomy(posts, "tags").entries()]
+  .map(([slug, group]) => ({
+    slug,
+    name: group.name,
+    posts: group.posts,
+    filteredPosts: group.posts.filter(
+      (post) => post.data.url !== leadPick?.data.url,
+    ),
+  }))
+  .sort((left, right) => {
+    const leftIdx = priorityTagOrder.indexOf(left.slug);
+    const rightIdx = priorityTagOrder.indexOf(right.slug);
+    if (leftIdx !== -1 && rightIdx !== -1) return leftIdx - rightIdx;
+    if (leftIdx !== -1) return -1;
+    if (rightIdx !== -1) return 1;
+    return (
+      right.posts.length - left.posts.length ||
+      left.name.localeCompare(right.name)
+    );
+  });
+
+const shelves = tagGroups
+  .filter(
+    (group) =>
+      !excludedShelfTags.has(group.slug) && group.filteredPosts.length >= 2,
+  )
+  .slice(0, 5);
+
+const activeTags = tagGroups.filter((group) => group.posts.length > 0);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="/recommendations/"
+  preloadImage={leadImage}
+>
+  <section class="hero container pb-4">
+    <div class="max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text)] leading-[1.1] mb-3">
+        {title}
+      </h1>
+      {
+        IntroContent ? (
+          <div class="lede text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-2xl mb-6 [&>p]:m-0">
+            <IntroContent />
+          </div>
+        ) : (
+          <p class="lede text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-2xl mb-6">
+            {description}
+          </p>
+        )
+      }
+
+      <nav
+        aria-label="Jump to shelf"
+        class="flex flex-wrap items-center gap-2"
+      >
+        {leadPick && (
+          <a
+            href="#top-picks"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-sm)] border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text)] text-xs font-bold hover:border-[var(--accent-strong)] transition-colors"
+          >
+            <span>Start Here</span>
+          </a>
+        )}
+        {shelves.map((shelf) => (
+          <a
+            href={`#tag-${shelf.slug}`}
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs font-bold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>{shelf.name}</span>
+            <span class="text-[0.7rem] text-[var(--muted)]">
+              {shelf.posts.length}
+            </span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {leadPick && (
+    <section id="top-picks" class="container mt-4 mb-12 scroll-mt-24">
+      <div class="flex items-baseline justify-between mb-6 pb-2 border-b border-[var(--border)]">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-0 mb-0">
+          Start Here
+        </h2>
+        <a
+          href="/posts/"
+          class="text-sm font-bold text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+        >
+          All Reviews →
+        </a>
+      </div>
+
+      <div class="card-lead-slot">
+        <PostCard post={leadPick} heading="h3" priority variant="lead" />
+      </div>
+
+      {secondaryPicks.length > 0 && (
+        <div class="grid post-grid">
+          {secondaryPicks.map((post) => (
+            <PostCard post={post} heading="h3" />
+          ))}
+        </div>
+      )}
+    </section>
+  )}
+
+  {shelves.map((shelf) => (
+    <section id={`tag-${shelf.slug}`} class="container my-12 scroll-mt-24">
+      <div class="flex items-baseline justify-between mb-5 pb-2 border-b border-[var(--border)]">
+        <h2 class="text-2xl font-bold tracking-tight mt-0 mb-0">
+          {shelf.name}
+        </h2>
+        <a
+          href={`/tags/${shelf.slug}/`}
+          class="text-sm font-bold text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+        >
+          View all ({shelf.posts.length}) →
+        </a>
+      </div>
+      <div class="grid post-grid">
+        {shelf.filteredPosts.slice(0, 3).map((post) => (
+          <PostCard post={post} heading="h3" />
+        ))}
+      </div>
+    </section>
+  ))}
+
+  {activeTags.length > 0 && (
+    <section class="container my-12" aria-labelledby="browse-tags-heading">
+      <div class="flex items-baseline justify-between mb-4 pb-2 border-b border-[var(--border)]">
+        <h2
+          id="browse-tags-heading"
+          class="text-2xl font-bold tracking-tight mt-0 mb-0"
+        >
+          Browse by Tag
+        </h2>
+        <a
+          href="/tags/"
+          class="text-sm font-bold text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+        >
+          All Tags →
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {activeTags.map((tag) => (
+          <a
+            href={`/tags/${tag.slug}/`}
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs font-bold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>{tag.name}</span>
+            <span class="text-[0.7rem] px-1.5 py-0.5 rounded-[var(--radius-xs)] bg-[var(--surface-2)] text-[var(--muted)]">
+              {tag.posts.length}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-8 pt-4 text-center">
+        <a href="/posts/" class="primary-button inline-flex">
+          <span>Browse All Reviews</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  )}
+</BaseLayout>
