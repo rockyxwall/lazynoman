@@ -1,0 +1,24 @@
+---
+import { Calendar, Clock } from "@lucide/astro";
+
+import type { Post } from "../lib/content";
+import { displayDate, readingMinutes } from "../lib/content";
+
+interface Props {
+  post: Post;
+  variant?: "card" | "inline";
+}
+
+const { post, variant = "card" } = Astro.props;
+---
+
+<div class:list={["post-meta", `post-meta--${variant}`]}>
+  <span class="post-meta-item">
+    <Calendar class="post-meta-icon" aria-hidden="true" />
+    <time datetime={post.data.date}>{displayDate(post)}</time>
+  </span>
+  <span class="post-meta-read">
+    <Clock class="post-meta-icon" aria-hidden="true" />
+    <span>{readingMinutes(post)} min read</span>
+  </span>
+</div>

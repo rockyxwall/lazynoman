@@ -217,3 +217,87 @@ function loadAds() {
 }
 addEventListener("scroll", loadAds, { once: true, passive: true });
 addEventListener("pointerdown", loadAds, { once: true, passive: true });
+
+function syncCardSummaries() {
+  const containers = [
+    ...document.querySelectorAll<HTMLElement>(".post-grid, .card-lead"),
+  ];
+  if (!containers.length) return;
+
+  const fitContainer = (container: HTMLElement) => {
+    const summaries = [
+      ...container.querySelectorAll<HTMLElement>("[data-card-summary]"),
+    ];
+    if (!summaries.length) return;
+
+    // Reset inline overrides first so cards/rows shrink cleanly on resize.
+    for (const el of summaries) el.style.removeProperty("--summary-lines");
+
+    const styles = getComputedStyle(container);
+    const cols =
+      styles.display === "grid"
+        ? styles.gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length
+        : 1;
+    if (cols <= 1) return;
+
+    // Batch layout reads before writing style updates to avoid thrashing.
+    const updates: Array<{ el: HTMLElement; lines: number }> = [];
+    for (const el of summaries) {
+      const body = el.closest<HTMLElement>(".card-body");
+      const chips = body?.querySelector<HTMLElement>(".chips");
+      if (!body || !chips) continue;
+      if (el.scrollHeight <= el.clientHeight + 1) continue;
+
+      const summaryStyles = getComputedStyle(el);
+      const bodyStyles = getComputedStyle(body);
+      const lineHeight = Number.parseFloat(summaryStyles.lineHeight);
+      const rowGap = Number.parseFloat(bodyStyles.rowGap) || 0;
+      if (!Number.isFinite(lineHeight) || lineHeight <= 0) continue;
+
+      const available =
+        chips.getBoundingClientRect().top -
+        el.getBoundingClientRect().top -
+        rowGap;
+      const baseLines =
+        Number.parseInt(
+          summaryStyles.getPropertyValue("--summary-lines"),
+          10,
+        ) || 4;
+      const fitting = Math.floor((available + 1) / lineHeight);
+      if (fitting > baseLines) {
+        updates.push({ el, lines: fitting });
+      }
+    }
+
+    for (const { el, lines } of updates) {
+      el.style.setProperty("--summary-lines", String(lines));
+    }
+  };
+
+  let rafId = 0;
+  const scheduled = new Set<HTMLElement>();
+  const schedule = (container: HTMLElement) => {
+    scheduled.add(container);
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      for (const target of scheduled) fitContainer(target);
+      scheduled.clear();
+    });
+  };
+
+  const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      schedule(entry.target as HTMLElement);
+    }
+  });
+  containers.forEach((container) => {
+    observer.observe(container);
+    schedule(container);
+  });
+  document.fonts?.ready.then(() => {
+    containers.forEach(schedule);
+  });
+}
+
+syncCardSummaries();

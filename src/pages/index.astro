@@ -7,10 +7,6 @@ import {
   getPublishedPosts,
   homepagePosts,
   taxonomy,
-  displayDate,
-  readingMinutes,
-  summary,
-  taxonomySlug,
 } from "../lib/content";
 import { ArrowRight, BookOpen, Layers, Tag as TagIcon, Rss } from "@lucide/astro";
 
@@ -58,40 +54,8 @@ const topics = [...taxonomy(posts, "categories").entries()]
     </div>
 
     {leadFeatured && (
-      <div class="mb-6">
-        <article class="card group border border-[var(--border)] hover:border-[var(--accent)] transition-all bg-[var(--surface)] rounded-[var(--radius)] overflow-hidden grid lg:grid-cols-12 gap-0 shadow-lg">
-          <a href={leadFeatured.data.url} class="lg:col-span-7 overflow-hidden block">
-            <img
-              src={leadFeatured.data.image ? `/${leadFeatured.data.image.replace(/^\//, "")}` : "/images/bannerbackground.webp"}
-              width="960"
-              height="540"
-              loading="eager"
-              fetchpriority="high"
-              alt={`${leadFeatured.data.title} lead review image`}
-              class="w-full h-full object-cover min-h-[260px] lg:min-h-[360px] transition-transform duration-300 group-hover:scale-[1.02]"
-            />
-          </a>
-          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <p class="meta">
-                <time datetime={leadFeatured.data.date}>{displayDate(leadFeatured)}</time>
-                <span>·</span>
-                <span>{readingMinutes(leadFeatured)} min read</span>
-              </p>
-              <h3 class="text-2xl sm:text-3xl font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors leading-tight mb-3">
-                <a href={leadFeatured.data.url}>{leadFeatured.data.title}</a>
-              </h3>
-              <p class="text-[var(--muted)] text-base leading-relaxed line-clamp-4 mb-4">
-                {summary(leadFeatured, 220)}
-              </p>
-            </div>
-            <div class="chips pt-2">
-              {leadFeatured.data.categories.map((category) => (
-                <a class="chip" href={`/categories/${taxonomySlug(category)}/`}>{category}</a>
-              ))}
-            </div>
-          </div>
-        </article>
+      <div class="card-lead-slot">
+        <PostCard post={leadFeatured} heading="h3" priority variant="lead" />
       </div>
     )}
 

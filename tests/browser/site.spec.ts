@@ -183,11 +183,136 @@ test("listing cards use the compact mobile layout", async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 });
   await expect(firstCard.locator(".card-body > p:not(.meta)")).toBeVisible();
   await expect(firstCard.locator(".card-body > .chips")).toBeVisible();
-  await expect(firstCard).toHaveCSS("display", "block");
+  await expect(firstCard).toHaveCSS("display", "flex");
   await expect(firstCard.locator("img")).toHaveCSS("aspect-ratio", "16 / 9");
   expect(
     await firstCard.locator("img").evaluate((image) => image.clientWidth),
   ).toBeGreaterThan(112);
+});
+
+test("post cards bottom-align chips, expand summaries dynamically, separate meta, and support stretched links", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const cards = page.locator("section .post-grid .card").filter({
+    has: page.locator("[data-card-summary]"),
+  });
+  const count = await cards.count();
+  expect(count).toBeGreaterThanOrEqual(3);
+
+  // Verify chips align along the bottom of cards in the same grid row
+  const rowMetrics = await cards.evaluateAll((elements) =>
+    elements.slice(0, 3).map((card) => {
+      const cardRect = card.getBoundingClientRect();
+      const chips = card.querySelector(".chips");
+      const chipsRect = chips?.getBoundingClientRect();
+      const summary = card.querySelector("[data-card-summary]");
+      return {
+        cardTop: Math.round(cardRect.top),
+        cardBottom: Math.round(cardRect.bottom),
+        chipsBottom: chipsRect ? Math.round(chipsRect.bottom) : 0,
+        summaryText: summary?.textContent ?? "",
+        summaryLines: summary
+          ? getComputedStyle(summary).getPropertyValue("--summary-lines").trim()
+          : "",
+      };
+    }),
+  );
+
+  // If the first 3 cards share a row, their card bottoms and chip bottoms align
+  if (rowMetrics[0].cardTop === rowMetrics[1].cardTop) {
+    expect(
+      Math.abs(rowMetrics[0].chipsBottom - rowMetrics[1].chipsBottom),
+    ).toBeLessThanOrEqual(2);
+    expect(
+      Math.abs(rowMetrics[0].cardBottom - rowMetrics[1].cardBottom),
+    ).toBeLessThanOrEqual(2);
+  }
+
+  // No mid-word JS truncation and no middle dot in card meta
+  for (const metric of rowMetrics) {
+    expect(metric.summaryText).not.toMatch(/\bstrug\.\.\./i);
+  }
+  await expect(cards.first().locator(".post-meta")).not.toContainText("·");
+  await expect(cards.first().locator(".post-meta time")).toBeVisible();
+  await expect(cards.first().locator(".post-meta-read")).toContainText(
+    "min read",
+  );
+
+  // Stretched link: clicking summary navigates to the post, while chip navigates to category
+  const firstPostHref = await cards
+    .first()
+    .locator("a.card-link")
+    .getAttribute("href");
+  expect(firstPostHref).toBeTruthy();
+  const firstChipHref = await cards
+    .first()
+    .locator(".chips a.chip")
+    .first()
+    .getAttribute("href");
+  expect(firstChipHref).toBeTruthy();
+
+  await cards.first().locator(".chips a.chip").first().click();
+  await expect(page).toHaveURL(new RegExp(`${firstChipHref}$`));
+
+  await page.goto("/");
+  const summaryEl = cards.first().locator("[data-card-summary]");
+  await summaryEl.scrollIntoViewIfNeeded();
+  const summaryBox = await summaryEl.boundingBox();
+  expect(summaryBox).not.toBeNull();
+  await page.mouse.click(
+    summaryBox!.x + summaryBox!.width / 2,
+    summaryBox!.y + summaryBox!.height / 2,
+  );
+  await expect(page).toHaveURL(new RegExp(`${firstPostHref}$`));
+});
+
+test("lead featured card unifies with PostCard, adapts via container query, and expands summary dynamically", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "desktop and tablet container query layout check");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+
+  const lead = page.locator(".card-lead");
+  await expect(lead).toBeVisible();
+  await expect(lead).toHaveCSS("display", "grid");
+  await expect(lead.locator("[data-card-summary]")).toBeVisible();
+  await expect(lead.locator(".post-meta")).not.toContainText("·");
+
+  // Verify tablet (768px) stays horizontal instead of stacking vertically
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(lead).toHaveCSS("display", "grid");
+
+  // Verify narrow mobile (390px) stacks cleanly as flex column
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(lead).toHaveCSS("display", "flex");
+  expect(await lead.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+
+  // Back to desktop: test stretched-link and chip clicks on lead card
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const leadHref = await lead.locator("a.card-link").getAttribute("href");
+  const chipHref = await lead
+    .locator(".chips a.chip")
+    .first()
+    .getAttribute("href");
+  await lead.locator(".chips a.chip").first().click();
+  await expect(page).toHaveURL(new RegExp(`${chipHref}$`));
+
+  await page.goto("/");
+  const leadSummaryBox = await lead
+    .locator("[data-card-summary]")
+    .boundingBox();
+  expect(leadSummaryBox).not.toBeNull();
+  await page.mouse.click(
+    leadSummaryBox!.x + leadSummaryBox!.width / 2,
+    leadSummaryBox!.y + leadSummaryBox!.height / 2,
+  );
+  await expect(page).toHaveURL(new RegExp(`${leadHref}$`));
 });
 
 test("post cards share consistent heading typography on home and listing pages", async ({

@@ -536,52 +536,177 @@ main {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 
-.card {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: var(--radius);
-  overflow: clip;
-  box-shadow: var(--shadow-card);
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-.card:hover {
-  border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
-}
-
-.card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: var(--surface-2);
-  transition: transform 0.3s ease;
-}
-.card:hover img {
-  transform: scale(1.02);
-}
-
-.card-body {
-  padding: 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
 @layer components {
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: clip;
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .card:hover,
+  .card:has(a.card-link:hover) {
+    border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+  }
+
+  .card:has(a.card-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .card a.card-link:focus-visible {
+    outline: none;
+  }
+
+  .card a.card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .card :is(a:not(.card-link), button) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-2);
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover img,
+  .card:has(a.card-link:hover) .card-media {
+    transform: scale(1.02);
+  }
+
+  .card-lead-slot {
+    container: card-slot / inline-size;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-body {
+    flex: 1;
+    min-width: 0;
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .card-title,
   .card h2,
   .card h3 {
-    margin: 0.2rem 0 0.4rem;
-    line-height: 1.25;
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.28;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
+
+  .card-lead .card-title {
+    font-size: clamp(1.35rem, 0.85rem + 1.4cqi, 1.875rem);
+    line-height: 1.2;
+  }
+
+  @container card-slot (inline-size >= 640px) {
+    .card-lead {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: stretch;
+    }
+
+    .card-lead > .card-media {
+      aspect-ratio: auto;
+      block-size: 100%;
+      min-block-size: clamp(280px, 32cqi, 380px);
+    }
+
+    .card-lead > .card-body {
+      padding: clamp(1.15rem, 0.5rem + 2cqi, 2rem);
+      gap: 0.75rem;
+    }
+
+    .card-lead .card-summary {
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+  }
+
   .card h2 a,
   .card h3 a {
     color: var(--text);
     text-decoration: none;
+    transition: color 0.15s ease;
   }
+
   .card h2 a:hover,
-  .card h3 a:hover {
+  .card h3 a:hover,
+  .card:has(a.card-link:hover) .card-link {
     color: var(--accent);
+  }
+
+  .card-summary {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--summary-lines, 4);
+    line-clamp: var(--summary-lines, 4);
+    overflow: clip;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-meta--card {
+    justify-content: space-between;
+  }
+
+  .post-meta-item,
+  .post-meta-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .post-meta--card .post-meta-read {
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    color: color-mix(in srgb, var(--text) 78%, var(--muted));
+    font-weight: 700;
+    font-size: 0.76rem;
+  }
+
+  .post-meta-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    opacity: 0.8;
   }
 }
 
@@ -589,16 +714,17 @@ main {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
   margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.25rem;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.22rem 0.65rem;
+  min-block-size: 1.625rem;
+  padding: 0.24rem 0.7rem;
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   border-radius: var(--radius-pill);
@@ -614,6 +740,12 @@ main {
 .chip:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+@media (pointer: coarse) {
+  .chip {
+    min-block-size: 2.125rem;
+    padding: 0.35rem 0.85rem;
+  }
 }
 
 /* ========================================================
@@ -1424,18 +1556,17 @@ th {
     display: grid;
     grid-template-columns: 112px minmax(0, 1fr);
   }
-  .listing-page .card > a {
-    width: 112px;
-    height: 112px;
-    align-self: start;
-  }
-  .listing-page .card img {
+  .listing-page .card > img {
     width: 112px;
     height: 112px;
     aspect-ratio: 1;
+    align-self: start;
   }
   .listing-page .card-body {
-    padding: 0.65rem 0.75rem;
+    padding: 0.75rem 0.85rem;
+  }
+  .listing-page .card-summary {
+    --summary-lines: 3;
   }
   .listing-page .card h2,
   .listing-page .card h3 {
@@ -1456,8 +1587,7 @@ th {
   .listing-page .card {
     grid-template-columns: 88px minmax(0, 1fr);
   }
-  .listing-page .card > a,
-  .listing-page .card img {
+  .listing-page .card > img {
     width: 88px;
     height: 88px;
   }

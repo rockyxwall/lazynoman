@@ -137,6 +137,28 @@ export function validateFeaturedOrders(
   }
 }
 
+function stripMarkdownToText(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!\[[^\]]*]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)]\([^)]*\)/g, "$1")
+    .replace(/[#>*_`~\-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function truncateAtWord(text: string, limit: number): string {
+  if (!Number.isFinite(limit) || limit <= 0 || text.length <= limit)
+    return text;
+  const probe = text.slice(0, limit + 1);
+  const lastSpace = probe.search(/\s+\S*$/);
+  const clean = (
+    lastSpace > 0 ? probe.slice(0, lastSpace) : text.slice(0, limit)
+  ).trimEnd();
+  return `${clean}...`;
+}
+
 export function summaryText(
   body: string,
   length = 220,
@@ -145,28 +167,10 @@ export function summaryText(
   if (body.includes("<!--more-->")) {
     const prefix = body.split("<!--more-->")[0];
     const preferred = prefix.trim() ? prefix : body;
-    const text = preferred
-      .replace(/```[\s\S]*?```/g, " ")
-      .replace(/<[^>]+>/g, " ")
-      .replace(/!\[[^\]]*]\([^)]*\)/g, " ")
-      .replace(/\[([^\]]+)]\([^)]*\)/g, "$1")
-      .replace(/[#>*_`~\-]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-    return text.length > length
-      ? `${text.slice(0, length).trimEnd()}...`
-      : text;
+    return truncateAtWord(stripMarkdownToText(preferred), length);
   }
   if (description) return description;
-  const text = body
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/!\[[^\]]*]\([^)]*\)/g, " ")
-    .replace(/\[([^\]]+)]\([^)]*\)/g, "$1")
-    .replace(/[#>*_`~\-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return text.length > length ? `${text.slice(0, length).trimEnd()}...` : text;
+  return truncateAtWord(stripMarkdownToText(body), length);
 }
 
 export function feedPublicationDateData(data: { date: string }): Date {

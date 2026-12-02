@@ -188,6 +188,17 @@ describe("RSS content", () => {
     ).toBe("Frontmatter description used as card summary.");
   });
 
+  it("truncates at word boundaries and supports Infinity length", () => {
+    const text =
+      "Fantasy Simulator excels in kingdom building but struggles with detachment.";
+    expect(summaryText(text, 50)).toBe(
+      "Fantasy Simulator excels in kingdom building but...",
+    );
+    expect(summaryText("Hello world foo", 11)).toBe("Hello world...");
+    expect(summaryText("Supercalifragilistic", 10)).toBe("Supercalif...");
+    expect(summaryText(text, Number.POSITIVE_INFINITY)).toBe(text);
+  });
+
   it("publishes date-only feed entries at UTC midnight", () => {
     expect(feedPublicationDateData({ date: "2026-08-13" }).toISOString()).toBe(
       "2026-08-13T00:00:00.000Z",

@@ -2,8 +2,9 @@
 import { BookOpen, Star, ChevronDown } from "@lucide/astro";
 import type { NovelData } from "../lib/novel";
 import type { Post } from "../lib/content";
-import { displayDate, readingMinutes, taxonomySlug } from "../lib/content";
+import { taxonomySlug } from "../lib/content";
 import ShareButton from "./ShareButton.astro";
+import PostMeta from "./PostMeta.astro";
 
 interface Props {
   novel: NovelData;
@@ -74,11 +75,7 @@ const displayChips = Array.from(new Set(allChips));
   <div
     class="meta flex items-center justify-between gap-3 text-sm text-[var(--muted)] mb-4 flex-wrap"
   >
-    <div class="flex items-center gap-2">
-      <time datetime={post.data.date}>{displayDate(post)}</time>
-      <span aria-hidden="true">·</span>
-      <span>{readingMinutes(post)} min read</span>
-    </div>
+    <PostMeta post={post} variant="inline" />
     <div class="flex items-center gap-2">
       {
         post.data.categories.length > 0 && (

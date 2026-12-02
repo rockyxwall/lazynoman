@@ -7,12 +7,11 @@ import Comments from "../components/Comments.astro";
 import NovelInfo from "../components/NovelInfo.astro";
 import Pagination from "../components/Pagination.astro";
 import PostList from "../components/PostList.astro";
+import PostMeta from "../components/PostMeta.astro";
 import ShareButton from "../components/ShareButton.astro";
 import {
-  displayDate,
   getPages,
   getPublishedPosts,
-  readingMinutes,
   relatedPosts,
   site,
   summary,
@@ -172,13 +171,7 @@ const novel = novelSlug ? getNovelData(novelSlug) : null;
                     {descriptor.post.data.title}
                   </h1>
                   <div class="meta flex items-center justify-between gap-3 text-sm text-[var(--muted)] mb-3 flex-wrap">
-                    <p class="flex items-center gap-2 m-0 p-0">
-                      <time datetime={descriptor.post.data.date}>
-                        {displayDate(descriptor.post)}
-                      </time>
-                      <span aria-hidden="true">·</span>
-                      <span>{readingMinutes(descriptor.post)} min read</span>
-                    </p>
+                    <PostMeta post={descriptor.post} variant="inline" />
                     <ShareButton
                       title={descriptor.post.data.title}
                       url={canonicalUrl}

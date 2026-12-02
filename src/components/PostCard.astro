@@ -1,38 +1,44 @@
 ---
 import type { Post } from "../lib/content";
-import { displayDate, readingMinutes, summary, taxonomySlug } from "../lib/content";
+import { summary, taxonomySlug } from "../lib/content";
+import PostMeta from "./PostMeta.astro";
 
-interface Props { post: Post; heading?: "h2" | "h3"; priority?: boolean }
-const { post, heading = "h2", priority = false } = Astro.props;
+interface Props {
+  post: Post;
+  heading?: "h2" | "h3";
+  priority?: boolean;
+  variant?: "default" | "lead";
+}
+const {
+  post,
+  heading = "h2",
+  priority = false,
+  variant = "default",
+} = Astro.props;
 const Heading = heading;
+const isLead = variant === "lead";
 const image = post.data.image ? `/${post.data.image.replace(/^\//, "")}` : "/images/bannerbackground.webp";
 ---
-<article class="card group transition-all duration-150">
-  <a href={post.data.url} class="overflow-hidden block">
-    <img
-      src={image}
-      data-cf-image={priority ? undefined : ""}
-      width="640"
-      height="360"
-      loading={priority ? "eager" : "lazy"}
-      fetchpriority={priority ? "high" : "auto"}
-      alt={`${post.data.title} featured image`}
-      class="transition-transform duration-200 group-hover:scale-[1.02]"
-    />
-  </a>
+<article class:list={["card group", { "card-lead": isLead }]}>
+  <img
+    src={image}
+    data-cf-image={priority ? undefined : ""}
+    width={isLead ? "960" : "640"}
+    height={isLead ? "540" : "360"}
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : "auto"}
+    alt={`${post.data.title} featured image`}
+    class="card-media"
+  />
   <div class="card-body">
-    <p class="meta">
-      <time datetime={post.data.date}>{displayDate(post)}</time>
-      <span>·</span>
-      <span>{readingMinutes(post)} min read</span>
-    </p>
-    <Heading class="font-bold text-[1.25rem] leading-snug">
-      <a href={post.data.url} class="text-[var(--text)] hover:text-[var(--accent)] transition-colors">
+    <PostMeta post={post} />
+    <Heading class="card-title">
+      <a href={post.data.url} class="card-link">
         {post.data.title}
       </a>
     </Heading>
-    <p class="text-[var(--muted)] text-[0.88rem] line-clamp-3 leading-relaxed">
-      {summary(post, 150)}
+    <p class="card-summary" data-card-summary>
+      {summary(post, 640)}
     </p>
     <div class="chips">
       {post.data.categories.map((category) => (
