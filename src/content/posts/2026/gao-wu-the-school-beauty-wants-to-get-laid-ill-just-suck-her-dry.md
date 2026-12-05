@@ -13,4 +13,4 @@ tags:
 draft: true
 ---
 
-chapter 46: the previous chapters were just so so, now we have something to look forword to but hope the mc uses his cheats right.
+not that good
