@@ -36,6 +36,15 @@ No romance up to chapter 93 because the MC is dense, misunderstanding trope.
 | **Status** | Dropped (Chapter 93) |
 | **My Rating** | 2.9 / 5.0 Stars |
 
+## Should You Read This Novel?
+
+No, it's a waste of time.
+
+But if you enjoyed it, then try this out:
+> [Brother Dao Took the Entertainment Industry by Storm, Fans Beg Me Not to Kill Anymore](/brother-dao-took-the-entertainment-industry-by-storm-fans-beg-me-not-to-kill-anymore/)
+
+
+
 ## Thoughts While Reading
 
 **Chapter 9:** After reading the same fighting power-ups, this was something new and very exciting.
@@ -45,14 +54,6 @@ No romance up to chapter 93 because the MC is dense, misunderstanding trope.
 **Chapter 65:** In my opinion, the MC does not use his powers correctly. I am dropping it.
 
 **Chapter 93:** The initial excitement is gone, and the MC still does not use his cheat properly in my opinion.
-
-
-## Should You Read This Novel?
-
-No, it's a waste of time.
-
-But if you enjoyed it, then try this out:
-> [Brother Dao Took the Entertainment Industry by Storm, Fans Beg Me Not to Kill Anymore](/brother-dao-took-the-entertainment-industry-by-storm-fans-beg-me-not-to-kill-anymore/)
 
 
 ## Frequently Asked Questions

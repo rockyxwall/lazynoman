@@ -39,5 +39,16 @@ It was very similar to *I Was Mistaken As A Monstrous Genius Actor* and not very
 ## Should You Read This Novel?
 I don't recommend it.
 
-But if you enjoyed it, try this out:
-> [I Was Mistaken As A Monstrous Genius Actor](/i-was-mistaken-as-a-monstrous-genius-actor/)
+Similar novels:
+  > [I Was Mistaken As A Monstrous Genius Actor](/i-was-mistaken-as-a-monstrous-genius-actor/)
+
+## Frequently Asked Questions
+
+### What is the MC's cheat?
+Xiao He gets a "Crime System" that requires him to commit crimes to stay alive, so he uses realistic villain acting roles to satisfy the system without actually breaking the law.
+
+### Is there romance?
+No. It's a lighthearted, no-CP (no romance) comedy focused on acting and misunderstandings.
+
+### Is it completed?
+No, it is ongoing.

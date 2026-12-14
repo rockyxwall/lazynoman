@@ -33,6 +33,15 @@ This is a Chinese action-fantasy web novel set during an alien beast apocalypse.
 
 I started this novel on 26/06/2025 and read up to chapter 214. I am dropping the novel as it is pure wish-fulfillment with no real consequences, and the MC gets progressively dumber.
 
+## Should You Read This Novel?
+If you want a complete turn-your-brain-off wish-fulfillment read where the MC gets everything he wants without any struggle, then maybe—but I dropped it at chapter 214 because it has zero consequences and the MC gets progressively dumber.
+
+Similar novels:
+  > [Infinite Mana In The Apocalypse](/infinite-mana-in-the-apocalypse/)
+
+  > *Online Game: Starting With An SSS-Level Plundering Talent*
+
+
 ## Thoughts While Reading
 
 **Chapter 58:** It's frustrating... They changed the ranking names and switch between different ranking names. The translation also has some mismatched status windows for the MC.
@@ -59,33 +68,25 @@ I started this novel on 26/06/2025 and read up to chapter 214. I am dropping the
 
 **Chapter 214:** Aaaa... My brain is melting. The MC is getting dumber when he is with his love, they say... but the lover is great at giving him ideas. What bullshit, I am dropping this.
 
-## Should You Read This Novel?
-If you want a complete turn-your-brain-off wish-fulfillment read where the MC gets everything he wants without any struggle, then maybe—but I dropped it at chapter 214 because it has zero consequences and the MC gets progressively dumber.
-
-Similar novels:
-  > [Infinite Mana In The Apocalypse](/infinite-mana-in-the-apocalypse/)
-
-  > *Online Game: Starting With An SSS-Level Plundering Talent*
-
 ## Frequently Asked Questions
 
-#### Q: Is Your Talent is Mine worth reading?
+### Is Your Talent is Mine worth reading?
 
-A: Only if you want a complete turn-your-brain-off wish-fulfillment read where the MC gets everything he wants without any struggle. If you care about real stakes, good romance, or consistent power scaling, skip it.
+Only if you want a complete turn-your-brain-off wish-fulfillment read where the MC gets everything he wants without any struggle. If you care about real stakes, good romance, or consistent power scaling, skip it.
 
-#### Q: How does the cheat ability work?
+### How does the cheat ability work?
 
-A: The MC can see everyone's innate talents (sword mastery, cultivation speed, special elements, spatial abilities, etc.) and copy them. He stacks and fuses them freely, becoming overpowered instantly with basically no downsides or limits.
+The MC can see everyone's innate talents (sword mastery, cultivation speed, special elements, spatial abilities, etc.) and copy them. He stacks and fuses them freely, becoming overpowered instantly with basically no downsides or limits.
 
-#### Q: How is the romance?
+### How is the romance?
 
-A: Awful. Even the translator left notes making fun of the author's romance writing. Once the female lead shows up around chapter 190, the MC stops caring about getting stronger to survive and his IQ takes a noticeable nosedive.
+Awful. Even the translator left notes making fun of the author's romance writing. Once the female lead shows up around chapter 190, the MC stops caring about getting stronger to survive and his IQ takes a noticeable nosedive.
 
-#### Q: How is the translation quality?
+### How is the translation quality?
 
-A: Pretty rough. They keep swapping cultivation realm and ranking names around, and the status windows sometimes show mismatched stats and abilities compared to earlier chapters.
+Pretty rough. They keep swapping cultivation realm and ranking names around, and the status windows sometimes show mismatched stats and abilities compared to earlier chapters.
 
-#### Q: Why did you drop it at chapter 214?
+### Why did you drop it at chapter 214?
 
-A: It became pure wish-fulfillment with zero consequences. The power scaling moved so fast that previous realm names didn't even matter, and the cringey romance made the MC act like an idiot.
+It became pure wish-fulfillment with zero consequences. The power scaling moved so fast that previous realm names didn't even matter, and the cringey romance made the MC act like an idiot.
 

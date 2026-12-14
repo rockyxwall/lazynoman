@@ -35,6 +35,13 @@ The MC has a cheat that lets him manage a cultivation family inside a game, wher
 
 The description said to read up to chapter 20 before deciding. So I gave it a try, and it was good—even with the mecha tag and some surprisingly emotional moments—until the fast pace introduced too many characters. By chapter 228, I kept losing track of who was who and couldn't tell who was talking, so I dropped it even though the storyline itself is good.
 
+## Should You Read This Novel?
+If you like clan management, low-key, cautious, no-risk MC novels—and you're good at remembering names—then yes! Give it a go. I think this novel is good, so definitely give it a try.
+
+Similar novels:
+  > [Starting As A Son-in-Law To Establish An Immortal Family](/starting-as-a-son-in-law-to-establish-an-immortal-family/)
+
+
 ## Thoughts While Reading
 
 **Chapter 25:** I felt it was good, even though I don't like the mecha tag.
@@ -46,12 +53,6 @@ The description said to read up to chapter 20 before deciding. So I gave it a tr
 **Chapter ??:** The story is fast-paced. There are too many names, so it's hard to keep track of who is who.
 
 **Chapter 228:** I am getting confused and keep forgetting who is who. The storyline isn't bad—it's actually good—but I feel lost when character names get mixed up and I don't know who is talking. So, I am dropping it.
-
-## Should You Read This Novel?
-If you like clan management, low-key, cautious, no-risk MC novels—and you're good at remembering names—then yes! Give it a go. I think this novel is good, so definitely give it a try.
-
-Similar novels:
-  > [Starting As A Son-in-Law To Establish An Immortal Family](/starting-as-a-son-in-law-to-establish-an-immortal-family/)
 
 ## Frequently Asked Questions
 

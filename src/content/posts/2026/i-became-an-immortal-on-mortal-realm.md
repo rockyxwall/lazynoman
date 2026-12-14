@@ -35,6 +35,14 @@ This is a Xianxia and Xuanhuan, as you can guess from the title. The initial cha
 
 Skipping to the end, the MC creates his own path after cultivating the standard way and spreads it on a very small scale, which is why I felt it was similar to [Comprehension Ability: Creating and Teaching the Dao in Various Worlds](/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/). Both MCs comprehend and create their own skills or techniques and carve their own path, and both end the novel as virgins. Lastly, at the end, the MC kills the big enemy—the end.
 
+## Should You Read This Novel?
+
+If you like smooth, stress-free power fantasies with zero tension and a humble, overpowered MC, then yes—give it a go. I think it's a decent read if you don't mind weak stakes and an abrupt ending.
+
+Similar novels:
+  > [Comprehension Ability: Creating and Teaching the Dao in Various Worlds](/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/)
+
+
 ## Thoughts While Reading
 
 **Chapter 22:** Doesn't feel that good. No excitement. Maybe because there was nothing new.
@@ -50,13 +58,6 @@ Skipping to the end, the MC creates his own path after cultivating the standard 
 **Chapter 463:** Mortal to immortal in days? How? No logic.
 
 **Chapter 485:** There was no proper conclusion; after the big fight there was just "the end of the book."
-
-## Should You Read This Novel?
-
-If you like smooth, stress-free power fantasies with zero tension and a humble, overpowered MC, then yes—give it a go. I think it's a decent read if you don't mind weak stakes and an abrupt ending.
-
-Similar novels:
-  > [Comprehension Ability: Creating and Teaching the Dao in Various Worlds](/comprehension-ability-creating-and-teaching-the-dao-in-various-worlds/)
 
 ## Frequently Asked Questions
 

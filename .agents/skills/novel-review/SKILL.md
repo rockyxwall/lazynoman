@@ -45,7 +45,9 @@ draft: true
 
 4. `## Should You Read This Novel?` — Start with a direct, first-person verdict paragraph (e.g. `If you like ..., then yes! Give it a go. I think...` or `No, it's a waste of time.`), followed directly by `Similar novels:` (and/or `Similar authors:`) with separate blockquote links (blank line between each, no `>` on the blank line):
    `  > [Title](/slug/)`
-5. `## Thoughts While Reading` *(if it's too long)* — Plain markdown `**Chapter X:** ...` reactions.
+5. `## Thoughts While Reading` — Plain markdown `**Chapter X:** ...` reactions.
+   - If **short**, place **before** `## Should You Read This Novel?`.
+   - If **long**, place **after** `## Should You Read This Novel?`.
 6. `## The Analysis` *(for finished/system-heavy novels)* — `### Story Arcs` table (`# | Arc & Chapters | Setting / Realm | Core Plot & Milestones`), plus themes/verdict as needed.
 7. `## Frequently Asked Questions` — Common reader Q&A (`### Question?`).
 

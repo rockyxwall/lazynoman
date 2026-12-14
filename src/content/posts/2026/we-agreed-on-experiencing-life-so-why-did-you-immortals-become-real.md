@@ -41,13 +41,6 @@ If the author explains all 100 lives, the novel will become boring; they should 
 
 The full novel could be explained in one sentence: "Wife Grooming Simulator." I think the novel would be more popular if they named it this.
 
-## Thoughts While Reading
-**Chapter 23:** "Stinking human! Even if I die, I won't let you make soup out of me!" How does a snake know about soup? 🍲
-
-**Chapter 194:** MC's personality and mindset stay the same. Is this a wife-grooming-by-going-into-the-past simulator?
-
-**Chapter 355:** It's getting boring with all that fighting. Seeing that it's not finished and only 100-some chapters are left in translation, I am going to drop it for now. It's interesting even though it's getting boring. I would like to read it, but since it's still releasing, I will keep it on hold.
-
 ## Should You Read This Novel?
 If it were complete, yes—easily. The concept alone carries the early chapters, though it gets repetitive past the midpoint and is still ongoing. I'm keeping it on hold until it finishes.
 
@@ -56,32 +49,40 @@ Similar novels:
 
   > *My Simulated Road to Immortality*
 
+
+## Thoughts While Reading
+**Chapter 23:** "Stinking human! Even if I die, I won't let you make soup out of me!" How does a snake know about soup? 🍲
+
+**Chapter 194:** MC's personality and mindset stay the same. Is this a wife-grooming-by-going-into-the-past simulator?
+
+**Chapter 355:** It's getting boring with all that fighting. Seeing that it's not finished and only 100-some chapters are left in translation, I am going to drop it for now. It's interesting even though it's getting boring. I would like to read it, but since it's still releasing, I will keep it on hold.
+
 ## Frequently Asked Questions
 
-#### Q: Do we see all 100 lives?
+### Do we see all 100 lives?
 
-A: The author is going through them one by one. It's interesting at first but starts dragging around the mid-100s. A time skip would've helped a lot.
+The author is going through them one by one. It's interesting at first but starts dragging around the mid-100s. A time skip would've helped a lot.
 
-#### Q: Does the MC ever find out the girls are real?
+### Does the MC ever find out the girls are real?
 
-A: That's the big question and honestly the only reason to keep reading past chapter 200.
+That's the big question and honestly the only reason to keep reading past chapter 200.
 
-#### Q: Is the MC dense/oblivious?
+### Is the MC dense/oblivious?
 
-A: Very. But in a way that kind of makes sense given he genuinely believes the lives are simulations. Still frustrating though.
+Very. But in a way that kind of makes sense given he genuinely believes the lives are simulations. Still frustrating though.
 
-#### Q: Is the harem built fast or slow?
+### Is the harem built fast or slow?
 
-A: One girl per life, so it's structured and paced — but that also means it gets repetitive after a while. Same formula, different girl.
+One girl per life, so it's structured and paced — but that also means it gets repetitive after a while. Same formula, different girl.
 
-#### Q: How's the power system?
+### How's the power system?
 
-A: Standard xuanhuan fare. Nothing groundbreaking. The fights get stale faster than the romance does.
+Standard xuanhuan fare. Nothing groundbreaking. The fights get stale faster than the romance does.
 
-#### Q: Is it worth reading?
+### Is it worth reading?
 
-A: If it were complete, yes, easily. The concept alone carries the early chapters. But it's ongoing, repetitive past the midpoint, and the translation is still behind raw. Best to put it on hold and wait for it to finish.
+If it were complete, yes, easily. The concept alone carries the early chapters. But it's ongoing, repetitive past the midpoint, and the translation is still behind raw. Best to put it on hold and wait for it to finish.
 
-#### Q: Why did you drop it?
+### Why did you drop it?
 
-A: Not dropped, just on hold. It's getting boring with the repetitive life arcs and the fighting padding, and since it's not finished I'd rather wait and read it all in one go. The ending is genuinely what I'm curious about.
+Not dropped, just on hold. It's getting boring with the repetitive life arcs and the fighting padding, and since it's not finished I'd rather wait and read it all in one go. The ending is genuinely what I'm curious about.
