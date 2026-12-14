@@ -4,9 +4,7 @@ date: 2026-06-01
 url: /we-agreed-on-experiencing-life-so-why-did-you-immortals-become-real/
 image: >-
   /images/2026/we-agreed-on-experiencing-life-so-why-did-you-immortals-become-real.jpg
-description: >-
-  Review of We Agreed On Experiencing Life So Why Did You Immortals Become Real
-  web novel. Analysis of past life simulations, harem comedy, and pacing.
+description: "Review of We Agreed On Experiencing Life So Why Did You Immortals Become Real Chinese web novel—a past-life simulation and harem comedy. Is it worth reading?"
 categories:
   - Novel
 tags:
@@ -17,16 +15,21 @@ tags:
 draft: false
 ---
 
-The protagonist thought his 100 simulated past lives were just a harmless trial system to earn cultivation rewards, selflessly saving tragic heroines and dying heroic deaths. What he didn't realize is that those lives took place in the real historical past—and now, the god-like empresses and immortals he saved are scouring the world to find him.
-
-*We Agreed On Experiencing Life So Why Did You Immortals Become Real* brings a fun twist to the reincarnation and misunderstanding tropes, even as its middle arcs face pacing challenges.
+The protagonist thought his 100 simulated past lives were just a harmless trial system to earn cultivation rewards, selflessly saving tragic heroines and dying heroic deaths—until he realized those lives took place in the real historical past.
 
 <!--more-->
 
 ## What to Expect
-Xuanhuan, Martial arts, Harem, Romance, Selfless protagonist
+Xuanhuan, Martial Arts, Harem, Romance, Selfless Protagonist. The MC transmigrates with a cheat that grants him 100 simulated lives to experience—saving girls and dying heroically for rewards—not realizing those lives took place in the real historical past, and the super-powerful immortals he helped are now around him in disguise.
 
-## Some Thoughts
+## Some Thoughts & Status
+
+| My Reading Status | Details |
+|---|---|
+| **Start Date** | 16/05/2026 |
+| **End Date** | null |
+| **Status** | Paused (Chapter 356) |
+| **My Rating** | 4.0 / 5.0 Stars |
 
 I started this novel on 16/05/2026 and read up to 355 chapters. Currently, it's 570 chapters (ongoing) in raw and 440 chapters in translation. I am dropping it because it's getting a bit boring and it's not complete; I like reading in one go.
 
@@ -38,14 +41,22 @@ If the author explains all 100 lives, the novel will become boring; they should 
 
 The full novel could be explained in one sentence: "Wife Grooming Simulator." I think the novel would be more popular if they named it this.
 
-## Thoughts While Reading:
+## Thoughts While Reading
 **Chapter 23:** "Stinking human! Even if I die, I won't let you make soup out of me!" How does a snake know about soup? 🍲
 
 **Chapter 194:** MC's personality and mindset stay the same. Is this a wife-grooming-by-going-into-the-past simulator?
 
 **Chapter 355:** It's getting boring with all that fighting. Seeing that it's not finished and only 100-some chapters are left in translation, I am going to drop it for now. It's interesting even though it's getting boring. I would like to read it, but since it's still releasing, I will keep it on hold.
 
-## FAQ
+## Should You Read This Novel?
+If it were complete, yes—easily. The concept alone carries the early chapters, though it gets repetitive past the midpoint and is still ongoing. I'm keeping it on hold until it finishes.
+
+Similar novels:
+  > [Starting As A Son-in-Law To Establish An Immortal Family](/starting-as-a-son-in-law-to-establish-an-immortal-family/)
+
+  > *My Simulated Road to Immortality*
+
+## Frequently Asked Questions
 
 #### Q: Do we see all 100 lives?
 

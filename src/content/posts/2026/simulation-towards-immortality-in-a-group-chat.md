@@ -3,7 +3,7 @@ title: "Simulation Towards Immortality In A Group Chat"
 date: 2026-04-08
 url: /simulation-towards-immortality-in-a-group-chat/
 image: /images/2026/simulation-towards-immortality-in-a-group-chat.webp
-description: "Review and score for Simulation Towards Immortality In A Group Chat web novel. Breakdown of the transmigrator death-chat and simulator survival tropes."
+description: "Review of Simulation Towards Immortality In A Group Chat Chinese web novel—a transmigrator death-chat and simulator survival story. Is it worth reading?"
 categories:
   - Novel
 tags:
@@ -16,21 +16,23 @@ draft: false
 
 Joining a transmigrator group chat sounds like the ultimate cheat until you realize almost every member dies within their first few days. For Wang Ping, surviving a harsh cultivation world means using a death simulator to test every decision, dying over and over again so his real body never makes a fatal mistake.
 
-Blending psychological survival dread with multiversal world-hopping, *Simulation Towards Immortality In A Group Chat* is one of the most creative simulator novels in recent years.
-
 <!--more-->
 
-## Is This Group Chat Novel Worth It?
+## What to Expect
 
-_Simulation Towards Immortality In A Group Chat_ is **worth reading** for its exceptional opening and unique blend of two popular tropes. While it starts as a high-stakes survival thriller, it eventually settles into a more traditional "simulator" power fantasy. It’s a better-than-average entry in the genre that earns its readership through a likable protagonist and a genuinely completed story. My score: **7.5/10**.
-
-## What Is This Novel About?
-
-This story combines the "Transmigrator Group Chat" trope with the "Life Simulator" system. Wang Ping joins a chat where people from different worlds can communicate. The hook? Most of them die almost immediately. Wang Ping’s "cheat" is a simulator that lets him test-run his life, dying thousands of times in simulations to find the one path where he survives in the real world.
+This story combines the "Transmigrator Group Chat" trope with the "Life Simulator" system. Wang Ping joins a chat where people from different worlds can communicate. The hook? Most of them die almost immediately. Wang Ping's "cheat" is a simulator that lets him test-run his life, dying thousands of times in simulations to find the one path where he survives in the real world.
 
 It starts with heavy existential dread—the group chat is basically a death-watch list—but eventually expands into a massive world-hopping cultivation epic.
 
-## My Review
+## Some Thoughts & Status
+
+| My Reading Status | Details |
+|---|---|
+| **Start Date** | 28/03/2026 |
+| **End Date** | 02/04/2026 |
+| **Status** | Completed (1294 Chapters) |
+| **My Rating** | 3.5 / 5.0 Stars |
+
 I've read a lot of simulation novels, and this one has one of the strongest "Phase 1" arcs I've ever encountered.
 
 ### What It Does Right
@@ -49,29 +51,18 @@ As the novel crosses the 500-chapter mark, the simulations stop being "experienc
 | Grounded, cautious protagonist  | Group chat becomes less relevant mid-novel |
 | Fully completed and resolved    | Pacing issues due to chapter splitting     |
 
-### My Score
+## Should You Read This Novel?
+If you like survival-focused simulator novels and want an MC who actually plans instead of rushing in, then yes—give it a go. I think the opening 100 chapters are legendary, and it's a genuinely completed story that isn't a 3,000-chapter slog.
 
-| Category     | Score      |
-| ------------ | ---------- |
-| Hook/Opening | 10/10      |
-| System Logic | 8/10       |
-| Characters   | 7/10       |
-| Pacing       | 6/10       |
-| **Overall**  | **7.5/10** |
+Similar novels:
+  > [Others Level Up, But I Pursue Cultivation](/others-level-up-but-i-pursue-cultivation/)
 
-## Read If…
+  > [Fantasy Simulator](/fantasy-simulator/)
 
-* You love **survival-focused** simulator/regression novels.
-* You want an **MC who actually plans** instead of just rushing in.
-* You enjoy the **Group Chat trope** and want to see it done with actual stakes.
-* You need a **fully completed** novel that isn't a 3,000-chapter slog.
+  > *Life Simulation: Add Tags Starting with Wellness Technique*
 
-## Skip If…
+  > *My Simulated Road to Immortality*
 
-* You hate **repetitive "simulate-reward" loops**.
-* You want the **Group Chat to stay central** to the plot forever (it fades).
-* You need **emotional depth** in every simulated life (the later ones are fast-forwarded).
-* You are reading on **Webnovel** (the chapter splitting is frustrating).
 
 ## What Others Think
 

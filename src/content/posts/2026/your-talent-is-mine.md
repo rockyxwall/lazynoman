@@ -2,8 +2,8 @@
 title: "Your Talent is Mine"
 date: 2026-08-30
 url: /your-talent-is-mine/
-image: /images/2026/your-talent-is-mine.webp
-description: "Honest review of Your Talent is Mine (I Can Copy Talents) web novel. Explore Ye Tian's talent-copying cheat, rapid power creep, romance issues, and chapter reading log."
+image: /images/2026/your-talent-is-mine.jpg
+description: "Review of Your Talent is Mine (I Can Copy Talents) Chinese web novel—a talent-copying apocalypse and wish-fulfillment story. Is it worth reading?"
 categories:
   - Novel
 tags:
@@ -11,7 +11,7 @@ tags:
   - System
   - Cultivation
   - Fantasy
-draft: true
+draft: false
 ---
 
 Would you read a novel where the world revolves around the main character and everything happens exactly as the main character wants? Then try reading this.
@@ -20,19 +20,18 @@ Would you read a novel where the world revolves around the main character and ev
 
 ## What to Expect
 
-**Description:** The young man Ye Tian obtains the ability to copy the talents of others and now fights against the heavens to change his fate. He struggles to survive and protect his sister from the apocalypse of an alien beast invasion. In order to become stronger, he begins to explore the unknown world and gradually reveals the secret behind the invasion of alien dimensions…
+This is a Chinese action-fantasy web novel set during an alien beast apocalypse. Ye Tian awakens a talent-copying cheat that lets him see, copy, and fuse other people's innate abilities—rapidly scaling from a weak survivor protecting his sister to an overpowered cultivator. It's a fast-paced wish-fulfillment story with a level system and a late-developing romance subplot. The novel is complete in raw at 3,613 chapters, has no full English translation, and has an ongoing manhua adaptation.
 
-**Associated Names:** Ability Copy, I Can Copy Talents, I Copy Talents, Talent Copycat, 我能复制天赋, 我能複製天賦
+## Some Thoughts & Status
 
-**Type:** Web Novel (CN)
+| My Reading Status | Details |
+|---|---|
+| **Start Date** | 26/06/2025 |
+| **End Date** | null |
+| **Status** | Dropped (Chapter 214) |
+| **My Rating** | 1.9 / 5.0 Stars |
 
-**Genre:** Action, Fantasy, Martial Arts, Romance, Sci-Fi, Xianxia
-
-**Tags:** Ability Steal, Absent Parents, Academy, Adapted to Manhua, Alchemy, Apocalypse, Battle Academy, Beast Companions, Beautiful Female Lead, Cautious Protagonist, Cheats, Cultivation, Dao Comprehension, Demi-Humans, Demons, Discrimination, Dragons, Dungeons, Earth Invasion, Eye Powers, Famous Protagonist, Fast Cultivation, Fast Learner, Genius Protagonist, Hiding True Abilities, Inheritance, Jack of All Trades, Level System, Male Protagonist, Marriage, Monsters, Nationalism, Orphans, Outer Space, Overpowered Protagonist, Previous Life Talent, Romantic Subplot, Slow Romance, Spatial Manipulation, Special Abilities, Time Manipulation, Unique Weapon User, Weak to Strong, Younger Sisters
-
-## Some Thoughts
-
-I started this novel on 26/06/2025 and read up to chapter 214. The novel is complete in raw (6 Volumes / 3,613 Chapters), but has no full English translation, and it has an ongoing manhua adaptation. I am dropping the novel as it is pure wish-fulfillment with no real consequences, and the MC gets progressively dumber.
+I started this novel on 26/06/2025 and read up to chapter 214. I am dropping the novel as it is pure wish-fulfillment with no real consequences, and the MC gets progressively dumber.
 
 ## Thoughts While Reading
 
@@ -60,7 +59,15 @@ I started this novel on 26/06/2025 and read up to chapter 214. The novel is comp
 
 **Chapter 214:** Aaaa... My brain is melting. The MC is getting dumber when he is with his love, they say... but the lover is great at giving him ideas. What bullshit, I am dropping this.
 
-## FAQ
+## Should You Read This Novel?
+If you want a complete turn-your-brain-off wish-fulfillment read where the MC gets everything he wants without any struggle, then maybe—but I dropped it at chapter 214 because it has zero consequences and the MC gets progressively dumber.
+
+Similar novels:
+  > [Infinite Mana In The Apocalypse](/infinite-mana-in-the-apocalypse/)
+
+  > *Online Game: Starting With An SSS-Level Plundering Talent*
+
+## Frequently Asked Questions
 
 #### Q: Is Your Talent is Mine worth reading?
 

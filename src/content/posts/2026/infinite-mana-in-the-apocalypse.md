@@ -3,7 +3,7 @@ title: "Infinite Mana In The Apocalypse"
 date: 2026-04-28
 url: /infinite-mana-in-the-apocalypse/
 image: /images/2026/infinite-mana-in-the-apocalypse.webp
-description: "Critical review of Infinite Mana in the Apocalypse by APassingWanderer. An analysis of Noah Osmont's endless power creep across 5,000+ chapters."
+description: "Review of Infinite Mana in the Apocalypse web novel—a limitless-mana power fantasy spanning 5,000+ chapters. Is it worth reading?"
 categories:
   - Novel
 tags:
@@ -16,25 +16,26 @@ tags:
 draft: false
 ---
 
-Noah Osmont starts with a basic fireball and zero prospects in a monster-infested apocalypse. The twist? His mana pool has no ceiling. While the premise of unlimited resources makes for an electrifying opening, maintaining tension across thousands of chapters is an impossible battle.
-
-With over 5,000 chapters written, is *Infinite Mana in the Apocalypse* the ultimate power fantasy binge, or does the infinite scaling eventually turn the story into an endless loop?
+Noah Osmont starts with a basic fireball and zero prospects in a monster-infested apocalypse—except his mana pool has no ceiling.
 
 <!--more-->
 
-## Is Infinite Mana in the Apocalypse Worth It?
+## What to Expect
 
-**No, Infinite Mana in the Apocalypse is only worth it if you crave pure, unadulterated power creep.** While the hook of an F-rank hunter with infinite mana is classic, the story quickly scales beyond any sense of logic or stakes. By chapter 1800, it becomes a repetitive cycle of Noah Osmont finding a new power ceiling, breaking it, and moving to the next. It’s the ultimate “numbers go up” novel, but it loses its soul somewhere around chapter 500. My score: **6/10**.
-
-## What Is Infinite Mana in the Apocalypse?
-
-The story begins with a standard hunter-apocalypse premise. Humans awaken to fight back against invading monsters using mana. Noah Osmont starts as the bottom of the barrel with a basic \[Fireball] skill, but with one twist: his mana pool is infinite.
+The story begins with a standard hunter-apocalypse premise. Humans awaken to fight back against invading monsters using mana. Noah Osmont starts at the bottom of the barrel with a basic [Fireball] skill, but with one twist: his mana pool is infinite.
 
 As the story progresses, it moves from city-level defense to planetary, galactic, and eventually multiversal conquest. The tone is fast-paced and entirely focused on Noah's overwhelming growth and the complex "Status Panels" that track his thousands of skills.
 
-## My Review
-I pushed through 1800+ chapters of this novel, so my review is based on that experience.
-At first, the novelty of "what if a mage never ran out of juice" was fun. Seeing him spam high-level spells to overwhelm the peak cultivators.
+## Some Thoughts & Status
+
+| My Reading Status | Details |
+|---|---|
+| **Start Date** | 23/12/2024 |
+| **End Date** | null |
+| **Status** | Paused (Chapter 1748) |
+| **My Rating** | 3.0 / 5.0 Stars |
+
+I pushed through 1800+ chapters of this novel, so my review is based on that experience. At first, the novelty of "what if a mage never ran out of juice" was fun—seeing him spam high-level spells to overwhelm peak cultivators.
 
 ### What It Does Right
 
@@ -58,7 +59,7 @@ At some point, you need "reality essence" to use abilities, so his clones should
 
 This novel uses the same formula as Chinese cultivation novels: whenever the MC becomes powerful, they introduce a bigger field where he is a nobody again. However, this story does it instantly—even before he hits the ceiling, they show you another ceiling. There is no rest period in between, so it gets a bit boring. You feel good that the MC surpassed the mobs, but then he doesn't face-slap the weak and just gets into a more powerful area where he is a nobody again.
 
-The MC does not need to comprehend anything; he gets everything instantly like a game, even when he is at the level of reality. After 1800 chapters, it’s all just AI-generated buzzwords, numbers, and names. Even after he becomes powerful, there is no weight to it. He is now being introduced to more upselling, which has become boring. I am dropping it. I don’t think I will read it again since I found something else to read. \[The Innkeeper]
+The MC does not need to comprehend anything; he gets everything instantly like a game, even when he is at the level of reality. After 1800 chapters, it’s all just AI-generated buzzwords, numbers, and names. Even after he becomes powerful, there is no weight to it. He is now being introduced to more upselling, which has become boring. I am dropping it. I don't think I will read it again since I found something else to read: [The Innkeeper](/the-innkeeper/).
 
 ### Pros & Cons
 
@@ -68,26 +69,13 @@ The MC does not need to comprehend anything; he gets everything instantly like a
 | Fast-paced "dopamine" progression      | Side characters are completely irrelevant   |
 | Creative (though messy) power concepts | Feels like AI-generated buzzwords late-game |
 
-### My Score
+## Should You Read This Novel?
+If you crave pure, unadulterated power creep and 500+ word Status Panels, then maybe—but for me, it loses its soul around chapter 500 and turns into an endless loop.
 
-| Category       | Score    |
-| -------------- | -------- |
-| Story          | 6/10     |
-| Characters     | 7/10     |
-| World Building | 5/10     |
-| **Overall**    | **6/10** |
-
-## Read If…
-
-* You want to see the most extreme power-creep in web novel history.
-* You enjoy "System" novels with 500+ word Status Panels.
-* You like protagonists who are essentially gods from chapter 10.
-
-## Skip If…
-
-* You care about side characters or world-building consistency.
-* You hate the "hidden higher realm" treadmill.
-* You want a story with a planned, logical ending.
+Similar novels:
+  > [The Strongest System](/the-strongest-system/)
+  
+  > *Online Game: Starting With An SSS-Level Plundering Talent*
 
 ## What Others Think
 
