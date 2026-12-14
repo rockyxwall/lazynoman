@@ -193,7 +193,7 @@ export function selectHomepageItems<T extends HomepageItem>(
   const eligible = items.filter((item) =>
     isEligibleData(item.data, instant, preview, timeZone),
   );
-  const slots: Array<T | undefined> = [undefined, undefined, undefined];
+  const slots: Array<T | undefined> = [undefined, undefined, undefined, undefined];
   const selected = new Set<string>();
   for (const item of eligible) {
     const order = item.data.featuredOrder;

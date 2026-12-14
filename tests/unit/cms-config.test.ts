@@ -90,7 +90,7 @@ describe("Sveltia CMS config contract", () => {
     });
     expect(
       fields.get("featuredOrder").options.map((opt: any) => opt.value),
-    ).toEqual([1, 2, 3]);
+    ).toEqual([1, 2, 3, 4]);
     expect(fields.get("body").widget).toBe("richtext");
   });
 
