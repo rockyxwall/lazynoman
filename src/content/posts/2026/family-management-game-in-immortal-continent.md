@@ -2,7 +2,7 @@
 title: "Family Management Game In Immortal Continent"
 date: 2026-05-25
 url: /family-management-game-in-immortal-continent/
-image: /images/2026/family-management-game-in-immortal-continent.webp
+image: /images/2026/family-management-game-in-immortal-continent.jpg
 description: "Review of Family Management Game In Immortal Continent Chinese web novel—an ancestor simulator and clan-building story. Is it worth reading?"
 categories:
   - Novel
