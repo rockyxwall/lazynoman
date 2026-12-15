@@ -1,6 +1,6 @@
 ---
 title: "I Can Level Up By Staying Idle"
-date: 2026-12-16
+date: 2026-12-15
 url: /i-can-level-up-by-staying-idle/
 image: /images/2026/i-can-level-up-by-staying-idle.jpg
 description: "Review of I Can Level Up By Staying Idle Chinese web novel—a sci-fi high-martial-arts system story where laziness makes the MC stronger. Is it worth reading?"
@@ -12,7 +12,7 @@ tags:
   - Transmigration
   - Cultivation
   - Comedy
-draft: true
+draft: false
 ---
 
 Lin Mo transmigrates into a futuristic martial arts world where everyone trains until they drop. His system rewards him for lying down and doing nothing.

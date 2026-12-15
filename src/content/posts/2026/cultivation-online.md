@@ -1,6 +1,6 @@
 ---
 title: "Cultivation Online"
-date: 2026-12-17
+date: 2026-12-15
 url: /cultivation-online/
 image: /images/2026/cultivation-online.jpg
 description: "Review of Cultivation Online web novel—a VRMMORPG cultivation story about a blind, paralyzed player healing in the real world. Is it worth reading?"
@@ -11,7 +11,7 @@ tags:
   - Cultivation
   - VRMMORPG
   - Harem
-draft: true
+draft: false
 ---
 
 Yuan is blind and paralyzed from the neck down in real life, relying on his younger sister Yu Rou for everything. When she gets him a VR headset for *Cultivation Online*, his in-game progress starts fixing more than his virtual stats.
