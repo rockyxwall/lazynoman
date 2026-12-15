@@ -5,7 +5,7 @@ description: Write or structure a LazyNoman novel review post modeled on Fantasy
 
 # Novel Review
 
-Structure novel review posts in `src/content/posts/YYYY/<slug>.md` following the `fantasy-simulator.md` format.
+Structure novel review posts in `src/content/posts/YYYY/<slug>.md` following the `fantasy-simulator.md` format. Always apply the `humanizer` skill (`.agents/skills/humanizer/SKILL.md`) when writing or editing prose so there are no AI tells (em-dash spam, staged openers, not-X-but-Y, forced triads, stock AI words, or filler).
 
 ## 1. Frontmatter
 
@@ -14,7 +14,7 @@ Structure novel review posts in `src/content/posts/YYYY/<slug>.md` following the
 title: "<Novel Title>"
 date: YYYY-MM-DD
 url: /<slug>/
-image: /images/YYYY/<slug>.webp
+image: /images/YYYY/<slug>.jpg
 description: "Review of <Novel Title> <Origin> web novel—a <brief premise/hook>. Is it worth reading?"
 categories:
   - Novel
