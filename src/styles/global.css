@@ -523,6 +523,25 @@ main {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 
+/* Site-wide orphan fix: in 2-col viewports, let a lone trailing card span
+   both columns as a horizontal split (reusing the lead-card proportions). */
+@media (min-width: 640px) and (max-width: 991px) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .post-grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+  }
+  .post-grid > .card:last-child:nth-child(odd) > .card-media {
+    aspect-ratio: auto;
+    block-size: 100%;
+    min-block-size: 200px;
+  }
+}
+
 @layer components {
   .card {
     position: relative;
@@ -1100,6 +1119,82 @@ details.guide-collapsible .guide-collapsible-content {
 }
 .article-body :is(pre, table, iframe) {
   max-width: 100%;
+}
+.article-body :where(ol, ul) {
+  margin-block: 1rem 1.25rem;
+  padding-inline-start: 1.5rem;
+}
+.article-body :where(ol) {
+  list-style: decimal;
+}
+.article-body :where(ul) {
+  list-style: disc;
+}
+.article-body :where(li) {
+  margin-block: 0.35rem;
+}
+.article-body :where(li)::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.article-body table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-block: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.article-body thead th {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  white-space: nowrap;
+}
+.article-body tbody td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text);
+  vertical-align: top;
+}
+.article-body tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--surface-2) 32%, transparent);
+}
+.article-body tbody tr:last-child td {
+  border-bottom: none;
+}
+.article-body tbody tr:hover td {
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.article-body :is(th, td):first-child {
+  width: 3.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.article-body :is(th, td):last-child {
+  width: 6.25rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.article-body tbody td a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+.article-body tbody td a:hover {
+  text-decoration-color: var(--accent);
 }
 .article-body blockquote {
   margin: 1.5rem 0;
