@@ -149,7 +149,7 @@ describe("post scaffolder", () => {
       assertCandidateAvailable({
         title: "Duplicate",
         date: "2026-08-13",
-        url: "/i-read-every-system-novel-so-you-dont-have-to-my-personal-rankings/",
+        url: "/system-novel-list/",
         categories: ["Novel"],
         tags: [],
       }),
