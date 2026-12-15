@@ -523,25 +523,6 @@ main {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 
-/* Site-wide orphan fix: in 2-col viewports, let a lone trailing card span
-   both columns as a horizontal split (reusing the lead-card proportions). */
-@media (min-width: 640px) and (max-width: 991px) {
-  .post-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .post-grid > .card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: stretch;
-  }
-  .post-grid > .card:last-child:nth-child(odd) > .card-media {
-    aspect-ratio: auto;
-    block-size: 100%;
-    min-block-size: 200px;
-  }
-}
-
 @layer components {
   .card {
     position: relative;

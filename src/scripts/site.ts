@@ -202,7 +202,7 @@ function loadAds() {
   script.dataset.googleAds = "true";
   script.crossOrigin = "anonymous";
   script.src =
-    "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5027399024636019";
+    "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9950003681932883";
   script.addEventListener(
     "load",
     () => {
