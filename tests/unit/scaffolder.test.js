@@ -149,7 +149,7 @@ describe("post scaffolder", () => {
       assertCandidateAvailable({
         title: "Duplicate",
         date: "2026-08-13",
-        url: "/i-read-every-system-novel-so-you-dont-have-to-my-personal-rankings/",
+        url: "/system-novel-list/",
         categories: ["Novel"],
         tags: [],
       }),
@@ -250,7 +250,7 @@ describe("post scaffolder", () => {
 
   it("induces collection pagination at the page boundary", async () => {
     const root = await fixture();
-    for (let index = 0; index < 10; index += 1) {
+    for (let index = 0; index < 12; index += 1) {
       await writeFile(
         path.join(root, "src/content/posts", `post-${index}.md`),
         `---\ntitle: Post ${index}\ndate: "2026-08-01"\nurl: /post-${index}/\ncategories: [Novel]\ntags: []\n---\n`,
@@ -258,9 +258,9 @@ describe("post scaffolder", () => {
     }
     const inventory = await buildInventory(
       {
-        title: "Eleventh",
+        title: "Thirteenth",
         date: "2026-08-13",
-        url: "/eleventh/",
+        url: "/thirteenth/",
         categories: ["Novel"],
         tags: [],
       },
