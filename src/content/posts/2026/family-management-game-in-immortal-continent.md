@@ -28,8 +28,7 @@ The MC has a cheat that lets him manage a cultivation family inside a game, wher
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 06/05/2026 |
-| **End Date** | null |
+| **Start Date** | 2026-05-06 |
 | **Status** | Paused (Chapter 228) |
 | **My Rating** | 3.0 / 5.0 Stars |
 
@@ -50,9 +49,9 @@ Similar novels:
 
 **Chapter 56:** "MC instantly drops out of school to focus on the real thing." Good, nice.
 
-**Chapter ??:** The story is fast-paced. There are too many names, so it's hard to keep track of who is who.
+**Later on:** The story is fast-paced. There are too many names, so it's hard to keep track of who is who.
 
-**Chapter 228:** I am getting confused and keep forgetting who is who. The storyline isn't bad—it's actually good—but I feel lost when character names get mixed up and I don't know who is talking. So, I am dropping it.
+**Chapter 228:** I am getting confused and keep forgetting who is who. The storyline isn't bad—it's actually good—but I feel lost when character names get mixed up and I don't know who is talking. So, I am pausing it for now.
 
 ## Frequently Asked Questions
 

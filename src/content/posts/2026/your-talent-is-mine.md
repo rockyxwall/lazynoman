@@ -26,12 +26,11 @@ This is a Chinese action-fantasy web novel set during an alien beast apocalypse.
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 26/06/2025 |
-| **End Date** | null |
+| **Start Date** | 2025-06-26 |
 | **Status** | Dropped (Chapter 214) |
 | **My Rating** | 1.9 / 5.0 Stars |
 
-I started this novel on 26/06/2025 and read up to chapter 214. I am dropping the novel as it is pure wish-fulfillment with no real consequences, and the MC gets progressively dumber.
+I started this novel on 2025-06-26 and read up to chapter 214. I am dropping the novel as it is pure wish-fulfillment with no real consequences, and the MC gets progressively dumber.
 
 ## Should You Read This Novel?
 If you want a complete turn-your-brain-off wish-fulfillment read where the MC gets everything he wants without any struggle, then maybe—but I dropped it at chapter 214 because it has zero consequences and the MC gets progressively dumber.

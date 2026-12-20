@@ -26,12 +26,11 @@ Xuanhuan, Martial Arts, Harem, Romance, Selfless Protagonist. The MC transmigrat
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 16/05/2026 |
-| **End Date** | null |
+| **Start Date** | 2026-05-16 |
 | **Status** | Paused (Chapter 356) |
 | **My Rating** | 4.0 / 5.0 Stars |
 
-I started this novel on 16/05/2026 and read up to 355 chapters. Currently, it's 570 chapters (ongoing) in raw and 440 chapters in translation. I am dropping it because it's getting a bit boring and it's not complete; I like reading in one go.
+I started this novel on 2026-05-16 and read up to 356 chapters. Currently, it's 570 chapters (ongoing) in raw and 440 chapters in translation. I am pausing it for now because it's getting a bit boring and it's not complete; I like reading in one go.
 
 Now let's talk about my experience with this novel.
 

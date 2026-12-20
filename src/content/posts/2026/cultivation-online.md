@@ -26,8 +26,7 @@ This is a VRMMORPG cultivation novel by *MyLittleBrother*. Yuan enters *Cultivat
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 27/04/2024 |
-| **End Date** | null |
+| **Start Date** | 2024-04-27 |
 | **Status** | Dropped (Chapter 435) |
 | **My Rating** | 3.0 / 5.0 Stars |
 

@@ -3,7 +3,7 @@ title: "Fantasy Simulator"
 date: 2026-06-08
 url: /fantasy-simulator/
 image: /images/2026/fantasy-simulator.webp
-description: "Review of Fantasy Simulator Chinese web novelâ€”a multiversal simulation and kingdom-building story. Is it worth reading?"
+description: "Review of Fantasy Simulator Chinese web novel—a multiversal simulation and kingdom-building story. Is it worth reading?"
 categories:
   - Novel
 tags:
@@ -24,28 +24,28 @@ The novel is easy to describe: there are no important characters except the MC, 
 
 Chen Heng is extremely cold and calculating, focusing purely on his own gain. Whether that emotional detachment works for you or not, the story keeps you engaged because you always want to see what he does next. The pacing starts out very fast, though it gradually slows down over time.
 
-The world-building isn't particularly deep in the novel,each realm feels disconnected with little continuity between them. Overall, it's a solid read if you want a fast-paced world-hopping novel with a ruthless, benefit-driven MC.
+The world-building isn't particularly deep in the novel, each realm feels disconnected with little continuity between them. Overall, it's a solid read if you want a fast-paced world-hopping novel with a ruthless, benefit-driven MC.
 
 ## Some Thoughts & Status
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 12/05/2024 |
-| **End Date** | 06/06/2026 |
+| **Start Date** | 2024-05-12 |
+| **End Date** | 2026-06-06 |
 | **Status** | Completed (853 Chapters) |
 | **Total Words** | 1,622,865 words (~1.62M) |
 | **Chapter Length** | ~1,903 words/chapter |
-| **Word Range** | 597 â€“ 3,285 words (median: 1,875) |
+| **Word Range** | 597 – 3,285 words (median: 1,875) |
 | **My Rating** | 2.9 / 5.0 Stars |
 
-I started this novel on 12/05/2024 and finished it on 06/06/2026, so it took me over two years to finish (though not in one continuous run).
+I started this novel on 2024-05-12 and finished it on 2026-06-06, so it took me over two years to finish (though not in one continuous run).
 
 I originally read up to chapter 390 and dropped it because I was craving a pure cultivation setting, whereas the story kept pivoting to Western fantasy and faith-based worlds. Later, when I had nothing else to read, I picked it back up and powered through the rest in a few days.
 
-The beginning (first ~390 chapters) was greatâ€”I'd easily rate that first half **3.9 / 5.0**. But the second half felt forced, repetitive with its world-conquering loops, and the ending was unsatisfying because it felt like the prologue to a brand-new arc rather than a true conclusion. Overall, my final rating sits at **2.9 / 5.0**.
+The beginning (first ~390 chapters) was great—I'd easily rate that first half **3.9 / 5.0**. But the second half felt forced, repetitive with its world-conquering loops, and the ending was unsatisfying because it felt like the prologue to a brand-new arc rather than a true conclusion. Overall, my final rating sits at **2.9 / 5.0**.
 
 ## Should You Read This Novel?
-If you like cold, logic-driven protagonists, multiversal body-hopping, and kingdom-building, then yesâ€”give it a go. The first half is great, even if the second half gets repetitive and the ending feels unsatisfying.
+If you like cold, logic-driven protagonists, multiversal body-hopping, and kingdom-building, then yes—give it a go. The first half is great, even if the second half gets repetitive and the ending feels unsatisfying.
 
 Similar novels:
   > [Others Level Up, But I Pursue Cultivation](/others-level-up-but-i-pursue-cultivation/)
@@ -74,7 +74,7 @@ Kalunu is actively researching how to capture divine runes onto physical materia
 
 </details>
 
-<p>This shit I don't likeâ€”gods, beliefs, fate. I like cultivation...</p>
+<p>This shit I don't like—gods, beliefs, fate. I like cultivation...</p>
 
 <details>
 <summary>Chapter 405: Context (Spoiler)</summary>
@@ -124,11 +124,11 @@ The Hollow World's elite tournament arc heavily emphasizes high-stakes arena bat
 <details>
 <summary>Chapter 480: Context (Spoiler)</summary>
 
-After returning to his home world, Chen Heng visits his family's new villa. Despite interacting with his family, the narrator consistently refers to his mother as his "predecessorâ€™s mother." This choice highlights Chen Heng's extreme emotional detachment and strategic coldnessâ€”he views his biological family in this world as mere obligations belonging to the original owner of his host body rather than his true family.
+After returning to his home world, Chen Heng visits his family's new villa. Despite interacting with his family, the narrator consistently refers to his mother as his "predecessor’s mother." This choice highlights Chen Heng's extreme emotional detachment and strategic coldness—he views his biological family in this world as mere obligations belonging to the original owner of his host body rather than his true family.
 
 </details>
 
-<p>I like how the narrator, after MC inhabits a body, calls the MC's mother "predecessorâ€™s mother".</p>
+<p>I like how the narrator, after MC inhabits a body, calls the MC's mother "predecessor’s mother".</p>
 
 <details>
 <summary>Chapter 483: Context (Spoiler)</summary>
@@ -146,7 +146,7 @@ The Crimson Knight completely overpowers Chen Heng's defenses, piercing his host
 
 </details>
 
-<p>So the MC has a sister who is a reincarnation of someone, and because of her enemies the MC is dying while giving her time to escapeâ€”and what does she do? A brief flashback of her brother's life achievements and crying...</p>
+<p>So the MC has a sister who is a reincarnation of someone, and because of her enemies the MC is dying while giving her time to escape—and what does she do? A brief flashback of her brother's life achievements and crying...</p>
 
 <details>
 <summary>Chapter 497: Context (Spoiler)</summary>
@@ -169,7 +169,7 @@ After escaping to Hechi Star, the pacing of the novel accelerates drastically. T
 <details>
 <summary>Chapter 556: Context (Spoiler)</summary>
 
-The story undergoes a significant jump forward to bypass years of peaceful development. This allows the author to skip the slow process of Chen Heng's genetic research on the Oriel bloodline and Lu Yaoâ€™s desperate survival training in the wider galaxy, immediately showing them as much stronger characters.
+The story undergoes a significant jump forward to bypass years of peaceful development. This allows the author to skip the slow process of Chen Heng's genetic research on the Oriel bloodline and Lu Yao’s desperate survival training in the wider galaxy, immediately showing them as much stronger characters.
 
 </details>
 
@@ -178,7 +178,7 @@ The story undergoes a significant jump forward to bypass years of peaceful devel
 <details>
 <summary>Chapter 560: Context (Spoiler)</summary>
 
-The pacing continues to speed up as Chen Heng returns to his main body in the World of Gods. The text quickly summarizes the geopolitical changes of the last few years, including his establishment of the Hatim Kingdom and Guluo Mary's alerts about the massive desert war between the Centaurs and Kalunuâ€™s Kobold Kingdom. This skip successfully bypasses the slow, tedious logistics of managing religious churches.
+The pacing continues to speed up as Chen Heng returns to his main body in the World of Gods. The text quickly summarizes the geopolitical changes of the last few years, including his establishment of the Hatim Kingdom and Guluo Mary's alerts about the massive desert war between the Centaurs and Kalunu’s Kobold Kingdom. This skip successfully bypasses the slow, tedious logistics of managing religious churches.
 
 </details>
 
@@ -187,7 +187,7 @@ The pacing continues to speed up as Chen Heng returns to his main body in the Wo
 <details>
 <summary>Chapter 580: Context (Spoiler)</summary>
 
-Chen Heng, Orith, and the priests of the Nature God conduct a massive excavation in the desert ruins. They are seeking to penetrate the "God's Tomb" to retrieve a powerful demigod artifactâ€”a golden greatsword. The narrative focuses heavily on the mechanics of divine domains, priestly spells, the Eye of Nature, and religious history, which can feel dry and unappealing compared to high-action arcs.
+Chen Heng, Orith, and the priests of the Nature God conduct a massive excavation in the desert ruins. They are seeking to penetrate the "God's Tomb" to retrieve a powerful demigod artifact—a golden greatsword. The narrative focuses heavily on the mechanics of divine domains, priestly spells, the Eye of Nature, and religious history, which can feel dry and unappealing compared to high-action arcs.
 
 </details>
 
@@ -299,7 +299,7 @@ During a high-stakes combat scene, the author uses highly melodramatic purple pr
 
 </details>
 
-<p>"They were so resplendent and beautiful, yet they were also pregnant with fatal killing intent." â€” Really? ðŸ¸</p>
+<p>"They were so resplendent and beautiful, yet they were also pregnant with fatal killing intent." — Really? 🐸</p>
 
 <details>
 <summary>Chapter 835: Context (Spoiler)</summary>
@@ -326,7 +326,7 @@ The main story concludes with Chen Heng achieving the absolute peak of multivers
 
 </details>
 
-<p>The end. The story shows the start of a new journey then endsâ€”felt a bit unsatisfied. But there are some extras, let's see what they have.</p>
+<p>The end. The story shows the start of a new journey then ends—felt a bit unsatisfied. But there are some extras, let's see what they have.</p>
 
 <details>
 <summary>Chapter 853 (Extras): Context (Spoiler)</summary>
@@ -347,24 +347,24 @@ Here are some details you might find interesting.
 
 | # | Arc & Chapters | Setting / Realm | Core Plot & Milestones |
 | :---: | --- | --- | --- |
-| **01** | **Sorcerer World: Salo Arc**<br>(Chapters 1â€“20) | Sorcerer World *(Salo Region)* | Initial mortal transmigration into modern Linling High School; unlocks simulator points system; basic breathing techniques and hunter survival. |
-| **02** | **Sorcerer World: Kutu Principality Arc**<br>(Chapters 21â€“80) | Sorcerer World *(Kutu Principality)* | Noble politics, Kutu Royal Academy training, Knight-to-Grand Knight ascension; unifies territory into the Nardo Kingdom. |
-| **03** | **Real World: Linling City Arc**<br>(Chapters 101â€“116) | Real World *(Linling High School)* | Infiltration of martial society by hidden demonic beasts; public emergence of Chen Heng's martial strength to rescue his sister. |
-| **04** | **Azure Heaven Realm Arc**<br>(Chapters 117â€“144) | Azure Heaven Realm | Bodyguard to Prince Liunan; hundreds of years of Daoist immortal cultivation; ascends from Qi Refinement to "True Lord" and builds sect foundations. |
-| **05** | **Sorcerer World: Hunter's House Arc**<br>(Chapters 160â€“185) | Sorcerer World *(Apprentice Domain)* | Academic study of meditation structures, runic inscriptions, spell models, and potion crafting at the Hunter's House Academy. |
-| **06** | **Sorcerer World: Dawn Empire Arc**<br>(Chapters 206â€“255) | Sorcerer World *(Central Continent)* | Completion of the "Hero's Trial"; continental unification war; establishment of the Dawn Empire and destruction of the Heart-Devouring Devil. |
-| **07** | **Real World: Dreamscape Collapse Arc**<br>(Chapters 256â€“260) | Modern Earth *(Dream Realm)* | Discovery that his original reality is a dead, looping illusion; ignites his divine soul core to break free into the genuine multiverse. |
-| **08** | **World of Gods: Kalo Kingdom Arc**<br>(Chapters 261â€“286, 359â€“388) | World of Gods *(Kalo Kingdom)* | Awakens the Hatim God-bloodline; develops the Hatim border territory; suppresses the radical Dusk Church and their apocalyptic Dusk Divine Weapon. |
-| **09** | **Mutated World Arc**<br>(Chapters 290â€“314) | Mutated World *(Wasteland)* | Post-apocalyptic survival against cosmic insect broods; utilizes remaining divinity to deflect a descending celestial body, saving the planet. |
-| **10** | **Curse World Arc**<br>(Chapters 335â€“358) | Curse World *(Gothic Urban)* | Harvests faith by founding the Holy Son Church; purifies forbidden Cursed Lands while battling the ego-eroding side effects of blind faith. |
-| **11** | **World of Gods: Karkoen Empire Arc**<br>(Chapters 405â€“414) | World of Gods *(Karkoen Empire)* | Ducal heir succession scheming alongside Princess Eloise; activates Slaughter Divinity to condense godhead shards using death-row executions. |
-| **12** | **Star Alliance Arc: Golden King's Legacy**<br>(Chapters 434â€“508) | Interstellar Federation *(Hollow World)* | High-tier mecha combat and psychic beastmastery; protects Lu Yao as she inherits the Golden King line; repels the Crimson Knight across space. |
-| **13** | **Star Alliance Arc: Hechi Star Campaign**<br>(Chapters 509â€“556) | Interstellar Realm *(Hechi Star)* | Counter-offensive against the Round Table organization; multi-fleet orbital warfare culminating in the fall of the Twilight Knight. |
-| **14** | **World of Gods: Hatim Expansion Arc**<br>(Chapters 560â€“584) | World of Gods *(Desert Frontier)* | Conquers the Karo region to crown the Hatim Kingdom; unearths demigod ruins, routs invading centaurs, claims the Golden Demigod Sword, and hits **Legend Rank**. |
-| **15** | **Divine Weapon World Arc**<br>(Chapters 587â€“687) | Divine Weapon Realm *(Hao Hua Sect)* | Transmigrates into a sentient divine artifact guiding Xiao Han; reincarnates into Hao Hua Sect Master Yue Hua, devours rival Heavenly Weapons, and reaches Dao culmination. |
-| **16** | **World of Gods: Dragon Island Arc**<br>(Chapters 712â€“717) | World of Gods *(Dragon Island)* | Evolves the Kobold desert tribes into a regional superpower; subdues the slumbering Crystal Dragon God and seizes authority over the Giant Dragon bloodline. |
-| **17** | **Primogenitor World Arc**<br>(Chapters 718â€“728, 778â€“842) | Primogenitor Realm *(Violet Empire)* | Multiversal raid alongside allied deities; passes the Trial of Origins, consumes the Silver Moon Primogenitor, and absorbs invading Abyssal Demon Gods. |
-| **18** | **Finale: Magic Net Ascension Arc**<br>(Chapters 843â€“853) | Multiverse / World of Gods | Subcontracts simulator marks to captive deities; establishes the planetary Magic Net to achieve Supreme God status; resolves character side stories and Azure World ties. |
+| **01** | **Sorcerer World: Salo Arc**<br>(Chapters 1–20) | Sorcerer World *(Salo Region)* | Initial mortal transmigration into modern Linling High School; unlocks simulator points system; basic breathing techniques and hunter survival. |
+| **02** | **Sorcerer World: Kutu Principality Arc**<br>(Chapters 21–80) | Sorcerer World *(Kutu Principality)* | Noble politics, Kutu Royal Academy training, Knight-to-Grand Knight ascension; unifies territory into the Nardo Kingdom. |
+| **03** | **Real World: Linling City Arc**<br>(Chapters 101–116) | Real World *(Linling High School)* | Infiltration of martial society by hidden demonic beasts; public emergence of Chen Heng's martial strength to rescue his sister. |
+| **04** | **Azure Heaven Realm Arc**<br>(Chapters 117–144) | Azure Heaven Realm | Bodyguard to Prince Liunan; hundreds of years of Daoist immortal cultivation; ascends from Qi Refinement to "True Lord" and builds sect foundations. |
+| **05** | **Sorcerer World: Hunter's House Arc**<br>(Chapters 160–185) | Sorcerer World *(Apprentice Domain)* | Academic study of meditation structures, runic inscriptions, spell models, and potion crafting at the Hunter's House Academy. |
+| **06** | **Sorcerer World: Dawn Empire Arc**<br>(Chapters 206–255) | Sorcerer World *(Central Continent)* | Completion of the "Hero's Trial"; continental unification war; establishment of the Dawn Empire and destruction of the Heart-Devouring Devil. |
+| **07** | **Real World: Dreamscape Collapse Arc**<br>(Chapters 256–260) | Modern Earth *(Dream Realm)* | Discovery that his original reality is a dead, looping illusion; ignites his divine soul core to break free into the genuine multiverse. |
+| **08** | **World of Gods: Kalo Kingdom Arc**<br>(Chapters 261–286, 359–388) | World of Gods *(Kalo Kingdom)* | Awakens the Hatim God-bloodline; develops the Hatim border territory; suppresses the radical Dusk Church and their apocalyptic Dusk Divine Weapon. |
+| **09** | **Mutated World Arc**<br>(Chapters 290–314) | Mutated World *(Wasteland)* | Post-apocalyptic survival against cosmic insect broods; utilizes remaining divinity to deflect a descending celestial body, saving the planet. |
+| **10** | **Curse World Arc**<br>(Chapters 335–358) | Curse World *(Gothic Urban)* | Harvests faith by founding the Holy Son Church; purifies forbidden Cursed Lands while battling the ego-eroding side effects of blind faith. |
+| **11** | **World of Gods: Karkoen Empire Arc**<br>(Chapters 405–414) | World of Gods *(Karkoen Empire)* | Ducal heir succession scheming alongside Princess Eloise; activates Slaughter Divinity to condense godhead shards using death-row executions. |
+| **12** | **Star Alliance Arc: Golden King's Legacy**<br>(Chapters 434–508) | Interstellar Federation *(Hollow World)* | High-tier mecha combat and psychic beastmastery; protects Lu Yao as she inherits the Golden King line; repels the Crimson Knight across space. |
+| **13** | **Star Alliance Arc: Hechi Star Campaign**<br>(Chapters 509–556) | Interstellar Realm *(Hechi Star)* | Counter-offensive against the Round Table organization; multi-fleet orbital warfare culminating in the fall of the Twilight Knight. |
+| **14** | **World of Gods: Hatim Expansion Arc**<br>(Chapters 560–584) | World of Gods *(Desert Frontier)* | Conquers the Karo region to crown the Hatim Kingdom; unearths demigod ruins, routs invading centaurs, claims the Golden Demigod Sword, and hits **Legend Rank**. |
+| **15** | **Divine Weapon World Arc**<br>(Chapters 587–687) | Divine Weapon Realm *(Hao Hua Sect)* | Transmigrates into a sentient divine artifact guiding Xiao Han; reincarnates into Hao Hua Sect Master Yue Hua, devours rival Heavenly Weapons, and reaches Dao culmination. |
+| **16** | **World of Gods: Dragon Island Arc**<br>(Chapters 712–717) | World of Gods *(Dragon Island)* | Evolves the Kobold desert tribes into a regional superpower; subdues the slumbering Crystal Dragon God and seizes authority over the Giant Dragon bloodline. |
+| **17** | **Primogenitor World Arc**<br>(Chapters 718–728, 778–842) | Primogenitor Realm *(Violet Empire)* | Multiversal raid alongside allied deities; passes the Trial of Origins, consumes the Silver Moon Primogenitor, and absorbs invading Abyssal Demon Gods. |
+| **18** | **Finale: Magic Net Ascension Arc**<br>(Chapters 843–853) | Multiverse / World of Gods | Subcontracts simulator marks to captive deities; establishes the planetary Magic Net to achieve Supreme God status; resolves character side stories and Azure World ties. |
 
 
 ### Worlds & Realms
@@ -379,10 +379,10 @@ Here are some details you might find interesting.
 
 ### Power Systems
 
-* **Martial Arts (Body Forging):** Refines body and organs via Qi Blood. Stages: Body Forging Completion *(Solid Rock Body)* â†’ Martial Body â†’ Martial Illumination. *(World: Modern Reality)*
-* **Life Knights:** Ignites a heart Life Seed into Life Armor and wings (1stâ€“3rd Ring). *Drains lifespan when active.* *(World: Knight World)*
-* **Sorcery & Runes:** Visualizes mental Rune Seeds (1stâ€“9th Ring) and absorbs beast blood via Warlock bloodline refining. *(World: Sorcerer World)*
-* **Immortal Cultivation:** Absorbs ambient Spirit Qi. Stages: Qi Refining â†’ Foundation Building â†’ Spirit Transforming â†’ Nascent Soul â†’ Deity Transformation â†’ Immortal God. *(World: Azure Heaven Realm)*
+* **Martial Arts (Body Forging):** Refines body and organs via Qi Blood. Stages: Body Forging Completion *(Solid Rock Body)* → Martial Body → Martial Illumination. *(World: Modern Reality)*
+* **Life Knights:** Ignites a heart Life Seed into Life Armor and wings (1st–3rd Ring). *Drains lifespan when active.* *(World: Knight World)*
+* **Sorcery & Runes:** Visualizes mental Rune Seeds (1st–9th Ring) and absorbs beast blood via Warlock bloodline refining. *(World: Sorcerer World)*
+* **Immortal Cultivation:** Absorbs ambient Spirit Qi. Stages: Qi Refining → Foundation Building → Spirit Transforming → Nascent Soul → Deity Transformation → Immortal God. *(World: Azure Heaven Realm)*
 * **Faith & Divinity:** Condenses mortal worship into divine authority (e.g., Slaughter Divinity) and accesses the Goddess's Magic Net. *(World: World of Gods)*
 * **Beastmastery & Mechas:** Uses Telekinesis Seeds to bond with Imperial Beasts; high-tier practitioners pilot willpower-amplified Galaxy Mechas. *(World: Star Alliance)*
 * **Bloodline Primogenitors:** Power inherited from primordial progenitor gods (Sun, Silver Moon); locked until seized via the Trial of Origins. *(World: Primogenitor World)*

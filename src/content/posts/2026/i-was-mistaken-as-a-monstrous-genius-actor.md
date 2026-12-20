@@ -31,8 +31,7 @@ No romance up to chapter 93 because the MC is dense, misunderstanding trope.
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 14/05/2026 |
-| **End Date** | null |
+| **Start Date** | 2026-05-14 |
 | **Status** | Dropped (Chapter 93) |
 | **My Rating** | 2.9 / 5.0 Stars |
 
@@ -40,8 +39,8 @@ No romance up to chapter 93 because the MC is dense, misunderstanding trope.
 
 No, it's a waste of time.
 
-But if you enjoyed it, then try this out:
-> [Brother Dao Took the Entertainment Industry by Storm, Fans Beg Me Not to Kill Anymore](/brother-dao-took-the-entertainment-industry-by-storm-fans-beg-me-not-to-kill-anymore/)
+A very similar setup (dropped early at chapter 16):
+> [Brother Dao Took the Entertainment Industry by Storm, Fans Beg Me Not to Kill Anymore](/dropped-novels-first-impressions/#brother-dao-took-the-entertainment-industry-by-storm-fans-beg-me-not-to-kill-anymore)
 
 
 
@@ -59,10 +58,10 @@ But if you enjoyed it, then try this out:
 ## Frequently Asked Questions
 
 ### What is the MC's cheat exactly?
-When he gets a script, a void space opens in his head and he literally lives as that character â€” feels the pain, the emotions, everything. He's not acting. He's actually going through it. That's why everyone around him thinks he's a once-in-a-lifetime genius.
+When he gets a script, a void space opens in his head and he literally lives as that character — feels the pain, the emotions, everything. He's not acting. He's actually going through it. That's why everyone around him thinks he's a once-in-a-lifetime genius.
 
 ### Is there romance?
-Yes, but very late. The MC is dense, so don't expect anything early. There's a love interest, but the novel doesn't focus on it much. The author even got criticized for not developing the female lead enough.
+Yes, but very late. The MC is dense, so don't expect anything early. There's a love interest, but the novel doesn't focus on it much.
 
 ### Does the misunderstanding trope get old?
 Depends on you. Some people love it all the way through. For me, it got repetitive around chapter 55. If you're not into the "everyone thinks he's a monster genius but he has no idea" joke over and over, it will wear thin.

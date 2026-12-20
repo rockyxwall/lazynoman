@@ -28,8 +28,8 @@ It starts with heavy existential dread—the group chat is basically a death-wat
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 28/03/2026 |
-| **End Date** | 02/04/2026 |
+| **Start Date** | 2026-03-28 |
+| **End Date** | 2026-04-02 |
 | **Status** | Completed (1294 Chapters) |
 | **My Rating** | 3.5 / 5.0 Stars |
 
@@ -64,13 +64,9 @@ Similar novels:
   > *My Simulated Road to Immortality*
 
 
-## What Others Think
-
-The community generally agrees that the first 100 chapters are legendary. The debate usually centers on the ending—some feel it wrapped up too fast, while others are just happy it _has_ an ending. Wang Ping is often cited as a "top 5 simulator MC" because he actually learns from his mistakes. The main criticism remains the "summarization" of simulations in the latter half, which strips away the emotional weight of his resets.
-
 ## Frequently Asked Questions
 
-### Is it worth reading in 2026?
+### Is it worth reading?
 
 Yes. It’s a foundational "modern" simulator novel. If you like the sub-genre, this is a must-read.
 

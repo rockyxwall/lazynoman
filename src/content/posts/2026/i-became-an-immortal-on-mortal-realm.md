@@ -26,8 +26,8 @@ The MC gets reincarnated into a cultivation world with a cheat. He's overpowered
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 24/05/2026 |
-| **End Date** | 29/05/2026 |
+| **Start Date** | 2026-05-24 |
+| **End Date** | 2026-05-29 |
 | **Status** | Completed (485 Chapters) |
 | **My Rating** | 3.5 / 5.0 Stars |
 

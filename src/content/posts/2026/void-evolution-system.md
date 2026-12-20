@@ -26,8 +26,7 @@ Written by *Crocs_is_Dead*, the story is set on an awakened Earth where everyone
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 27/04/2024 |
-| **End Date** | null |
+| **Start Date** | 2024-04-27 |
 | **Status** | Dropped (Chapter 60) |
 | **My Rating** | 1.5 / 5.0 Stars |
 

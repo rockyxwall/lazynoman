@@ -29,8 +29,7 @@ Instead of fighting for every scrap of spirit stone, Lu Changsheng chooses a "sa
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 12/02/2026 |
-| **End Date** | null |
+| **Start Date** | 2026-02-12 |
 | **Status** | Paused (Chapter 1497) |
 | **My Rating** | 4.0 / 5.0 Stars |
 
@@ -62,13 +61,9 @@ Similar novels:
 
   > *Having children earns benefit, start competing for dominance in the world by marrying a wife*
 
-## What Others Think
-
-The community generally ranks this as one of the best in the "Family Building" sub-genre. Many compare it to _The Patriarch is Taking Concubines Again_, but note that _Son-In-Law_ has a slightly more "careful" protagonist.
-
 ## Frequently Asked Questions
 
-### Is "Starting As A Son In Law To Establish An Immortal Family" worth reading in 2026?
+### Is "Starting As A Son In Law To Establish An Immortal Family" worth reading?
 
 Yes. Despite the late-game pacing issues for my case, the first 1,200+ chapters are some of the most enjoyable "clan building" content available in the Xianxia genre. It’s perfect for binge-reading.
 
