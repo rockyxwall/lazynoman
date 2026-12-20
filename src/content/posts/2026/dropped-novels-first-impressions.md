@@ -64,7 +64,7 @@ It was very similar to [I Was Mistaken As A Monstrous Genius Actor](/i-was-mista
 
 ### Villain: Invincible Starts from Taking the Protagonist's Master As a Servant
 
-![Villain: Invincible Starts from Taking the Protagonist's Master As a Servant cover](/images/2026/villain-invincible-starts-from-taking-the-protagonists-master-as-a-servant.png)
+![Villain: Invincible Starts from Taking the Protagonist's Master As a Servant cover](/images/2026/villain-invincible-starts-from-taking-the-protagonists-master-as-a-servant.jpg)
 
 | Detail | Value |
 |---|---|

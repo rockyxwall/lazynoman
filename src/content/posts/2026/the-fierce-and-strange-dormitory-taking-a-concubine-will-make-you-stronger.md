@@ -2,6 +2,7 @@
 title: "The Fierce and Strange Dormitory, Taking a Concubine Will Make You Stronger"
 date: 2026-12-19
 url: /the-fierce-and-strange-dormitory-taking-a-concubine-will-make-you-stronger/
+image: /images/2026/the-fierce-and-strange-dormitory-taking-a-concubine-will-make-you-stronger.jpg
 description: "Review of The Fierce and Strange Dormitory, Taking a Concubine Will Make You Stronger web novel. A doomsday dormitory survival game with sleep-powered upgrades and a harem."
 categories:
   - Novel
@@ -11,7 +12,7 @@ tags:
   - Tower Defense
   - Harem
   - Overpowered MC
-draft: true
+draft: false
 ---
 
 Everyone gets thrown into a bloody dormitory survival game where the only safe spot is your own room. Xu Lang wakes up with the Nightmare Lord Sequence, which lets him earn upgrade points just by sleeping.

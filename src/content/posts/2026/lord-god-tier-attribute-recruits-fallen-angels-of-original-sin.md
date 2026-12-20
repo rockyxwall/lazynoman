@@ -12,7 +12,7 @@ tags:
   - Game
   - Harem
   - Cheat
-draft: true
+draft: false
 ---
 
 Su Ye transmigrates into a world where everyone becomes a lord and fights toward godhood. His talent guarantees gold-tier or higher upgrades, evolving his barracks into all-female fallen angel troops with max loyalty.

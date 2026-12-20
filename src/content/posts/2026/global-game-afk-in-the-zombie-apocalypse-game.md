@@ -12,7 +12,7 @@ tags:
   - Apocalypse
   - Game
   - Overpowered MC
-draft: true
+draft: false
 ---
 
 This started out looking like emotionless power-fantasy slop in the first couple of chapters, and I dropped it right away. Coming back to it later completely flipped my opinion.

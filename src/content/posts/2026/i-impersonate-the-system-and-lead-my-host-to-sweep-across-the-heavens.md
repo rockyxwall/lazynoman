@@ -2,7 +2,7 @@
 title: "I Impersonate the System and Lead My Host to Sweep Across the Heavens!"
 date: 2026-12-19
 url: /i-impersonate-the-system-and-lead-my-host-to-sweep-across-the-heavens/
-image: /images/2026/i-impersonate-the-system-and-lead-my-host-to-sweep-across-the-heavens.png
+image: /images/2026/i-impersonate-the-system-and-lead-my-host-to-sweep-across-the-heavens.jpg
 description: "Review of I Impersonate the System and Lead My Host to Sweep Across the Heavens! Chinese web novel. A transmigrator pretends to be a system for other hosts."
 categories:
   - Novel
@@ -12,7 +12,7 @@ tags:
   - Transmigration
   - Cultivation
   - Completed
-draft: true
+draft: false
 ---
 
 Xia Fan transmigrates without a system of his own, manages to succeed in immortal cultivation anyway, and then decides to impersonate a system to guide other transmigrators across different worlds.

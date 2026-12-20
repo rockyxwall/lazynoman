@@ -2,7 +2,7 @@
 title: "Online game: I have super god-level talent"
 date: 2026-12-19
 url: /online-game-i-have-super-god-level-talent/
-image: /images/2026/online-game-i-have-super-god-level-talent.png
+image: /images/2026/online-game-i-have-super-god-level-talent.jpg
 description: "Review of Online game: I have super god-level talent Chinese web novel. A regressed archer stacks permanent HP and true damage before Ragnarok launches."
 categories:
   - Novel
@@ -12,7 +12,7 @@ tags:
   - Regression
   - Cheat
   - Overpowered MC
-draft: true
+draft: false
 ---
 
 Lin Tianhao regresses ten years back before the Ragnarok game server launches, grabs a god-level talent awakening stone with his future memories, and unlocks an archer build that permanently stacks health and deals true damage off his max HP.
