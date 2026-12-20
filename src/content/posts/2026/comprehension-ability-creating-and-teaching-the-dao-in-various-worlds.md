@@ -30,8 +30,8 @@ The story splits its time between the "Main World" (a futuristic/interstellar se
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 03/02/2025 |
-| **End Date** | 16/03/2026 |
+| **Start Date** | 2025-02-03 |
+| **End Date** | 2026-03-16 |
 | **Status** | Completed (1480 Chapters) |
 | **My Rating** | 4.5 / 5.0 Stars |
 
@@ -71,13 +71,9 @@ Try it out if you enjoy:
 
 Skip it if you need logical consistency in world-building, a protagonist with emotional depth, or high-stakes battles where the MC might actually lose.
 
-## What Others Think
-
-The community is deeply divided. Some readers call it a "refreshing take on the system genre" because of the creative cultivation, while others dropped it early due to the "wooden" protagonist and frustrating human-race politics. The translation quality is generally praised, making it an easy read even if the content is hit-or-miss.
-
 ## Frequently Asked Questions
 
-### Is Comprehension Ability worth reading in 2027?
+### Is Comprehension Ability worth reading?
 
 Only if you've exhausted the top-tier "Founder" novels like *History's Number 1 Founder*. It's decent filler, but not a masterpiece.
 

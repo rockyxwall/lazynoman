@@ -30,12 +30,11 @@ As the story progresses, it moves from city-level defense to planetary, galactic
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 23/12/2024 |
-| **End Date** | null |
+| **Start Date** | 2024-12-23 |
 | **Status** | Paused (Chapter 1748) |
 | **My Rating** | 3.0 / 5.0 Stars |
 
-I pushed through 1800+ chapters of this novel, so my review is based on that experience. At first, the novelty of "what if a mage never ran out of juice" was fun—seeing him spam high-level spells to overwhelm peak cultivators.
+I pushed through 1,748 chapters of this novel, so my review is based on that experience. At first, the novelty of "what if a mage never ran out of juice" was fun—seeing him spam high-level spells to overwhelm peak cultivators.
 
 ### What It Does Right
 
@@ -59,7 +58,7 @@ At some point, you need "reality essence" to use abilities, so his clones should
 
 This novel uses the same formula as Chinese cultivation novels: whenever the MC becomes powerful, they introduce a bigger field where he is a nobody again. However, this story does it instantly—even before he hits the ceiling, they show you another ceiling. There is no rest period in between, so it gets a bit boring. You feel good that the MC surpassed the mobs, but then he doesn't face-slap the weak and just gets into a more powerful area where he is a nobody again.
 
-The MC does not need to comprehend anything; he gets everything instantly like a game, even when he is at the level of reality. After 1800 chapters, it’s all just AI-generated buzzwords, numbers, and names. Even after he becomes powerful, there is no weight to it. He is now being introduced to more upselling, which has become boring. I am dropping it. I don't think I will read it again since I found something else to read: [The Innkeeper](/the-innkeeper/).
+The MC does not need to comprehend anything; he gets everything instantly like a game, even when he is at the level of reality. After 1,700+ chapters, it’s all just AI-generated buzzwords, numbers, and names. Even after he becomes powerful, there is no weight to it. He is now being introduced to more upselling, which has become boring. I am pausing it for now. I don't think I will read it again since I found something else to read: [The Innkeeper](/the-innkeeper/).
 
 ### Pros & Cons
 
@@ -77,13 +76,9 @@ Similar novels:
   
   > *Online Game: Starting With An SSS-Level Plundering Talent*
 
-## What Others Think
-
-The novel has a massive following on WebNovel (54M views), proving there is a huge audience for this type of content. Fans love the scale and the sheer volume of chapters. Critics, however, point out that it becomes unreadable once the "AI-generated" feel of the power-scaling takes over.
-
 ## Frequently Asked Questions
 
-### Is Infinite Mana in the Apocalypse worth reading in 2026?
+### Is Infinite Mana in the Apocalypse worth reading?
 
 Only if you want a mindless "junk food" novel. With over 5,000 chapters, it’s a massive commitment for very little narrative payoff.
 

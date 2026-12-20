@@ -1157,15 +1157,8 @@ details.guide-collapsible .guide-collapsible-content {
 .article-body tbody tr:hover td {
   background: color-mix(in srgb, var(--surface-2) 60%, transparent);
 }
-.article-body :is(th, td):first-child {
-  width: 3.25rem;
+.article-body :is(th, td):is([align="right"], [style*="text-align:right"]) {
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.article-body :is(th, td):last-child {
-  width: 6.25rem;
-  color: var(--muted);
   white-space: nowrap;
 }
 .article-body tbody td a {

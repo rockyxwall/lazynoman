@@ -1,0 +1,771 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../lib/content";
+import { getLibraryItems, type LibraryStatus } from "../lib/library";
+
+interface Props {
+  status: Extract<LibraryStatus, "DROPPED" | "COMPLETED">;
+}
+
+const { status } = Astro.props;
+const isDropped = status === "DROPPED";
+const statusLabel = isDropped ? "Dropped" : "Completed";
+
+const posts = await getPublishedPosts();
+const reviews = posts.map((post) => ({
+  title: post.data.title,
+  url: post.data.url,
+  image: post.data.image,
+}));
+
+const items = getLibraryItems(reviews, status).sort((a, b) => {
+  const rankA = a.reviewUrl ? 2 : a.notes ? 1 : 0;
+  const rankB = b.reviewUrl ? 2 : b.notes ? 1 : 0;
+  if (rankB !== rankA) return rankB - rankA;
+  const rDiff = (b.rating ?? -1) - (a.rating ?? -1);
+  if (rDiff !== 0) return rDiff;
+  return b.progress - a.progress;
+});
+
+const typeCounts = new Map<string, number>();
+const genreCounts = new Map<string, number>();
+for (const item of items) {
+  typeCounts.set(item.type, (typeCounts.get(item.type) ?? 0) + 1);
+  for (const g of item.genres) {
+    genreCounts.set(g, (genreCounts.get(g) ?? 0) + 1);
+  }
+}
+
+const types = [...typeCounts.entries()].sort(([, a], [, b]) => b - a);
+const genres = [...genreCounts.entries()]
+  .filter(([, count]) => count >= 2)
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 24);
+
+const reviewedCount = items.filter((i) => i.reviewUrl).length;
+const notedCount = items.filter((i) => i.notes).length;
+
+const title = isDropped ? "Dropped Novels" : "Completed Novels";
+const description = isDropped
+  ? `Personal log of ${items.length} stories I dropped. Reviews and notes appear first; filter by genre, rating, or chapter count.`
+  : `Personal log of ${items.length} stories I completed. Reviews and notes appear first; filter by genre or rating.`;
+const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <section class="container lib-list-page">
+    <header class="lib-list-header">
+      <nav class="lib-crumb" aria-label="Breadcrumb">
+        <a href="/library/">Library</a>
+        <span aria-hidden="true">/</span>
+        <span>{statusLabel}</span>
+      </nav>
+      <h1>
+        {title} <span class="lib-count">({items.length})</span>
+      </h1>
+      <p class="lib-subtitle">
+        Personal reading log — not full reviews. Reviewed entries and notes
+        appear first.
+      </p>
+    </header>
+
+    <div class="lib-controls" role="region" aria-label="Filter library entries">
+      <div class="lib-toolbar">
+        <label class="lib-search">
+          <span class="sr-only">Search titles, descriptions, genres, or notes</span>
+          <input
+            type="search"
+            id="lib-search-input"
+            placeholder="Search title, description, genre, or note..."
+            autocomplete="off"
+          />
+        </label>
+
+        <label class="lib-sort-wrap">
+          <span class="sr-only">Sort entries</span>
+          <select id="lib-sort">
+            <option value="featured">Reviews → Notes → Rest</option>
+            <option value="rating-desc">Rating: High → Low</option>
+            <option value="rating-asc">Rating: Low → High</option>
+            <option value="progress-desc">Chapters: High → Low</option>
+            <option value="progress-asc">Chapters: Low → High</option>
+            <option value="date-desc">Newest Started</option>
+            <option value="title-asc">Title: A → Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="lib-chip-row" role="group" aria-label="Filter by review status">
+        <button type="button" class="chip is-active" data-scope="all" aria-pressed="true">
+          All ({items.length})
+        </button>
+        <button type="button" class="chip" data-scope="reviewed" aria-pressed="false">
+          Has Review ({reviewedCount})
+        </button>
+        <button type="button" class="chip" data-scope="noted" aria-pressed="false">
+          Has Notes ({notedCount})
+        </button>
+        <button type="button" class="chip" data-scope="unreviewed" aria-pressed="false">
+          No Review ({items.length - reviewedCount})
+        </button>
+      </div>
+
+      {types.length > 1 && (
+        <div class="lib-chip-row" role="group" aria-label="Filter by media type">
+          <button type="button" class="chip is-active" data-type="all" aria-pressed="true">
+            All Types
+          </button>
+          {types.map(([type, count]) => (
+            <button type="button" class="chip" data-type={type} aria-pressed="false">
+              {type} ({count})
+            </button>
+          ))}
+        </div>
+      )}
+
+      {genres.length > 0 && (
+        <div class="lib-chip-row" role="group" aria-label="Filter by genre">
+          <button type="button" class="chip is-active" data-genre="all" aria-pressed="true">
+            All Genres
+          </button>
+          {genres.map(([genre, count]) => (
+            <button type="button" class="chip" data-genre={genre} aria-pressed="false">
+              {genre} <span class="lib-chip-n">{count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="lib-summary-bar">
+      <span id="lib-match-count">{items.length} entries</span>
+      <button type="button" id="lib-reset" class="lib-reset" hidden>
+        Reset filters
+      </button>
+    </div>
+
+    <p id="lib-empty" class="lib-empty" hidden>
+      No entries match your current filters.
+    </p>
+
+    <div id="lib-rows" class="lib-grid" role="list">
+      {items.map((item) => {
+        const pct = item.progressTotal
+          ? Math.min(100, Math.round((item.progress / item.progressTotal) * 100))
+          : isDropped
+            ? Math.min(100, Math.max(4, Math.round((item.progress / 500) * 100)))
+            : 100;
+        const progressLabel = item.progressTotal
+          ? `Progress: ${item.progress}/${item.progressTotal}`
+          : `Ch. ${item.progress}`;
+
+        return (
+          <article
+            id={item.id}
+            class="lib-card"
+            role="listitem"
+            data-type={item.type}
+            data-genres={JSON.stringify(item.genres)}
+            data-reviewed={item.reviewUrl ? "1" : "0"}
+            data-noted={item.notes ? "1" : "0"}
+            data-rating={item.rating ?? -1}
+            data-progress={item.progress}
+            data-date={item.startDate ?? ""}
+            data-title={item.title.toLowerCase()}
+            data-search={`${item.title} ${item.description} ${item.genres.join(" ")} ${item.notes}`.toLowerCase()}
+          >
+            <div class="lib-card-inner">
+              <div class="lib-card-cover">
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={`${item.title} cover`}
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.remove(); this.parentElement.classList.add('is-empty');"
+                  />
+                ) : (
+                  <span class="lib-cover-fallback">No cover</span>
+                )}
+                {item.rating !== null && (
+                  <span class="lib-rating-badge" title="My rating" aria-label={`My rating ${item.rating.toFixed(1)} out of 5`}>
+                    {item.rating.toFixed(1)} <span aria-hidden="true">★</span>
+                  </span>
+                )}
+              </div>
+
+              <div class="lib-card-body">
+                {item.reviewUrl ? (
+                  <a class="lib-card-title" href={item.reviewUrl}>
+                    {item.title}
+                  </a>
+                ) : (
+                  <span class="lib-card-title lib-card-title--plain">
+                    {item.title}
+                  </span>
+                )}
+
+                {item.description && (
+                  <p class="lib-card-desc">{item.description}</p>
+                )}
+
+                <div class="lib-card-meta">
+                  {item.startDate && <span>I started: {item.startDate}</span>}
+                  <span>{isDropped ? `I stopped at ${progressLabel}` : `I finished ${progressLabel}`}</span>
+                </div>
+
+                <div class="lib-progress" aria-hidden="true">
+                  <span class:list={["lib-progress-fill", isDropped ? "is-dropped" : "is-completed"]} style={`width:${pct}%`}></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lib-card-footer">
+              {item.reviewUrl ? (
+                <a class="lib-foot-action is-review" href={item.reviewUrl}>
+                  Read Review
+                </a>
+              ) : (
+                <span class="lib-foot-action is-muted">No Review</span>
+              )}
+              <span class="lib-foot-divider" aria-hidden="true"></span>
+              {item.notes ? (
+                <button type="button" class="lib-foot-action lib-note-toggle" data-note-toggle aria-expanded="false">
+                  My note
+                </button>
+              ) : (
+                <span class="lib-foot-action is-muted">
+                  {item.genres.length > 0 ? item.genres.slice(0, 2).join(" · ") : "No note"}
+                </span>
+              )}
+            </div>
+
+            {item.notes && (
+              <div class="lib-note-panel" data-note-panel hidden>
+                <p>{item.notes}</p>
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="lib-more-wrap">
+      <button type="button" id="lib-more" class="lib-more-btn" hidden>
+        Show more
+      </button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const PAGE_SIZE = 30;
+  const rowsContainer = document.getElementById("lib-rows");
+  const emptyEl = document.getElementById("lib-empty");
+  const matchCountEl = document.getElementById("lib-match-count");
+  const moreBtn = document.getElementById("lib-more") as HTMLButtonElement | null;
+  const resetBtn = document.getElementById("lib-reset") as HTMLButtonElement | null;
+  const searchInput = document.getElementById("lib-search-input") as HTMLInputElement | null;
+  const sortSelect = document.getElementById("lib-sort") as HTMLSelectElement | null;
+  const scopeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-scope]"));
+  const typeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-type]"));
+  const genreBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-genre]"));
+
+  let activeScope = "all";
+  let activeType = "all";
+  let activeGenre = "all";
+  let visibleLimit = PAGE_SIZE;
+
+  function setGroupActive(btns: HTMLButtonElement[], target: HTMLButtonElement) {
+    for (const b of btns) {
+      const on = b === target;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+  }
+
+  function featureRank(el: HTMLElement): number {
+    if (el.dataset.reviewed === "1") return 2;
+    if (el.dataset.noted === "1") return 1;
+    return 0;
+  }
+
+  function render(revealId?: string) {
+    if (!rowsContainer || !emptyEl || !matchCountEl || !moreBtn || !resetBtn) return;
+    const query = (searchInput?.value ?? "").trim().toLowerCase();
+    const cards = Array.from(rowsContainer.querySelectorAll<HTMLElement>(".lib-card"));
+    const mode = sortSelect?.value ?? "featured";
+
+    cards.sort((a, b) => {
+      if (mode === "featured") {
+        const rankDiff = featureRank(b) - featureRank(a);
+        if (rankDiff !== 0) return rankDiff;
+        return Number(b.dataset.rating) - Number(a.dataset.rating) || Number(b.dataset.progress) - Number(a.dataset.progress);
+      }
+      if (mode === "rating-asc") return Number(a.dataset.rating) - Number(b.dataset.rating);
+      if (mode === "progress-desc") return Number(b.dataset.progress) - Number(a.dataset.progress);
+      if (mode === "progress-asc") return Number(a.dataset.progress) - Number(b.dataset.progress);
+      if (mode === "date-desc") return (b.dataset.date ?? "").localeCompare(a.dataset.date ?? "");
+      if (mode === "title-asc") return (a.dataset.title ?? "").localeCompare(b.dataset.title ?? "");
+      return Number(b.dataset.rating) - Number(a.dataset.rating) || Number(b.dataset.progress) - Number(a.dataset.progress);
+    });
+
+    const matched: HTMLElement[] = [];
+    for (const card of cards) {
+      rowsContainer.appendChild(card);
+      const isReviewed = card.dataset.reviewed === "1";
+      const isNoted = card.dataset.noted === "1";
+      const type = card.dataset.type ?? "";
+      const genres: string[] = JSON.parse(card.dataset.genres ?? "[]");
+      const hay = card.dataset.search ?? "";
+
+      const okScope =
+        activeScope === "all" ||
+        (activeScope === "reviewed" && isReviewed) ||
+        (activeScope === "noted" && isNoted) ||
+        (activeScope === "unreviewed" && !isReviewed);
+      const okType = activeType === "all" || type === activeType;
+      const okGenre = activeGenre === "all" || genres.includes(activeGenre);
+      const okQuery = !query || hay.includes(query);
+
+      if (okScope && okType && okGenre && okQuery) {
+        matched.push(card);
+      } else {
+        card.hidden = true;
+      }
+    }
+
+    if (revealId) {
+      const idx = matched.findIndex((c) => c.id === revealId);
+      if (idx >= visibleLimit) visibleLimit = idx + 1;
+    }
+
+    matched.forEach((card, i) => {
+      card.hidden = i >= visibleLimit;
+    });
+
+    const remaining = Math.max(0, matched.length - visibleLimit);
+    moreBtn.hidden = remaining === 0;
+    moreBtn.textContent = `Show more (${remaining} remaining)`;
+
+    matchCountEl.textContent = `${matched.length} ${matched.length === 1 ? "entry" : "entries"}`;
+    emptyEl.hidden = matched.length > 0;
+    resetBtn.hidden =
+      !query && activeScope === "all" && activeType === "all" && activeGenre === "all";
+  }
+
+  for (const btn of scopeBtns) {
+    btn.addEventListener("click", () => {
+      activeScope = btn.dataset.scope ?? "all";
+      visibleLimit = PAGE_SIZE;
+      setGroupActive(scopeBtns, btn);
+      render();
+    });
+  }
+
+  for (const btn of typeBtns) {
+    btn.addEventListener("click", () => {
+      activeType = btn.dataset.type ?? "all";
+      visibleLimit = PAGE_SIZE;
+      setGroupActive(typeBtns, btn);
+      render();
+    });
+  }
+
+  for (const btn of genreBtns) {
+    btn.addEventListener("click", () => {
+      activeGenre = btn.dataset.genre ?? "all";
+      visibleLimit = PAGE_SIZE;
+      setGroupActive(genreBtns, btn);
+      render();
+    });
+  }
+
+  searchInput?.addEventListener("input", () => {
+    visibleLimit = PAGE_SIZE;
+    render();
+  });
+
+  sortSelect?.addEventListener("change", () => {
+    render();
+  });
+
+  moreBtn?.addEventListener("click", () => {
+    visibleLimit += PAGE_SIZE;
+    render();
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    activeScope = "all";
+    activeType = "all";
+    activeGenre = "all";
+    visibleLimit = PAGE_SIZE;
+    if (searchInput) searchInput.value = "";
+    if (scopeBtns[0]) setGroupActive(scopeBtns, scopeBtns[0]);
+    if (typeBtns[0]) setGroupActive(typeBtns, typeBtns[0]);
+    if (genreBtns[0]) setGroupActive(genreBtns, genreBtns[0]);
+    render();
+  });
+
+  function handleHash() {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (!hash) {
+      render();
+      return;
+    }
+    render(hash);
+    const target = document.getElementById(hash);
+    if (target) {
+      target.classList.add("is-highlighted");
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  handleHash();
+  window.addEventListener("hashchange", handleHash);
+
+  document.querySelectorAll<HTMLButtonElement>("[data-note-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".lib-card");
+      const panel = card?.querySelector<HTMLElement>("[data-note-panel]");
+      if (!panel) return;
+      const open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Hide note" : "My note";
+    });
+  });
+</script>
+
+<style>
+  .lib-list-page {
+    padding-block: 2.5rem 4.5rem;
+  }
+  .lib-crumb {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 0.65rem;
+  }
+  .lib-crumb a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .lib-crumb a:hover {
+    text-decoration: underline;
+  }
+  .lib-list-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.85rem, 3vw, 2.4rem);
+    line-height: 1.2;
+  }
+  .lib-count {
+    color: var(--muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .lib-subtitle {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    max-width: 48rem;
+    line-height: 1.55;
+  }
+  .lib-controls {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    margin-bottom: 1.2rem;
+  }
+  .lib-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .lib-search {
+    flex: 1 1 16rem;
+  }
+  .lib-search input,
+  .lib-sort-wrap select {
+    width: 100%;
+    padding: 0.58rem 0.78rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+  .lib-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .lib-controls .chip {
+    cursor: pointer;
+    font-size: 0.82rem;
+  }
+  .lib-controls .chip.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .lib-chip-n {
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+  }
+  .lib-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .lib-reset {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  /* Photo 1: 1 col mobile, 2 col desktop compact card grid */
+  .lib-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 780px) {
+    .lib-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+  }
+  .lib-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+    scroll-margin-top: 5rem;
+    transition: border-color 140ms ease;
+  }
+  .lib-card:hover {
+    border-color: var(--border-strong);
+  }
+  .lib-card.is-highlighted {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .lib-card-inner {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.9rem;
+    padding: 0.9rem;
+    flex: 1;
+    align-items: start;
+  }
+  .lib-card-cover {
+    position: relative;
+    width: 6.5rem;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lib-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .lib-cover-fallback {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 0.25rem;
+  }
+  .lib-rating-badge {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    padding: 0.12rem 0.38rem;
+    border-radius: 4px;
+    background: rgba(12, 13, 16, 0.88);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .lib-rating-badge span {
+    color: #fbbf24;
+  }
+  .lib-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+  .lib-card-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.32;
+    color: var(--accent);
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .lib-card-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .lib-card-title--plain {
+    color: var(--text);
+  }
+  .lib-card-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .lib-card-meta {
+    margin-top: auto;
+    display: grid;
+    gap: 0.12rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .lib-progress {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .lib-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+  }
+  .lib-progress-fill.is-dropped {
+    background: var(--accent);
+  }
+  .lib-progress-fill.is-completed {
+    background: #3b82f6;
+  }
+  .lib-card-footer {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .lib-foot-action,
+  .lib-foot-status {
+    padding: 0.58rem 0.75rem;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .lib-foot-action.is-review {
+    color: var(--accent);
+  }
+  .lib-foot-action.is-review:hover {
+    background: var(--accent-soft);
+  }
+  .lib-foot-action.is-muted {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .lib-foot-divider {
+    height: 1.4rem;
+    background: var(--border);
+  }
+  .lib-foot-status {
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .lib-foot-more {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.08rem 0.38rem;
+    border-radius: 999px;
+    background: var(--surface-elv);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  .lib-note-toggle {
+    background: none;
+    border: none;
+    font: inherit;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    width: 100%;
+  }
+  .lib-note-toggle:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .lib-note-panel {
+    border-top: 1px solid var(--border-subtle);
+    padding: 0.7rem 0.9rem;
+    background: color-mix(in srgb, var(--surface-2) 35%, transparent);
+  }
+  .lib-note-panel p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .lib-more-wrap {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+  }
+  .lib-more-btn {
+    padding: 0.7rem 1.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lib-more-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .lib-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem 0;
+  }
+</style>

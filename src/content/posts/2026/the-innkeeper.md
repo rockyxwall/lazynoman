@@ -29,12 +29,11 @@ The tone is a mix of high-stakes tension and absurd comedy. While Lex is interna
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 24/04/2026 |
-| **End Date** | null |
+| **Start Date** | 2026-04-24 |
 | **Status** | Paused (Chapter 1272) |
 | **My Rating** | 4.9 / 5.0 Stars |
 
-I've spent a significant amount of time with Lex and his Inn, and as of Chapter 1005, my opinion has shifted significantly from where I started. This novel is a journey that requires patience but pays off with interest.
+I've spent a significant amount of time with Lex and his Inn, and as of Chapter 1272, my opinion has shifted significantly from where I started. This novel is a journey that requires patience but pays off with interest.
 
 ### The Early Struggle: Puppet or Protagonist?
 
@@ -58,15 +57,11 @@ If you enjoy the misunderstanding trope, kingdom-building, and zero forced roman
 Similar novels:
   > *Turns Out I'm a Peerless Martial God*
 
-## What Others Think
-
-The community is generally split on the system’s personality. Some find the snarky remarks (like telling Lex to wash his face) hilarious, while others find it demeaning. However, most agree that the **"Butter Knife God"** arc is a peak moment in web novel comedy. The general consensus is that if you can make it past the initial "puppet phase," the novel transforms into something much more complex and rewarding.
-
 ## Frequently Asked Questions
 
-### Is The Innkeeper worth reading in 2026?
+### Is The Innkeeper worth reading?
 
-Yes, especially if you want a completed or near-completed experience. The world has expanded so much by Chapter 1000 that the scale is truly epic. It remains one of the best examples of the "Innkeeper/Management" subgenre.
+Yes, especially if you want a long-running, ongoing experience. The world has expanded so much by Chapter 1000 that the scale is truly epic. It remains one of the best examples of the "Innkeeper/Management" subgenre.
 
 ### Does the MC ever get strong, or is it all a lie?
 
@@ -78,7 +73,7 @@ No. Lex remains single and focused on the Inn throughout the first 1000+ chapter
 
 ### How do I deal with the 'copy-paste' chapters?
 
-There are at least two instances before Chapter 431 where content was accidentally repeated. Most aggregators and official sites have fixed these, but if you encounter them, just skip to the next chapter; you won't miss any unique plot points.
+There are at least three instances so far where content was accidentally repeated. Most aggregators and official sites have fixed these, but if you encounter them, just skip to the next chapter; you won't miss any unique plot points.
 
 ### How long is The Innkeeper? Is it finished?
 

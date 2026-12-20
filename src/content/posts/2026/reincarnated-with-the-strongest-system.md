@@ -28,8 +28,7 @@ William Von Ainsworth starts out living a quiet life in the rural fiefdom of Lon
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 01/08/2023 |
-| **End Date** | null |
+| **Start Date** | 2023-08-01 |
 | **Status** | Dropped (Chapter 144) |
 | **My Rating** | 3.9(2.5 updated) / 5.0 Stars |
 

@@ -28,8 +28,8 @@ The tone is overwhelmingly positive for the MC. There is very little "suffering"
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 31/12/2024 |
-| **End Date** | 28/01/2026 |
+| **Start Date** | 2024-12-31 |
+| **End Date** | 2026-01-28 |
 | **Status** | Completed (1523 Chapters) |
 | **My Rating** | 4.0(2.9-updated) / 5.0 Stars |
 
@@ -41,7 +41,7 @@ The "Simulator Loop" is incredibly addictive. The author manages to make each si
 
 ### Where It Struggles
 
-The middle section (chapters 800-1200) drags significantly. The simulations start to feel like copies of each other, and the stakes vanish as Su Xing becomes too powerful for the world to challenge. The translation is also a major hurdle—numbers, units, and scales are consistently wrong, which can be jarring if you're trying to track the power progression. Finally, the ending is rushed and the explanation for his powers feels like an afterthought that doesn't quite make sense. (I took off -1.5 for the ending; if I had to rate it now, it would be 2.5–2.9 at most.)
+The middle section (chapters 800-1200) drags significantly. The simulations start to feel like copies of each other, and the stakes vanish as Su Xing becomes too powerful for the world to challenge. The translation is also a major hurdle—numbers, units, and scales are consistently wrong, which can be jarring if you're trying to track the power progression. Finally, the ending is rushed and the explanation for his powers feels like an afterthought that doesn't quite make sense. (I knocked it down to 2.9 after the ending; honestly it feels like 2.5–2.9 at most.)
 
 ### Pros & Cons
 
@@ -63,13 +63,9 @@ Similar novels:
 
   > *My Simulated Road to Immortality*
 
-## What Others Think
-
-The consensus is clear: the first half is the hook, the middle is a slog, and the ending is a "whatever." Most readers put it in their Top 10 for the early chapters alone, but warn others to be ready to skim once the 1,000-chapter mark hits. The number errors in the translation are the #1 complaint across all platforms, yet most fans still recommend it because the core loop is just that fun.
-
 ## Frequently Asked Questions
 
-### Is Others Level Up worth reading in 2026?
+### Is Others Level Up worth reading?
 Yes, if you like the genre. It's one of the more complete and "finished" simulator novels out there, which is a rare find in the sea of dropped web novels.
 
 ### How long is the novel? Is it finished?

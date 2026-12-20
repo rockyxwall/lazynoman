@@ -27,8 +27,7 @@ The story is set in a sci-fi martial arts world with gravity rooms and fierce co
 
 | My Reading Status | Details |
 |---|---|
-| **Start Date** | 02/04/2024 |
-| **End Date** | null |
+| **Start Date** | 2024-04-02 |
 | **Status** | Dropped (Chapter 49) |
 | **My Rating** | 2.9 / 5.0 Stars |
 
