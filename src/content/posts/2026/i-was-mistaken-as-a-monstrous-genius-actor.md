@@ -40,7 +40,7 @@ No romance up to chapter 93 because the MC is dense, misunderstanding trope.
 No, it's a waste of time.
 
 A very similar setup (dropped early at chapter 16):
-> [Brother Dao Took the Entertainment Industry by Storm, Fans Beg Me Not to Kill Anymore](/dropped-novels-first-impressions/#brother-dao-took-the-entertainment-industry-by-storm-fans-beg-me-not-to-kill-anymore)
+> [Brother Dao Took the Entertainment Industry by Storm, Fans Beg Me Not to Kill Anymore](/library/dropped/#brother-dao-took-the-entertainment-industry-by-storm-fans-beg-me-not-to-kill-anymore)
 
 
 

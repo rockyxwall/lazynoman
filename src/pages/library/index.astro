@@ -1,0 +1,413 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../../lib/content";
+import { getLibraryStats } from "../../lib/library";
+
+const posts = await getPublishedPosts();
+const reviews = posts.map((post) => ({
+  title: post.data.title,
+  url: post.data.url,
+  image: post.data.image,
+}));
+const stats = getLibraryStats(reviews);
+
+const statusSegments = [
+  { key: "DROPPED", label: "Dropped", count: stats.counts.DROPPED, color: "var(--accent)", href: "/library/dropped/" },
+  { key: "PAUSED", label: "Paused", count: stats.counts.PAUSED, color: "#64748b", href: null },
+  { key: "COMPLETED", label: "Completed", count: stats.counts.COMPLETED, color: "#22c55e", href: "/library/completed/" },
+  { key: "PLANNING", label: "Planning", count: stats.counts.PLANNING, color: "#3b82f6", href: null },
+  { key: "CURRENT", label: "Current", count: stats.counts.CURRENT, color: "#eab308", href: null },
+];
+
+const dropMax = Math.max(1, ...stats.dropHistogram.map((b) => b.count));
+const ratingMax = Math.max(1, ...stats.ratingDistribution.map((b) => b.count));
+const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
+---
+
+<BaseLayout
+  title="Library"
+  description={`Browse every story I dropped (${stats.counts.DROPPED}) or completed (${stats.counts.COMPLETED}). Reviewed entries link straight to their full post.`}
+  canonical="/library/"
+>
+  <section class="container lib-hub">
+    <header class="lib-hub-header">
+      <h1>Library</h1>
+      <p class="lib-hub-lead">
+        Browse every story I have dropped or completed. Reviewed entries link
+        straight to their full post; unreviewed ones stay searchable here.
+      </p>
+    </header>
+
+    <div class="lib-shelf-links">
+      <a class="lib-shelf-card" href="/library/dropped/">
+        <div class="lib-shelf-copy">
+          <span class="lib-shelf-eyebrow">Shelf</span>
+          <h2>Dropped</h2>
+          <p>Browse stories I stopped reading — reviews and notes pinned first.</p>
+          <span class="lib-shelf-cta">Open Dropped list →</span>
+        </div>
+        <span class="lib-shelf-count">{stats.counts.DROPPED}</span>
+      </a>
+
+      <a class="lib-shelf-card" href="/library/completed/">
+        <div class="lib-shelf-copy">
+          <span class="lib-shelf-eyebrow">Shelf</span>
+          <h2>Completed</h2>
+          <p>Every story I finished from start to end.</p>
+          <span class="lib-shelf-cta">Open Completed list →</span>
+        </div>
+        <span class="lib-shelf-count">{stats.counts.COMPLETED}</span>
+      </a>
+    </div>
+
+    <div class="lib-later-row" aria-label="Other tracked statuses">
+      <span class="lib-later-chip">Paused ({stats.counts.PAUSED})</span>
+      <span class="lib-later-chip">Planning ({stats.counts.PLANNING})</span>
+      <span class="lib-later-chip">Current ({stats.counts.CURRENT})</span>
+    </div>
+
+    <section class="lib-stats-section" aria-labelledby="lib-stats-heading">
+      <div class="lib-stats-head">
+        <h2 id="lib-stats-heading">Reading Stats</h2>
+        <p>
+          {stats.total} tracked · {stats.totalChapters.toLocaleString("en-US")} chapters read ·{" "}
+          {stats.dropRate}% dropped ({stats.decidedDropRate}% of decided reads)
+        </p>
+      </div>
+
+      <div class="lib-charts-grid">
+        <figure class="lib-chart-card lib-chart-card--wide">
+          <figcaption>
+            <h3>Status Breakdown</h3>
+            <span>{stats.total} total tracked</span>
+          </figcaption>
+          <svg viewBox="0 0 600 32" width="100%" height="32" role="img" aria-label="Stacked horizontal bar showing reading status breakdown">
+            <title>Reading status breakdown</title>
+            {(() => {
+              let x = 0;
+              return statusSegments.map((seg) => {
+                const w = stats.total > 0 ? (seg.count / stats.total) * 600 : 0;
+                const rectX = x;
+                x += w;
+                return (
+                  <rect x={rectX} y="0" width={w} height="32" fill={seg.color}>
+                    <title>{seg.label}: {seg.count}</title>
+                  </rect>
+                );
+              });
+            })()}
+          </svg>
+          <ul class="lib-legend">
+            {statusSegments.map((seg) => (
+              <li>
+                <span class="lib-swatch" style={`background:${seg.color}`} aria-hidden="true"></span>
+                {seg.href ? (
+                  <a href={seg.href}>{seg.label} ({seg.count})</a>
+                ) : (
+                  <span>{seg.label} ({seg.count})</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </figure>
+
+        <figure class="lib-chart-card">
+          <figcaption>
+            <h3>Where I Drop</h3>
+            <span>{stats.droppedBefore50Pct}% dropped before ch. 50</span>
+          </figcaption>
+          <svg viewBox="0 0 360 180" width="100%" height="180" role="img" aria-label="Histogram of chapter counts where novels were dropped">
+            <title>Chapter counts at drop</title>
+            {stats.dropHistogram.map((b, i) => {
+              const barW = 42;
+              const gap = 16;
+              const x = 14 + i * (barW + gap);
+              const h = Math.max(4, Math.round((b.count / dropMax) * 126));
+              const y = 146 - h;
+              return (
+                <g>
+                  <rect x={x} y={y} width={barW} height={h} rx="4" fill="var(--accent)" opacity={i < 3 ? "1" : "0.55"} />
+                  <text x={x + barW / 2} y={y - 6} text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">{b.count}</text>
+                  <text x={x + barW / 2} y="168" text-anchor="middle" fill="var(--muted)" font-size="10">{b.label}</text>
+                </g>
+              );
+            })}
+          </svg>
+        </figure>
+
+        <figure class="lib-chart-card">
+          <figcaption>
+            <h3>Ratings Distribution</h3>
+            <span>{stats.ratedCount} rated entries</span>
+          </figcaption>
+          <svg viewBox="0 0 360 180" width="100%" height="180" role="img" aria-label="Bar chart of ratings distribution">
+            <title>Ratings distribution</title>
+            {stats.ratingDistribution.map((b, i) => {
+              const barW = 50;
+              const gap = 18;
+              const x = 18 + i * (barW + gap);
+              const h = Math.max(4, Math.round((b.count / ratingMax) * 126));
+              const y = 146 - h;
+              return (
+                <g>
+                  <rect x={x} y={y} width={barW} height={h} rx="4" fill="var(--surface-elv)" stroke="var(--border-strong)" />
+                  <text x={x + barW / 2} y={y - 6} text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">{b.count}</text>
+                  <text x={x + barW / 2} y="168" text-anchor="middle" fill="var(--muted)" font-size="11">{b.label}</text>
+                </g>
+              );
+            })}
+          </svg>
+        </figure>
+
+        <figure class="lib-chart-card">
+          <figcaption>
+            <h3>Started by Year</h3>
+            <span>Entries with start date</span>
+          </figcaption>
+          <svg viewBox="0 0 360 180" width="100%" height="180" role="img" aria-label="Bar chart of entries started by year">
+            <title>Entries started by year</title>
+            {stats.byYear.map((b, i) => {
+              const count = stats.byYear.length || 1;
+              const step = 320 / count;
+              const barW = Math.min(56, step - 14);
+              const x = 20 + i * step + (step - barW) / 2;
+              const h = Math.max(4, Math.round((b.count / yearMax) * 126));
+              const y = 146 - h;
+              return (
+                <g>
+                  <rect x={x} y={y} width={barW} height={h} rx="4" fill="var(--accent)" opacity="0.8" />
+                  <text x={x + barW / 2} y={y - 6} text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">{b.count}</text>
+                  <text x={x + barW / 2} y="168" text-anchor="middle" fill="var(--muted)" font-size="11">{b.label}</text>
+                </g>
+              );
+            })}
+          </svg>
+        </figure>
+
+        <figure class="lib-chart-card">
+          <figcaption>
+            <h3>By Type</h3>
+            <span>Auto-splits for manga later</span>
+          </figcaption>
+          <ul class="lib-type-list">
+            {stats.byType.map((t) => (
+              <li>
+                <span class="lib-type-label">{t.label}</span>
+                <span class="lib-type-count">{t.count} ({t.pct}%)</span>
+              </li>
+            ))}
+          </ul>
+        </figure>
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .lib-hub {
+    padding-block: 3rem 5rem;
+  }
+  .lib-hub-header {
+    margin-bottom: 2rem;
+  }
+  .lib-hub-header h1 {
+    margin: 0 0 0.65rem;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    line-height: 1.12;
+  }
+  .lib-hub-lead {
+    margin: 0;
+    color: var(--muted);
+    max-width: 44rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .lib-shelf-links {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (min-width: 720px) {
+    .lib-shelf-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .lib-shelf-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+  }
+  .lib-shelf-card:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+    transform: translateY(-2px);
+  }
+  .lib-shelf-copy {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .lib-shelf-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .lib-shelf-card h2 {
+    margin: 0;
+    font-size: 1.65rem;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+  .lib-shelf-card p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .lib-shelf-cta {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .lib-shelf-count {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    line-height: 1;
+  }
+  .lib-later-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3.5rem;
+  }
+  .lib-later-chip {
+    font-size: 0.84rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+  }
+  .lib-stats-section {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .lib-stats-head {
+    margin-bottom: 1.5rem;
+  }
+  .lib-stats-head h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+  }
+  .lib-stats-head p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .lib-charts-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 760px) {
+    .lib-charts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lib-chart-card--wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .lib-chart-card {
+    margin: 0;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    display: grid;
+    gap: 0.9rem;
+  }
+  .lib-chart-card figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .lib-chart-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .lib-chart-card figcaption span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .lib-chart-card svg {
+    display: block;
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+  }
+  .lib-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .lib-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .lib-legend a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .lib-legend a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .lib-swatch {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .lib-type-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .lib-type-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  .lib-type-label {
+    font-weight: 700;
+  }
+  .lib-type-count {
+    color: var(--muted);
+  }
+</style>
