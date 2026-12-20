@@ -14,6 +14,8 @@ export interface RawBackupItem {
   userStatus?: string;
   progress?: number;
   currentProgress?: number;
+  progressTotal?: number;
+  totalItems?: number;
   rating?: number;
   startDate?: number;
   endDate?: number;
@@ -30,6 +32,7 @@ export interface LibraryItem {
   format: string;
   status: LibraryStatus;
   progress: number;
+  progressTotal: number | null;
   rating: number | null;
   startDate: string | null;
   endDate: string | null;
@@ -158,6 +161,17 @@ export function toLibraryItems(
           ? Math.max(0, Math.round(raw.currentProgress))
           : 0;
 
+    const progressTotal =
+      typeof raw.progressTotal === "number" &&
+      Number.isFinite(raw.progressTotal) &&
+      raw.progressTotal > 0
+        ? Math.round(raw.progressTotal)
+        : typeof raw.totalItems === "number" &&
+            Number.isFinite(raw.totalItems) &&
+            raw.totalItems > 0
+          ? Math.round(raw.totalItems)
+          : null;
+
     const rating =
       typeof raw.rating === "number" &&
       Number.isFinite(raw.rating) &&
@@ -177,6 +191,7 @@ export function toLibraryItems(
       format: (raw.format ?? "WEB_NOVEL").toUpperCase(),
       status,
       progress,
+      progressTotal,
       rating,
       startDate: formatIsoDate(raw.startDate),
       endDate: formatIsoDate(raw.endDate),
