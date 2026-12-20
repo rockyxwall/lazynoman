@@ -32,6 +32,8 @@ Novels that seemed fine for the right audience, just not what I want to read.
 
 ### Another World: My life is on the rise!
 
+![Another World: My life is on the rise! cover](/images/2026/another-world-my-life-is-on-the-rise.jpg)
+
 | Detail | Value |
 |---|---|
 | **Start Date** | 2026-12-15 |

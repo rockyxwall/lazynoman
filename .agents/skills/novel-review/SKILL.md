@@ -88,3 +88,11 @@ Add under `## Not For Me, Maybe For You` or `## Hard Drops` in `src/content/post
 - **Consistent facts:** Status (`Paused` vs `Dropped`), chapter count, completion state, and rating math must match between table, prose, and FAQs.
 - **No fake padding:** Never invent plot facts or fluff to hit a word count.
 - **Keep `draft: true`** until ready to publish.
+
+## 6. Cover Image Prompt (16:9 Expansion)
+
+When expanding a portrait novel cover to 16:9 (via `image-generator` or Leonardo AI, model `auto`, style `dynamic`, cover as reference):
+
+```text
+expand the image to seamlessly without any compromise, only expand the background, don't add extra characters, don't copy past the same thing side by side, remove any watermarks, keep titles and text if present, keep character face intact if present
+```
