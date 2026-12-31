@@ -12,12 +12,13 @@ const reviews = posts.map((post) => ({
 const stats = getLibraryStats(reviews);
 
 const statusSegments = [
-  { key: "DROPPED", label: "Dropped", count: stats.counts.DROPPED, color: "var(--accent)", href: "/library/dropped/" },
-  { key: "PAUSED", label: "Paused", count: stats.counts.PAUSED, color: "#64748b", href: null },
-  { key: "COMPLETED", label: "Completed", count: stats.counts.COMPLETED, color: "#22c55e", href: "/library/completed/" },
-  { key: "PLANNING", label: "Planning", count: stats.counts.PLANNING, color: "#3b82f6", href: null },
-  { key: "CURRENT", label: "Current", count: stats.counts.CURRENT, color: "#eab308", href: null },
+  { key: "DROPPED", label: "Dropped", count: stats.counts.DROPPED, fill: "var(--accent)", swatch: "var(--accent)", href: "/library/dropped/" },
+  { key: "PAUSED", label: "Paused", count: stats.counts.PAUSED, fill: "url(#lib-hatch)", swatch: "repeating-linear-gradient(-45deg, var(--surface-2) 0 2px, var(--muted) 2px 3.5px)", href: null },
+  { key: "COMPLETED", label: "Completed", count: stats.counts.COMPLETED, fill: "var(--text)", swatch: "var(--text)", href: "/library/completed/" },
+  { key: "PLANNING", label: "Planning", count: stats.counts.PLANNING, fill: "var(--muted)", swatch: "var(--muted)", href: null },
+  { key: "CURRENT", label: "Current", count: stats.counts.CURRENT, fill: "color-mix(in srgb, var(--accent) 78%, var(--bg))", swatch: "color-mix(in srgb, var(--accent) 78%, var(--bg))", href: null },
 ];
+const visibleSegments = statusSegments.filter((seg) => seg.count > 0);
 
 const dropMax = Math.max(1, ...stats.dropHistogram.map((b) => b.count));
 const ratingMax = Math.max(1, ...stats.ratingDistribution.map((b) => b.count));
@@ -39,9 +40,8 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
     </header>
 
     <div class="lib-shelf-links">
-      <a class="lib-shelf-card" href="/library/dropped/">
+      <a class="card lib-shelf-card" href="/library/dropped/">
         <div class="lib-shelf-copy">
-          <span class="lib-shelf-eyebrow">Shelf</span>
           <h2>Dropped</h2>
           <p>Browse stories I stopped reading — reviews and notes pinned first.</p>
           <span class="lib-shelf-cta">Open Dropped list →</span>
@@ -49,9 +49,8 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
         <span class="lib-shelf-count">{stats.counts.DROPPED}</span>
       </a>
 
-      <a class="lib-shelf-card" href="/library/completed/">
+      <a class="card lib-shelf-card" href="/library/completed/">
         <div class="lib-shelf-copy">
-          <span class="lib-shelf-eyebrow">Shelf</span>
           <h2>Completed</h2>
           <p>Every story I finished from start to end.</p>
           <span class="lib-shelf-cta">Open Completed list →</span>
@@ -60,11 +59,14 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
       </a>
     </div>
 
-    <div class="lib-later-row" aria-label="Other tracked statuses">
-      <span class="lib-later-chip">Paused ({stats.counts.PAUSED})</span>
-      <span class="lib-later-chip">Planning ({stats.counts.PLANNING})</span>
-      <span class="lib-later-chip">Current ({stats.counts.CURRENT})</span>
-    </div>
+    <p class="lib-later-row" aria-label="Other tracked statuses">
+      <span>Also tracked:</span>
+      <span>Paused <strong>{stats.counts.PAUSED}</strong></span>
+      <span aria-hidden="true">·</span>
+      <span>Planning <strong>{stats.counts.PLANNING}</strong></span>
+      <span aria-hidden="true">·</span>
+      <span>Current <strong>{stats.counts.CURRENT}</strong></span>
+    </p>
 
     <section class="lib-stats-section" aria-labelledby="lib-stats-heading">
       <div class="lib-stats-head">
@@ -81,26 +83,45 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
             <h3>Status Breakdown</h3>
             <span>{stats.total} total tracked</span>
           </figcaption>
-          <svg viewBox="0 0 600 32" width="100%" height="32" role="img" aria-label="Stacked horizontal bar showing reading status breakdown">
-            <title>Reading status breakdown</title>
-            {(() => {
-              let x = 0;
-              return statusSegments.map((seg) => {
-                const w = stats.total > 0 ? (seg.count / stats.total) * 600 : 0;
-                const rectX = x;
-                x += w;
-                return (
-                  <rect x={rectX} y="0" width={w} height="32" fill={seg.color}>
-                    <title>{seg.label}: {seg.count}</title>
-                  </rect>
-                );
-              });
-            })()}
-          </svg>
+          {stats.total > 0 ? (
+            <svg viewBox="0 0 600 32" width="100%" height="32" role="img" aria-label="Stacked horizontal bar showing reading status breakdown">
+              <title>Reading status breakdown</title>
+              <defs>
+                <pattern id="lib-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                  <rect width="8" height="8" fill="var(--surface-2)" />
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted)" stroke-width="3" />
+                </pattern>
+              </defs>
+              {(() => {
+                let x = 0;
+                const rects = [];
+                const dividers = [];
+                for (let i = 0; i < visibleSegments.length; i++) {
+                  const seg = visibleSegments[i];
+                  const w = (seg.count / stats.total) * 600;
+                  const rectX = x;
+                  if (i > 0) {
+                    dividers.push(
+                      <line x1={rectX} y1="0" x2={rectX} y2="32" stroke="var(--surface)" stroke-width="2" />
+                    );
+                  }
+                  rects.push(
+                    <rect x={rectX} y="0" width={w} height="32" fill={seg.fill}>
+                      <title>{seg.label}: {seg.count}</title>
+                    </rect>
+                  );
+                  x += w;
+                }
+                return [...rects, ...dividers];
+              })()}
+            </svg>
+          ) : (
+            <p class="lib-chart-empty">No tracked entries yet.</p>
+          )}
           <ul class="lib-legend">
             {statusSegments.map((seg) => (
               <li>
-                <span class="lib-swatch" style={`background:${seg.color}`} aria-hidden="true"></span>
+                <span class="lib-swatch" style={`background:${seg.swatch}`} aria-hidden="true"></span>
                 {seg.href ? (
                   <a href={seg.href}>{seg.label} ({seg.count})</a>
                 ) : (
@@ -118,15 +139,18 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
           </figcaption>
           <svg viewBox="0 0 360 180" width="100%" height="180" role="img" aria-label="Histogram of chapter counts where novels were dropped">
             <title>Chapter counts at drop</title>
+            <line x1="8" y1="146" x2="352" y2="146" stroke="var(--border)" stroke-width="1" />
             {stats.dropHistogram.map((b, i) => {
               const barW = 42;
               const gap = 16;
               const x = 14 + i * (barW + gap);
-              const h = Math.max(4, Math.round((b.count / dropMax) * 126));
+              const h = b.count === 0 ? 0 : Math.max(4, Math.round((b.count / dropMax) * 126));
               const y = 146 - h;
               return (
                 <g>
-                  <rect x={x} y={y} width={barW} height={h} rx="4" fill="var(--accent)" opacity={i < 3 ? "1" : "0.55"} />
+                  {h > 0 && (
+                    <rect x={x} y={y} width={barW} height={h} rx="4" fill="var(--accent)" opacity={i < 3 ? "1" : "0.75"} />
+                  )}
                   <text x={x + barW / 2} y={y - 6} text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">{b.count}</text>
                   <text x={x + barW / 2} y="168" text-anchor="middle" fill="var(--muted)" font-size="10">{b.label}</text>
                 </g>
@@ -142,15 +166,18 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
           </figcaption>
           <svg viewBox="0 0 360 180" width="100%" height="180" role="img" aria-label="Bar chart of ratings distribution">
             <title>Ratings distribution</title>
+            <line x1="8" y1="146" x2="352" y2="146" stroke="var(--border)" stroke-width="1" />
             {stats.ratingDistribution.map((b, i) => {
               const barW = 50;
               const gap = 18;
               const x = 18 + i * (barW + gap);
-              const h = Math.max(4, Math.round((b.count / ratingMax) * 126));
+              const h = b.count === 0 ? 0 : Math.max(4, Math.round((b.count / ratingMax) * 126));
               const y = 146 - h;
               return (
                 <g>
-                  <rect x={x} y={y} width={barW} height={h} rx="4" fill="var(--surface-elv)" stroke="var(--border-strong)" />
+                  {h > 0 && (
+                    <rect x={x} y={y} width={barW} height={h} rx="4" fill="color-mix(in srgb, var(--accent) 78%, var(--surface-2))" />
+                  )}
                   <text x={x + barW / 2} y={y - 6} text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">{b.count}</text>
                   <text x={x + barW / 2} y="168" text-anchor="middle" fill="var(--muted)" font-size="11">{b.label}</text>
                 </g>
@@ -164,30 +191,37 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
             <h3>Started by Year</h3>
             <span>Entries with start date</span>
           </figcaption>
-          <svg viewBox="0 0 360 180" width="100%" height="180" role="img" aria-label="Bar chart of entries started by year">
-            <title>Entries started by year</title>
-            {stats.byYear.map((b, i) => {
-              const count = stats.byYear.length || 1;
-              const step = 320 / count;
-              const barW = Math.min(56, step - 14);
-              const x = 20 + i * step + (step - barW) / 2;
-              const h = Math.max(4, Math.round((b.count / yearMax) * 126));
-              const y = 146 - h;
-              return (
-                <g>
-                  <rect x={x} y={y} width={barW} height={h} rx="4" fill="var(--accent)" opacity="0.8" />
-                  <text x={x + barW / 2} y={y - 6} text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">{b.count}</text>
-                  <text x={x + barW / 2} y="168" text-anchor="middle" fill="var(--muted)" font-size="11">{b.label}</text>
-                </g>
-              );
-            })}
-          </svg>
+          {stats.byYear.length > 0 ? (
+            <svg viewBox="0 0 360 180" width="100%" height="180" role="img" aria-label="Bar chart of entries started by year">
+              <title>Entries started by year</title>
+              <line x1="8" y1="146" x2="352" y2="146" stroke="var(--border)" stroke-width="1" />
+              {stats.byYear.map((b, i) => {
+                const count = stats.byYear.length;
+                const step = 320 / count;
+                const barW = Math.max(4, Math.min(56, step - 14));
+                const x = 20 + i * step + (step - barW) / 2;
+                const h = b.count === 0 ? 0 : Math.max(4, Math.round((b.count / yearMax) * 126));
+                const y = 146 - h;
+                return (
+                  <g>
+                    {h > 0 && (
+                      <rect x={x} y={y} width={barW} height={h} rx="4" fill="var(--accent)" />
+                    )}
+                    <text x={x + barW / 2} y={y - 6} text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">{b.count}</text>
+                    <text x={x + barW / 2} y="168" text-anchor="middle" fill="var(--muted)" font-size="11">{b.label}</text>
+                  </g>
+                );
+              })}
+            </svg>
+          ) : (
+            <p class="lib-chart-empty">No dated entries yet.</p>
+          )}
         </figure>
 
         <figure class="lib-chart-card">
           <figcaption>
             <h3>By Type</h3>
-            <span>Auto-splits for manga later</span>
+            <span>Breakdown across tracked media</span>
           </figcaption>
           <ul class="lib-type-list">
             {stats.byType.map((t) => (
@@ -205,7 +239,7 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
 
 <style>
   .lib-hub {
-    padding-block: 3rem 5rem;
+    padding-block: 0 3rem;
   }
   .lib-hub-header {
     margin-bottom: 2rem;
@@ -233,37 +267,21 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
     }
   }
   .lib-shelf-card {
-    display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 1.75rem 2rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
+    padding: 1.65rem 1.85rem;
     text-decoration: none;
     color: var(--text);
-    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
-  }
-  .lib-shelf-card:hover {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--surface-2) 70%, transparent);
-    transform: translateY(-2px);
   }
   .lib-shelf-copy {
     display: grid;
     gap: 0.45rem;
   }
-  .lib-shelf-eyebrow {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
   .lib-shelf-card h2 {
     margin: 0;
-    font-size: 1.65rem;
+    font-size: 1.55rem;
     line-height: 1.2;
     color: var(--accent);
   }
@@ -280,26 +298,25 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
     color: var(--text);
   }
   .lib-shelf-count {
-    font-size: clamp(2rem, 3.5vw, 2.75rem);
-    font-weight: 700;
+    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: var(--text);
+    color: var(--muted);
     line-height: 1;
   }
   .lib-later-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 3.5rem;
-  }
-  .lib-later-chip {
-    font-size: 0.84rem;
-    padding: 0.3rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 2.75rem;
+    font-size: 0.88rem;
     color: var(--muted);
-    background: var(--surface);
     font-variant-numeric: tabular-nums;
+  }
+  .lib-later-row strong {
+    color: var(--text);
+    font-weight: 700;
   }
   .lib-stats-section {
     padding-top: 2rem;
@@ -334,10 +351,18 @@ const yearMax = Math.max(1, ...stats.byYear.map((b) => b.count));
     margin: 0;
     padding: 1.25rem 1.4rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
     background: var(--surface);
+    box-shadow: var(--shadow-card);
     display: grid;
     gap: 0.9rem;
+  }
+  .lib-chart-empty {
+    margin: 0;
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
   }
   .lib-chart-card figcaption {
     display: flex;

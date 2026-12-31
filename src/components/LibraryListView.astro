@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { Star } from "@lucide/astro";
 import { getPublishedPosts } from "../lib/content";
 import { getLibraryItems, type LibraryStatus } from "../lib/library";
 
@@ -102,16 +103,16 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
 
       <div class="lib-chip-row" role="group" aria-label="Filter by review status">
         <button type="button" class="chip is-active" data-scope="all" aria-pressed="true">
-          All ({items.length})
+          All <span class="lib-chip-n">{items.length}</span>
         </button>
         <button type="button" class="chip" data-scope="reviewed" aria-pressed="false">
-          Has Review ({reviewedCount})
+          Has Review <span class="lib-chip-n">{reviewedCount}</span>
         </button>
         <button type="button" class="chip" data-scope="noted" aria-pressed="false">
-          Has Notes ({notedCount})
+          Has Notes <span class="lib-chip-n">{notedCount}</span>
         </button>
         <button type="button" class="chip" data-scope="unreviewed" aria-pressed="false">
-          No Review ({items.length - reviewedCount})
+          No Review <span class="lib-chip-n">{items.length - reviewedCount}</span>
         </button>
       </div>
 
@@ -122,7 +123,7 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
           </button>
           {types.map(([type, count]) => (
             <button type="button" class="chip" data-type={type} aria-pressed="false">
-              {type} ({count})
+              {type} <span class="lib-chip-n">{count}</span>
             </button>
           ))}
         </div>
@@ -143,7 +144,10 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     </div>
 
     <div class="lib-summary-bar">
-      <span id="lib-match-count">{items.length} entries</span>
+      <span id="lib-match-count" role="status">
+        {items.length} {items.length === 1 ? "entry" : "entries"}
+      </span>
+      <span id="lib-sort-status" class="sr-only" role="status"></span>
       <button type="button" id="lib-reset" class="lib-reset" hidden>
         Reset filters
       </button>
@@ -180,21 +184,20 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
             data-search={`${item.title} ${item.description} ${item.genres.join(" ")} ${item.notes}`.toLowerCase()}
           >
             <div class="lib-card-inner">
-              <div class="lib-card-cover">
-                {item.image ? (
+              <div class:list={["lib-card-cover", { "is-empty": !item.image }]}>
+                {item.image && (
                   <img
                     src={item.image}
                     alt={`${item.title} cover`}
                     loading="lazy"
                     referrerpolicy="no-referrer"
-                    onerror="this.remove(); this.parentElement.classList.add('is-empty');"
+                    onerror="this.parentElement?.classList.add('is-empty'); this.remove();"
                   />
-                ) : (
-                  <span class="lib-cover-fallback">No cover</span>
                 )}
+                <span class="lib-cover-fallback">No cover</span>
                 {item.rating !== null && (
                   <span class="lib-rating-badge" title="My rating" aria-label={`My rating ${item.rating.toFixed(1)} out of 5`}>
-                    {item.rating.toFixed(1)} <span aria-hidden="true">★</span>
+                    {item.rating.toFixed(1)} <Star class="lib-rating-star" aria-hidden="true" />
                   </span>
                 )}
               </div>
@@ -256,7 +259,7 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     </div>
 
     <div class="lib-more-wrap">
-      <button type="button" id="lib-more" class="lib-more-btn" hidden>
+      <button type="button" id="lib-more" class="secondary-button" hidden>
         Show more
       </button>
     </div>
@@ -268,6 +271,7 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
   const rowsContainer = document.getElementById("lib-rows");
   const emptyEl = document.getElementById("lib-empty");
   const matchCountEl = document.getElementById("lib-match-count");
+  const sortStatusEl = document.getElementById("lib-sort-status");
   const moreBtn = document.getElementById("lib-more") as HTMLButtonElement | null;
   const resetBtn = document.getElementById("lib-reset") as HTMLButtonElement | null;
   const searchInput = document.getElementById("lib-search-input") as HTMLInputElement | null;
@@ -295,8 +299,37 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     return 0;
   }
 
-  function render(revealId?: string) {
-    if (!rowsContainer || !emptyEl || !matchCountEl || !moreBtn || !resetBtn) return;
+  function parsedRating(el: HTMLElement): number | null {
+    const raw = el.dataset.rating;
+    if (raw === undefined || raw === "") return null;
+    const value = Number(raw);
+    return Number.isFinite(value) && value >= 0 ? value : null;
+  }
+
+  function compareRatings(a: HTMLElement, b: HTMLElement, dir: "asc" | "desc"): number {
+    const ra = parsedRating(a);
+    const rb = parsedRating(b);
+    if (ra === null && rb === null) return 0;
+    if (ra === null) return 1;
+    if (rb === null) return -1;
+    return dir === "asc" ? ra - rb : rb - ra;
+  }
+
+  function moveNode(container: Element, node: Element) {
+    if (
+      typeof container.moveBefore === "function" &&
+      container.isConnected &&
+      node.isConnected &&
+      node.parentElement === container
+    ) {
+      container.moveBefore(node, null);
+    } else {
+      container.append(node);
+    }
+  }
+
+  function render(revealId?: string): number {
+    if (!rowsContainer || !emptyEl || !matchCountEl || !moreBtn || !resetBtn) return 0;
     const query = (searchInput?.value ?? "").trim().toLowerCase();
     const cards = Array.from(rowsContainer.querySelectorAll<HTMLElement>(".lib-card"));
     const mode = sortSelect?.value ?? "featured";
@@ -305,19 +338,24 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
       if (mode === "featured") {
         const rankDiff = featureRank(b) - featureRank(a);
         if (rankDiff !== 0) return rankDiff;
-        return Number(b.dataset.rating) - Number(a.dataset.rating) || Number(b.dataset.progress) - Number(a.dataset.progress);
+        return compareRatings(a, b, "desc") || Number(b.dataset.progress) - Number(a.dataset.progress);
       }
-      if (mode === "rating-asc") return Number(a.dataset.rating) - Number(b.dataset.rating);
+      if (mode === "rating-asc") {
+        return compareRatings(a, b, "asc") || Number(b.dataset.progress) - Number(a.dataset.progress);
+      }
       if (mode === "progress-desc") return Number(b.dataset.progress) - Number(a.dataset.progress);
       if (mode === "progress-asc") return Number(a.dataset.progress) - Number(b.dataset.progress);
       if (mode === "date-desc") return (b.dataset.date ?? "").localeCompare(a.dataset.date ?? "");
       if (mode === "title-asc") return (a.dataset.title ?? "").localeCompare(b.dataset.title ?? "");
-      return Number(b.dataset.rating) - Number(a.dataset.rating) || Number(b.dataset.progress) - Number(a.dataset.progress);
+      return compareRatings(a, b, "desc") || Number(b.dataset.progress) - Number(a.dataset.progress);
     });
 
     const matched: HTMLElement[] = [];
-    for (const card of cards) {
-      rowsContainer.appendChild(card);
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      if (rowsContainer.children[i] !== card) {
+        moveNode(rowsContainer, card);
+      }
       const isReviewed = card.dataset.reviewed === "1";
       const isNoted = card.dataset.noted === "1";
       const type = card.dataset.type ?? "";
@@ -357,6 +395,7 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     emptyEl.hidden = matched.length > 0;
     resetBtn.hidden =
       !query && activeScope === "all" && activeType === "all" && activeGenre === "all";
+    return matched.length;
   }
 
   for (const btn of scopeBtns) {
@@ -392,7 +431,11 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
   });
 
   sortSelect?.addEventListener("change", () => {
-    render();
+    const count = render();
+    if (sortStatusEl && sortSelect) {
+      const label = sortSelect.selectedOptions[0]?.textContent?.trim() ?? sortSelect.value;
+      sortStatusEl.textContent = `Sorted by ${label}, ${count} ${count === 1 ? "entry" : "entries"}`;
+    }
   });
 
   moreBtn?.addEventListener("click", () => {
@@ -444,7 +487,7 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
 
 <style>
   .lib-list-page {
-    padding-block: 2.5rem 4.5rem;
+    padding-block: 0 3rem;
   }
   .lib-crumb {
     display: flex;
@@ -482,8 +525,9 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     gap: 0.8rem;
     padding: 1rem 1.1rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
     background: var(--surface);
+    box-shadow: var(--shadow-card);
     margin-bottom: 1.2rem;
   }
   .lib-toolbar {
@@ -503,6 +547,15 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     background: var(--bg);
     color: var(--text);
     font: inherit;
+    transition: border-color 140ms ease;
+  }
+  .lib-search input:hover,
+  .lib-sort-wrap select:hover {
+    border-color: var(--border-strong);
+  }
+  .lib-search input:focus,
+  .lib-sort-wrap select:focus {
+    border-color: var(--accent);
   }
   .lib-chip-row {
     display: flex;
@@ -516,11 +569,21 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
   .lib-controls .chip.is-active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
+  }
+  .lib-controls .chip.is-active:hover {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: var(--accent-ink);
   }
   .lib-chip-n {
     opacity: 0.72;
     font-variant-numeric: tabular-nums;
+  }
+  .lib-controls .chip.is-active .lib-chip-n,
+  .lib-controls .chip:hover .lib-chip-n {
+    opacity: 1;
+    font-weight: 400;
   }
   .lib-summary-bar {
     display: flex;
@@ -541,7 +604,6 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     padding: 0;
   }
 
-  /* Photo 1: 1 col mobile, 2 col desktop compact card grid */
   .lib-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -557,14 +619,15 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     display: flex;
     flex-direction: column;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
     background: var(--surface);
+    box-shadow: var(--shadow-card);
     overflow: hidden;
     scroll-margin-top: 5rem;
     transition: border-color 140ms ease;
   }
   .lib-card:hover {
-    border-color: var(--border-strong);
+    border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
   }
   .lib-card.is-highlighted {
     outline: 2px solid var(--accent);
@@ -602,21 +665,36 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     text-align: center;
     padding: 0.25rem;
   }
+  .lib-card-cover:not(.is-empty) .lib-cover-fallback {
+    display: none;
+  }
+  .lib-card-cover.is-empty:has(.lib-rating-badge) .lib-cover-fallback {
+    align-self: flex-end;
+    padding-bottom: 0.9rem;
+  }
   .lib-rating-badge {
     position: absolute;
     top: 0.35rem;
     right: 0.35rem;
-    padding: 0.12rem 0.38rem;
-    border-radius: 4px;
-    background: rgba(12, 13, 16, 0.88);
-    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.14rem 0.38rem;
+    border-radius: var(--radius-xs);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     font-size: 0.74rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
   }
-  .lib-rating-badge span {
-    color: #fbbf24;
+  .lib-rating-star {
+    width: 0.7rem;
+    height: 0.7rem;
+    fill: currentColor;
+    color: var(--accent);
+    flex-shrink: 0;
   }
   .lib-card-body {
     display: flex;
@@ -676,7 +754,7 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     background: var(--accent);
   }
   .lib-progress-fill.is-completed {
-    background: #3b82f6;
+    background: color-mix(in srgb, var(--accent) 45%, var(--text));
   }
   .lib-card-footer {
     display: grid;
@@ -687,12 +765,14 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     font-size: 0.85rem;
     font-weight: 700;
   }
-  .lib-foot-action,
-  .lib-foot-status {
+  .lib-foot-action {
+    min-width: 0;
     padding: 0.58rem 0.75rem;
     text-align: center;
     text-decoration: none;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .lib-foot-action.is-review {
     color: var(--accent);
@@ -707,23 +787,6 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
   .lib-foot-divider {
     height: 1.4rem;
     background: var(--border);
-  }
-  .lib-foot-status {
-    color: var(--text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-  }
-  .lib-foot-more {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.08rem 0.38rem;
-    border-radius: 999px;
-    background: var(--surface-elv);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    font-variant-numeric: tabular-nums;
   }
   .lib-note-toggle {
     background: none;
@@ -753,20 +816,6 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     margin-top: 1.5rem;
     display: flex;
     justify-content: center;
-  }
-  .lib-more-btn {
-    padding: 0.7rem 1.5rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .lib-more-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
   }
   .lib-empty {
     text-align: center;

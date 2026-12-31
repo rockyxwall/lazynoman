@@ -19,6 +19,9 @@ for (const path of [
   "/posts/",
   "/recommendations/",
   "/search/",
+  "/library/",
+  "/library/dropped/",
+  "/library/completed/",
 ]) {
   test(`primary page ${path} has no serious accessibility violations`, async ({
     page,
@@ -144,6 +147,39 @@ test("primary-button, secondary-button, icon-button, and skip-link pass color-co
       expect(
         results.violations,
         `[${theme}/${preset}] ` +
+          results.violations.map((v) => `${v.id}: ${v.help}`).join("\n"),
+      ).toEqual([]);
+    }
+  }
+});
+
+test("library active filter chips pass color-contrast across all accent presets in dark and light themes", async ({
+  page,
+}) => {
+  await page.goto("/library/dropped/");
+  for (const theme of ["dark", "light"] as const) {
+    for (const preset of [
+      "asuka",
+      "ayanami",
+      "miku",
+      "inanis",
+      "amelia",
+      "fubuki",
+    ]) {
+      await page.evaluate(
+        ({ t, p }) => {
+          document.documentElement.dataset.theme = t;
+          document.documentElement.setAttribute("data-accent", p);
+        },
+        { t: theme, p: preset },
+      );
+      const results = await new AxeBuilder({ page })
+        .include(".lib-controls .chip.is-active")
+        .withRules(["color-contrast"])
+        .analyze();
+      expect(
+        results.violations,
+        `[library/${theme}/${preset}] ` +
           results.violations.map((v) => `${v.id}: ${v.help}`).join("\n"),
       ).toEqual([]);
     }
@@ -1031,4 +1067,61 @@ test("recommendations page renders curated shelves and valid tag links", async (
       'a[href="/categories/manga/"], a[href="/categories/anime/"], a[href="/categories/game/"]',
     ),
   ).toHaveCount(0);
+});
+
+test("library dropped sorts unrated entries last on rating-asc and shows No cover on broken image", async ({
+  page,
+}) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+
+  await page.route("**/*.{webp,png,jpg,jpeg}", (route) =>
+    route.fulfill({
+      status: 404,
+      contentType: "text/plain",
+      body: "Not found",
+    }),
+  );
+
+  await page.goto("/library/dropped/");
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Dropped Novels/i }),
+  ).toBeVisible();
+
+  await page.selectOption("#lib-sort", "rating-asc");
+
+  const ratings = await page
+    .locator("#lib-rows .lib-card")
+    .evaluateAll((cards) =>
+      cards.map((card) => Number((card as HTMLElement).dataset.rating)),
+    );
+  expect(ratings.length).toBeGreaterThan(0);
+
+  const firstUnratedIndex = ratings.findIndex((r) => r < 0);
+  if (firstUnratedIndex !== -1) {
+    const ratedBefore = ratings.slice(0, firstUnratedIndex);
+    const afterFirstUnrated = ratings.slice(firstUnratedIndex);
+    expect(ratedBefore.length).toBeGreaterThan(0);
+    expect(ratedBefore.every((r) => r >= 0)).toBe(true);
+    expect(afterFirstUnrated.every((r) => r < 0)).toBe(true);
+    for (let i = 1; i < ratedBefore.length; i++) {
+      expect(ratedBefore[i]).toBeGreaterThanOrEqual(ratedBefore[i - 1]);
+    }
+  }
+
+  await expect(page.locator("#lib-sort-status")).toHaveText(
+    /Sorted by Rating: Low → High, \d+ (entry|entries)/,
+  );
+
+  // Scroll first card cover into view (after 404 routing) and confirm broken img falls back cleanly
+  const firstEmptyCover = page.locator("#lib-rows .lib-card-cover").first();
+  await firstEmptyCover.scrollIntoViewIfNeeded();
+  await expect(firstEmptyCover).toHaveClass(/\bis-empty\b/);
+  await expect(firstEmptyCover.locator("img")).toHaveCount(0);
+  await expect(firstEmptyCover.locator(".lib-cover-fallback")).toBeVisible();
+  await expect(firstEmptyCover.locator(".lib-cover-fallback")).toHaveText(
+    "No cover",
+  );
+
+  expect(pageErrors).toEqual([]);
 });
