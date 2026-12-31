@@ -9,11 +9,11 @@ Structure novel review posts in `src/content/posts/YYYY/<slug>.md` in LazyNoman'
 
 ## 0. Pick the Tier First
 
-| Tier | When to Use | Where It Lives |
-|---|---|---|
-| **Full Review** | Completed, or deep read (~150+ chapters) | Standalone `src/content/posts/YYYY/<slug>.md` |
-| **Mid-Run / Dropped** | Stopped or paused (~40–400 chapters) | Standalone `src/content/posts/YYYY/<slug>.md` |
-| **Quick Drop** | Dropped early (~0–30 chapters) or 1-line note | Entry inside `src/content/posts/2026/dropped-novels-first-impressions.md` |
+| Tier                  | When to Use                                   | Where It Lives                                                            |
+| --------------------- | --------------------------------------------- | ------------------------------------------------------------------------- |
+| **Full Review**       | Completed, or deep read (~150+ chapters)      | Standalone `src/content/posts/YYYY/<slug>.md`                             |
+| **Mid-Run / Dropped** | Stopped or paused (~40–400 chapters)          | Standalone `src/content/posts/YYYY/<slug>.md`                             |
+| **Quick Drop**        | Dropped early (~0–30 chapters) or 1-line note | Entry inside `src/content/posts/2026/dropped-novels-first-impressions.md` |
 
 ## 1. Frontmatter (Standalone Posts)
 
@@ -34,7 +34,7 @@ draft: true
 ---
 ```
 
-*(Hold `novel: <slug>` until `NovelInfo.astro` credits `sourceUrl` and external rating sources.)*
+_(Hold `novel: <slug>` until `NovelInfo.astro` credits `sourceUrl` and external rating sources.)_
 
 ## 2. Standard Structure (Full Review)
 
@@ -43,23 +43,23 @@ draft: true
 3. `## Some Thoughts & Status` — Reading status table first (`YYYY-MM-DD` dates only), followed by your honest commentary and rating:
 
 ```markdown
-| My Reading Status | Details |
-|---|---|
-| **Start Date** | YYYY-MM-DD |
-| **End Date** | YYYY-MM-DD |
-| **Status** | Completed (<N> Chapters) |
-| **Total Words** | <N> words (~<X>M) |
-| **Chapter Length** | ~<N> words/chapter |
-| **Word Range** | <min> – <max> words (median: <med>) |
-| **My Rating** | <X.X> / 5.0 Stars |
+| My Reading Status  | Details                             |
+| ------------------ | ----------------------------------- |
+| **Start Date**     | YYYY-MM-DD                          |
+| **End Date**       | YYYY-MM-DD                          |
+| **Status**         | Completed (<N> Chapters)            |
+| **Total Words**    | <N> words (~<X>M)                   |
+| **Chapter Length** | ~<N> words/chapter                  |
+| **Word Range**     | <min> – <max> words (median: <med>) |
+| **My Rating**      | <X.X> / 5.0 Stars                   |
 ```
 
 4. `## Should You Read This Novel?` — Direct first-person verdict (e.g. `If you like ..., then yes! Give it a go.` or `No, it's a waste of time.`), followed by `Similar novels:` (and/or `Similar authors:`) with separate blockquote links (blank line between each, no `>` on the blank line):
-   `  > [Title](/slug/)` *(optional short note on why it fits)*
+   `  > [Title](/slug/)` _(optional short note on why it fits)_
 5. `## Thoughts While Reading` — Plain `**Chapter X:** ...` reactions.
    - Short log: place **before** `## Should You Read This Novel?`.
    - Long log: place **after** `## Should You Read This Novel?`.
-6. `## The Analysis` *(finished / system-heavy novels only)* — `### Story Arcs` table (`# | Arc & Chapters | Setting / Realm | Core Plot & Milestones`), plus power systems or themes as needed.
+6. `## The Analysis` _(finished / system-heavy novels only)_ — `### Story Arcs` table (`# | Arc & Chapters | Setting / Realm | Core Plot & Milestones`), plus power systems or themes as needed.
 7. `## Frequently Asked Questions` — Short, evergreen reader Q&A (`### Question?`).
 
 ## 3. Mid-Run / Dropped / Paused Exceptions
@@ -73,6 +73,7 @@ draft: true
 ## 4. Quick Drop Entry (Tier 3)
 
 Add under `## Not For Me, Maybe For You` or `## Hard Drops` in `src/content/posts/2026/dropped-novels-first-impressions.md`:
+
 - Add a row to `## Quick Index` linking `#<heading-slug>` (exact `github-slugger` ID).
 - Heading `### <Novel Title>` + compact table (`Start Date` as `YYYY-MM-DD`, `Status`, `My Rating`, `Tags`).
 - Short premise + honest take. No FAQ, no standalone stub post.

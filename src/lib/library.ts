@@ -1,11 +1,7 @@
 import rawBackup from "../data/novels/lazydex-backup.json";
 
 export type LibraryStatus =
-  | "DROPPED"
-  | "COMPLETED"
-  | "PAUSED"
-  | "PLANNING"
-  | "CURRENT";
+  "DROPPED" | "COMPLETED" | "PAUSED" | "PLANNING" | "CURRENT";
 
 export interface RawBackupItem {
   title?: string;

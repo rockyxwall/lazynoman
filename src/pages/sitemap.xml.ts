@@ -8,7 +8,9 @@ export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts();
   const pages = await getPages();
   const descriptors = buildPageDescriptors(posts, pages);
-  const routes = new Map<string, string | undefined>([["/", posts[0]?.data.date]]);
+  const routes = new Map<string, string | undefined>([
+    ["/", posts[0]?.data.date],
+  ]);
   for (const entry of descriptors) {
     if (entry.kind === "redirect") continue;
     if (entry.kind === "post" && entry.post.data.sitemap?.disable === true)

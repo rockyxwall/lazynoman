@@ -1,31 +1,31 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { chromium } from 'playwright';
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { chromium } from "playwright";
 
 const ROOT = process.cwd();
-const IMAGES_DIR = path.join(ROOT, 'public/images/2026');
-const OUTPUT_WEBP = path.join(IMAGES_DIR, 'system-novel-rankings.webp');
-const TEMP_PNG = path.join(ROOT, '.tmp-ranking-cover.png');
-const TEMP_THUMB_PNG = path.join(ROOT, '.tmp-ranking-cover-thumb.png');
+const IMAGES_DIR = path.join(ROOT, "public/images/2026");
+const OUTPUT_WEBP = path.join(IMAGES_DIR, "system-novel-rankings.webp");
+const TEMP_PNG = path.join(ROOT, ".tmp-ranking-cover.png");
+const TEMP_THUMB_PNG = path.join(ROOT, ".tmp-ranking-cover-thumb.png");
 
 const SYSTEM_COVERS = [
-  'cultivation-online.jpg',
-  'reincarnated-with-the-strongest-system.jpg',
-  'infinite-mana-in-the-apocalypse.webp',
-  'fantasy-simulator.webp',
-  'simulation-towards-immortality-in-a-group-chat.webp',
-  'i-can-level-up-by-staying-idle.jpg',
-  'others-level-up-but-i-pursue-cultivation.webp',
-  'starting-as-a-son-in-law-to-establish-an-immortal-family.webp',
+  "cultivation-online.jpg",
+  "reincarnated-with-the-strongest-system.jpg",
+  "infinite-mana-in-the-apocalypse.webp",
+  "fantasy-simulator.webp",
+  "simulation-towards-immortality-in-a-group-chat.webp",
+  "i-can-level-up-by-staying-idle.jpg",
+  "others-level-up-but-i-pursue-cultivation.webp",
+  "starting-as-a-son-in-law-to-establish-an-immortal-family.webp",
 ];
 
 const SPOTLIGHT = {
-  outerLeft: 'fantasy-simulator.webp',
-  innerLeft: 'cultivation-online.jpg',
-  center: 'infinite-mana-in-the-apocalypse.webp',
-  innerRight: 'reincarnated-with-the-strongest-system.jpg',
-  outerRight: 'i-can-level-up-by-staying-idle.jpg',
+  outerLeft: "fantasy-simulator.webp",
+  innerLeft: "cultivation-online.jpg",
+  center: "infinite-mana-in-the-apocalypse.webp",
+  innerRight: "reincarnated-with-the-strongest-system.jpg",
+  outerRight: "i-can-level-up-by-staying-idle.jpg",
 };
 
 function loadCoverUri(file) {
@@ -34,8 +34,8 @@ function loadCoverUri(file) {
     throw new Error(`Missing cover image: ${fullPath}`);
   }
   const ext = path.extname(file).slice(1).toLowerCase();
-  const mime = ext === 'jpg' ? 'image/jpeg' : `image/${ext}`;
-  return `data:${mime};base64,${fs.readFileSync(fullPath).toString('base64')}`;
+  const mime = ext === "jpg" ? "image/jpeg" : `image/${ext}`;
+  return `data:${mime};base64,${fs.readFileSync(fullPath).toString("base64")}`;
 }
 
 function buildHtml(bgCovers, spotlight) {
@@ -52,9 +52,9 @@ function buildHtml(bgCovers, spotlight) {
       (src) => `
       <div class="bg-card">
         <img src="${src}" alt="" />
-      </div>`
+      </div>`,
     )
-    .join('\n');
+    .join("\n");
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -229,33 +229,37 @@ function buildHtml(bgCovers, spotlight) {
 async function main() {
   const bgCovers = SYSTEM_COVERS.map(loadCoverUri);
   const spotlight = Object.fromEntries(
-    Object.entries(SPOTLIGHT).map(([k, f]) => [k, loadCoverUri(f)])
+    Object.entries(SPOTLIGHT).map(([k, f]) => [k, loadCoverUri(f)]),
   );
 
   const html = buildHtml(bgCovers, spotlight);
-  const browser = await chromium.launch({ channel: 'msedge' });
+  const browser = await chromium.launch({ channel: "msedge" });
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    await page.setContent(html, { waitUntil: 'load' });
-    await page.screenshot({ path: TEMP_PNG, type: 'png' });
+    const page = await browser.newPage({
+      viewport: { width: 1280, height: 720 },
+    });
+    await page.setContent(html, { waitUntil: "load" });
+    await page.screenshot({ path: TEMP_PNG, type: "png" });
   } finally {
     await browser.close();
   }
 
   execFileSync(
-    'ffmpeg',
-    ['-y', '-i', TEMP_PNG, '-c:v', 'libwebp', '-quality', '88', OUTPUT_WEBP],
-    { stdio: 'inherit' }
+    "ffmpeg",
+    ["-y", "-i", TEMP_PNG, "-c:v", "libwebp", "-quality", "88", OUTPUT_WEBP],
+    { stdio: "inherit" },
   );
   execFileSync(
-    'ffmpeg',
-    ['-y', '-i', TEMP_PNG, '-vf', 'scale=580:326', TEMP_THUMB_PNG],
-    { stdio: 'inherit' }
+    "ffmpeg",
+    ["-y", "-i", TEMP_PNG, "-vf", "scale=580:326", TEMP_THUMB_PNG],
+    { stdio: "inherit" },
   );
   fs.unlinkSync(TEMP_PNG);
 
   const webpSizeKiB = (fs.statSync(OUTPUT_WEBP).size / 1024).toFixed(1);
-  console.log(`Generated ${OUTPUT_WEBP} (${webpSizeKiB} KiB) — 5-card spotlight, ${bgCovers.length} bg covers`);
+  console.log(
+    `Generated ${OUTPUT_WEBP} (${webpSizeKiB} KiB) — 5-card spotlight, ${bgCovers.length} bg covers`,
+  );
 }
 
 main().catch((err) => {
