@@ -99,7 +99,8 @@ const next =
     ? `${pagination.base}page/${pagination.page + 1}/`
     : undefined;
 const robots =
-  descriptor.kind === "page" && descriptor.page.data.sitemap?.disable === true
+  (descriptor.kind === "page" && descriptor.page.data.sitemap?.disable === true) ||
+  descriptor.route.startsWith("/tags/")
     ? "noindex, follow"
     : undefined;
 const feed =

@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-import { getPages, getPublishedPosts, pageRoute, site } from "../lib/content";
+import { getPages, getPublishedPosts, site } from "../lib/content";
 import { buildPageDescriptors } from "../lib/routes";
 import { escapeXml } from "../lib/xml";
 
@@ -8,18 +8,16 @@ export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts();
   const pages = await getPages();
   const descriptors = buildPageDescriptors(posts, pages);
-  const newsletter = pages.find((page) => pageRoute(page) === "/newsletter/");
-  const routes = new Map<string, string | undefined>([
-    ["/", posts[0]?.data.date],
-    ["/newsletter/", newsletter?.data.date],
-  ]);
+  const routes = new Map<string, string | undefined>([["/", posts[0]?.data.date]]);
   for (const entry of descriptors) {
     if (entry.kind === "redirect") continue;
     if (entry.kind === "post" && entry.post.data.sitemap?.disable === true)
       continue;
     if (entry.kind === "page" && entry.page.data.sitemap?.disable === true)
       continue;
-    if (entry.route !== "/tags/" && entry.route.startsWith("/tags/")) continue;
+    if (entry.route === "/newsletter/") continue;
+    if (entry.route.startsWith("/tags/")) continue;
+    if (/\/page\/\d+\/$/.test(entry.route)) continue;
     const date =
       entry.kind === "post"
         ? entry.post.data.date

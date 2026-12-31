@@ -110,7 +110,17 @@ const structuredData = JSON.stringify({
             description,
             image: imageUrl,
             datePublished: publishedTime,
-            author: { "@type": "Person", name: site.author },
+            dateModified: publishedTime,
+            author: {
+              "@type": "Person",
+              name: site.author,
+              url: `${site.url}/about/`,
+            },
+            publisher: {
+              "@type": "Organization",
+              name: site.name,
+              url: site.url,
+            },
             mainEntityOfPage: { "@id": `${canonicalUrl}#webpage` },
           },
         ]
@@ -249,7 +259,8 @@ const structuredData = JSON.stringify({
           <a href="/posts/">Posts</a>
           <a href="/library/">Library</a>
           <a href="/categories/">Topics</a>
-          <a href="/tags/">Tags</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
           <a href="/rss/">RSS</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms-conditions/">Terms</a>

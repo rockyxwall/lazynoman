@@ -32,7 +32,7 @@ It jumps across multiple planes—dynasty conquest, dimensional invasions, magic
 | **Status** | Completed (728 Chapters) |
 | **My Rating** | 2.5 / 5.0 Stars |
 
-It started well enough, even with some bizarre logic that was hard to digest. Ignoring that, the beginning was okay. Then came the 2nd MC, then the 3rd, and the mastermind—our real MC—just stayed behind as a system until the end, which was the biggest flop in my opinion. I finished all 728 chapters, and the ending was shit.
+It started well enough, even with some bizarre logic that was hard to digest. Ignoring that, the beginning was okay. Then came the 2nd MC, then the 3rd, and the mastermind—our real MC—just stayed behind as a system until the end, which was the biggest flop in my opinion. I finished all 728 chapters, and the ending was awful.
 
 ## Should You Read This Novel?
 

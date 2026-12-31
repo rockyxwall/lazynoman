@@ -74,7 +74,7 @@ Kalunu is actively researching how to capture divine runes onto physical materia
 
 </details>
 
-<p>This shit I don't like—gods, beliefs, fate. I like cultivation...</p>
+<p>This stuff I don't like—gods, beliefs, fate. I like cultivation...</p>
 
 <details>
 <summary>Chapter 405: Context (Spoiler)</summary>

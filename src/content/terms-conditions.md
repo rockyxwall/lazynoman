@@ -2,58 +2,40 @@
 title: Terms of Service
 author: LazyNoman
 type: page
-date: 2018-09-19T15:29:33+00:00
+date: 2026-12-30
+description: Terms governing access to and use of LazyNoman.
 ---
-Last updated: September 19, 2018
 
-Please read these Terms of Service (&#8220;Terms&#8221;, &#8220;Terms of Service&#8221;) carefully before using the https://lazynoman.com website (the &#8220;Service&#8221;) operated by LazyNoman (&#8220;us&#8221;, &#8220;we&#8221;, or &#8220;our&#8221;).
+**Last updated:** December 31, 2026
 
-Your access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.
+Please read these Terms of Service ("Terms") carefully before using `https://lazynoman.com` (the "Service"), operated by LazyNoman ("us", "we", or "our"). By accessing or using the Service, you agree to be bound by these Terms.
 
-By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.
+## Content & Purpose
 
-## Accounts
+LazyNoman publishes personal reviews, commentary, tier lists, and reading logs covering webnovels, light novels, and progression fantasy. Opinions expressed on the site are personal viewpoints and provided "as is" without warranties of accuracy or completeness.
 
-When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.
+LazyNoman does not host, mirror, or redistribute copyrighted novel chapters.
 
-You are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.
+## User Comments
 
-You agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.
+When posting a comment through our commenting system, you agree not to submit unlawful, harassing, defamatory, or spam content. We reserve the right to moderate or remove comments that violate these rules without prior notice.
 
-## Links To Other Web Sites
+## Links to Other Websites
 
-Our Service may contain links to third-party web sites or services that are not owned or controlled by LazyNoman.
-
-LazyNoman has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that LazyNoman shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.
-
-We strongly advise you to read the terms and conditions and privacy policies of any third-party web sites or services that you visit.
+Our Service may link to third-party websites or services not owned or controlled by LazyNoman. We assume no responsibility for the content, privacy policies, or practices of any third-party sites.
 
 ## Termination
 
-We may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.
-
-All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.
-
-We may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.
-
-Upon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service.
-
-All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.
+We may restrict or suspend access to the Service immediately, without prior notice or liability, if you breach these Terms or abuse the Service. Provisions that by their nature should survive termination (including ownership, disclaimers, and limitations of liability) will remain in effect.
 
 ## Governing Law
 
-These Terms shall be governed and construed in accordance with the laws of Texas, United States, without regard to its conflict of law provisions.
-
-Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.
+These Terms are governed by applicable law without regard to conflict-of-law principles. If any provision is held invalid or unenforceable, the remaining provisions remain in effect.
 
 ## Changes
 
-We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.
-
-By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service.
+We may update these Terms from time to time. Continued use of the Service after revisions are posted constitutes acceptance of the updated Terms.
 
 ## Contact Us
 
-If you have any questions about these Terms, please contact us.
-
- [1]: https://termsfeed.com/terms-conditions/generator/
+If you have questions about these Terms, contact us at [contact@lazynoman.com](mailto:contact@lazynoman.com) or via our [Contact page](/contact/).

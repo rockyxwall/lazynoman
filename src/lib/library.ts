@@ -121,18 +121,22 @@ export function cleanGenres(genres: unknown, title: string): string[] {
   return out;
 }
 
-export function cleanDescription(value: unknown): string {
-  if (typeof value !== "string") return "";
-  const cleaned = value.replace(/\s+/g, " ").trim();
-  if (!cleaned) return "";
-  if (/^read\s+.+\s+novel online free/i.test(cleaned)) return "";
-  return cleaned;
+const UNSAFE_LIBRARY_RE =
+  /\b(milf'?s?|smut|erotic|erotica|shota|shotacon|loli|lolicon|ntr|slave harem|r-?18|lewd|hentai|porn|incest|strong sexual content|taboo content)\b/i;
+
+function isUnsafeLibraryEntry(title: string, description: unknown): boolean {
+  const desc = typeof description === "string" ? description : "";
+  return UNSAFE_LIBRARY_RE.test(`${title} ${desc}`);
 }
 
-function safeExternalImage(value: unknown): string | null {
-  if (typeof value !== "string") return null;
-  const trimmed = value.trim();
-  return /^https?:\/\//i.test(trimmed) ? trimmed : null;
+export function cleanDescription(_value: unknown): string {
+  // Scraped aggregator synopses are intentionally suppressed to keep only original site content.
+  return "";
+}
+
+function safeExternalImage(_value: unknown): string | null {
+  // Hotlinked third-party aggregator covers are intentionally suppressed.
+  return null;
 }
 
 export function toLibraryItems(
@@ -152,6 +156,7 @@ export function toLibraryItems(
     const status = raw.userStatus as LibraryStatus | undefined;
     if (!title || !status) continue;
     if (statusFilter && status !== statusFilter) continue;
+    if (isUnsafeLibraryEntry(title, raw.description)) continue;
 
     const progress =
       typeof raw.progress === "number" && Number.isFinite(raw.progress)

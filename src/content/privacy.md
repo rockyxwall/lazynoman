@@ -2,59 +2,55 @@
 title: Privacy Policy
 author: LazyNoman
 type: page
-date: 2018-09-19T15:25:58+00:00
+date: 2026-12-30
+description: Privacy policy, cookie disclosures, advertising notices, and third-party services used by LazyNoman.
 ---
-LazyNoman operates the https://lazynoman.com website, which provides the SERVICE.
 
-This page is used to inform website visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service, the LazyNoman website.
+**Last updated:** December 31, 2026
 
-If you choose to use our Service, then you agree to the collection and use of information in relation with this policy. The Personal Information that we collect are used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.
+LazyNoman (`https://lazynoman.com`) respects your privacy. This policy explains what information may be processed when you visit the site and what third-party services operate here.
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at https://lazynoman.com, unless otherwise defined in this Privacy Policy.
+## Information We Collect
 
-## Information Collection and Use
+LazyNoman is a static website. We do not offer user accounts and do not ask you to submit your name, phone number, or physical address to read articles.
 
-For a better experience while using our Service, we may require you to provide us with certain personally identifiable information, including but not limited to your name, phone number, and postal address. The information that we collect will be used to contact or identify you.
+When you choose to leave a comment on a review post, the information you voluntarily submit (such as display name, optional email/website, and comment text) is processed by our commenting provider described below.
 
-## Log Data
+## Hosting & Log Data
 
-We want to inform you that whenever you visit our Service, we collect information that your browser sends to us that is called Log Data. This Log Data may include information such as your computer’s Internet Protocol (&#8220;IP&#8221;) address, browser version, pages of our Service that you visit, the time and date of your visit, the time spent on those pages, and other statistics.
+This website is hosted on **Cloudflare Pages**. Like most web hosts, Cloudflare may process standard server log data (such as IP address, browser type, referring page, and timestamp) to deliver pages reliably and protect against abuse.
 
-## Cookies
+## Cookies & Advertising (Google AdSense)
 
-Cookies are files with small amount of data that is commonly used an anonymous unique identifier. These are sent to your browser from the website that you visit and are stored on your computer’s hard drive.
+LazyNoman uses **Google AdSense** to display advertisements.
 
-Our website uses these &#8220;cookies&#8221; to collection information and to improve our Service. You have the option to either accept or refuse these cookies, and know when a cookie is being sent to your computer. If you choose to refuse our cookies, you may not be able to use some portions of our Service.
+- Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.
+- Google's use of advertising cookies enables it and its partners to serve ads to visitors based on their visit to this site and/or other sites on the Internet.
+- You may opt out of personalized advertising by visiting [Google Ads Settings](https://adssettings.google.com/).
+- You can also opt out of third-party vendors' use of cookies for personalized advertising at [aboutads.info](https://www.aboutads.info/choices/).
 
-## Service Providers
+For visitors in the EEA, UK, or Switzerland, consent preferences for advertising cookies are managed through Google's consent prompt where enabled.
 
-We may employ third-party companies and individuals due to the following reasons:
+## Comments (Waline)
 
-* To facilitate our Service;
-* To provide the Service on our behalf;
-* To perform Service-related services; or
-* To assist us in analyzing how our Service is used.
+Article comments are powered by **Waline** (hosted at `waline-two-eosin.vercel.app`, client assets loaded via `unpkg.com`). Waline processes the comment data you submit in order to display and moderate discussions.
 
-We want to inform our Service users that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
+## Local Preferences
 
-## Security
+Your selected color theme (dark/light) and display preferences are stored locally in your browser via `localStorage` and are not sent to LazyNoman servers.
 
-We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.
+## External Links
 
-## Links to Other Sites
+This site may link to third-party websites such as official novel publishers, databases, or reference pages. LazyNoman is not responsible for the content or privacy practices of external sites.
 
-Our Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites. We have no control over, and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+## Children's Privacy
 
-Children’s Privacy
+LazyNoman does not knowingly collect personal information from children under 13. If you believe a child has submitted personal information via comments, please contact us so we can remove it.
 
-Our Services do not address anyone under the age of 13. We do not knowingly collect personal identifiable information from children under 13. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us so that we will be able to do necessary actions.
+## Changes to This Policy
 
-## Changes to This Privacy Policy
-
-We may update our Privacy Policy from time to time. Thus, we advise you to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page. These changes are effective immediately, after they are posted on this page. This Privacy Policy was created with the [GDPR Privacy Policy Generator][1].
+We may update this Privacy Policy as site features change. Updates will appear on this page with a revised date.
 
 ## Contact Us
 
-If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us.
-
- [1]: https://gdprprivacypolicy.net
+For privacy questions or removal requests, please contact us at [contact@lazynoman.com](mailto:contact@lazynoman.com) or via our [Contact page](/contact/).

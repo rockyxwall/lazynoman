@@ -52,7 +52,12 @@ const description = isDropped
 const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical}>
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  robots={isDropped ? "noindex, follow" : undefined}
+>
   <section class="container lib-list-page">
     <header class="lib-list-header">
       <nav class="lib-crumb" aria-label="Breadcrumb">
