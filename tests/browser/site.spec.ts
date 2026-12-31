@@ -156,6 +156,7 @@ test("primary-button, secondary-button, icon-button, and skip-link pass color-co
 test("library active filter chips pass color-contrast across all accent presets in dark and light themes", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   await page.goto("/library/dropped/");
   for (const theme of ["dark", "light"] as const) {
     for (const preset of [

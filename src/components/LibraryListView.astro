@@ -315,16 +315,16 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     return dir === "asc" ? ra - rb : rb - ra;
   }
 
-  function moveNode(container: Element, node: Element) {
+  function moveNode(container: Element, node: Element, before: Element | null) {
     if (
       typeof container.moveBefore === "function" &&
       container.isConnected &&
       node.isConnected &&
       node.parentElement === container
     ) {
-      container.moveBefore(node, null);
+      container.moveBefore(node, before);
     } else {
-      container.append(node);
+      container.insertBefore(node, before);
     }
   }
 
@@ -353,8 +353,9 @@ const canonical = isDropped ? "/library/dropped/" : "/library/completed/";
     const matched: HTMLElement[] = [];
     for (let i = 0; i < cards.length; i++) {
       const card = cards[i];
-      if (rowsContainer.children[i] !== card) {
-        moveNode(rowsContainer, card);
+      const ref = rowsContainer.children[i] ?? null;
+      if (ref !== card) {
+        moveNode(rowsContainer, card, ref);
       }
       const isReviewed = card.dataset.reviewed === "1";
       const isNoted = card.dataset.noted === "1";
